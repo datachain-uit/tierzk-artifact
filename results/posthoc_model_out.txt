@@ -1,0 +1,31 @@
+# POST HOC. Frozen model; synthetic workload; S=2, tiles 2^24, D=2 unless stated.
+## 1. Out-of-sample offline prediction at n=2^25 (calibration was n=2^26 only); compare with Table 3 (synthetic):
+  TierZK B=2 tile 2^24 D=2: predicted 1691 ms, measured 1606 ms, error +5.3%
+  single-proof B=1 tile 2^24 D=2: predicted 3079 ms, measured 2985 ms, error +3.2%
+  bellperson-style B=2 tile 2^25 D=2: predicted 1762 ms, measured 1633 ms, error +7.9%
+## 2. Reduction of mean latency vs storage speed (read time scaled; load = same rho of the scaled capacity), 50 arrivals:
+  read x0.25 rho=0.45: lambda=0.183/s  median -10.8% (-13.0..-8.5)
+  read x0.25 rho=0.65: lambda=0.264/s  median -8.5% (-10.6..-7.7)
+  read x0.25 rho=0.85: lambda=0.346/s  median -4.8% (-7.2..-3.6)
+  read x0.5  rho=0.45: lambda=0.181/s  median 2.7% (1.2..4.4)
+  read x0.5  rho=0.65: lambda=0.261/s  median 3.6% (2.6..7.9)
+  read x0.5  rho=0.85: lambda=0.342/s  median 4.2% (3.3..7.0)
+  read x1.0  rho=0.45: lambda=0.146/s  median 23.8% (21.3..25.8)
+  read x1.0  rho=0.65: lambda=0.211/s  median 23.5% (22.5..29.5)
+  read x1.0  rho=0.85: lambda=0.276/s  median 23.1% (21.0..26.0)
+  read x2.0  rho=0.45: lambda=0.077/s  median 24.0% (21.2..25.2)
+  read x2.0  rho=0.65: lambda=0.111/s  median 25.6% (24.2..29.2)
+  read x2.0  rho=0.85: lambda=0.145/s  median 20.9% (20.0..28.6)
+## 3. Reduction vs number of proof slots S (hypothetical device memory), rho=0.65, read x1:
+  S=2: lambda=0.211/s  median 23.5% (22.5..29.5)
+  S=3: lambda=0.255/s  median 22.7% (18.7..28.7)
+  S=4: lambda=0.261/s  median 19.4% (15.3..25.7)
+## 4. Tile-boundary vs component-boundary admission (both vs static batch), S=2:
+  rho=0.45: tile boundary 23.8% (21.3..25.8); component boundary 20.8% (19.1..21.8)
+  rho=0.65: tile boundary 23.5% (22.5..29.5); component boundary 21.1% (20.0..24.8)
+  rho=0.85: tile boundary 23.1% (21.0..26.0); component boundary 20.8% (15.3..24.8)
+## 5. Run length: 50 vs 500 arrivals (model), S=2:
+  rho=0.25: 50 arrivals 17.3%  500 arrivals 16.4% (15.8..18.4)
+  rho=0.45: 50 arrivals 23.8%  500 arrivals 23.0% (22.6..23.9)
+  rho=0.65: 50 arrivals 23.5%  500 arrivals 25.2% (24.7..26.2)
+  rho=0.85: 50 arrivals 23.1%  500 arrivals 24.8% (23.6..27.9)

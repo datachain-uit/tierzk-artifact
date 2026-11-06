@@ -1,0 +1,17 @@
+data/
+scoreA.*
+scoreAB.*
+*.pyc
+__pycache__/
+/tierzk_groth16
+/gen_bases
+/gen_g2bases
+*.bin
+tools/zkreal/target/
+circuits/node_modules/
+circuits/circomlib
+circuits/*_js/
+circuits/*.r1cs
+circuits/*.wtns
+circuits/out_*/
+.DS_Store

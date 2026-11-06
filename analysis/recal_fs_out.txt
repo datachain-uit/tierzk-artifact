@@ -1,0 +1,12 @@
+== direct: read/tile 121.9 ms; per pass reads 1463 ms vs MSM per proof 489 ms (B=2: 977); poly 43.1 ms
+   offline B=1: model 1553.4 ms/proof
+   offline B=2: model 822.0 ms/proof
+   lambda=0.544: model reduction median 27.0% (24.8..28.6); measured 24.5% (21.9..27.1)
+   lambda=0.785: model reduction median 29.2% (27.3..32.9); measured 27.4% (25.4..32.1)
+   lambda=1.027: model reduction median 33.6% (30.2..34.6); measured 31.6% (29.2..33.5)
+== cache: read/tile 77.2 ms; per pass reads 926 ms vs MSM per proof 504 ms (B=2: 1008); poly 43.1 ms
+   offline B=1: model 1018.7 ms/proof
+   offline B=2: model 620.5 ms/proof
+   lambda=0.732: model reduction median 21.7% (19.2..24.2); measured 17.6% (15.3..21.5)
+   lambda=1.057: model reduction median 25.2% (21.8..27.2); measured 21.3% (19.0..24.6)
+   lambda=1.382: model reduction median 23.5% (19.6..26.0); measured 25.3% (19.6..28.0)

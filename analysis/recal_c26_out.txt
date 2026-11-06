@@ -1,0 +1,6 @@
+read/tile 161.0 ms; reads per pass 3865 ms; MSM per proof 2318 ms; R/M 1.67; poly 189.7
+offline B=1: model 4170 ms/proof
+offline B=2: model 2631 ms/proof
+lambda=0.172: model 13.7% (12.9..16.7); measured 11.3% (10.3..16.0)
+lambda=0.248: model 14.5% (13.2..18.4); measured 13.7% (11.5..15.9)
+lambda=0.325: model 13.5% (7.2..19.6); measured 12.6% (6.7..16.6)

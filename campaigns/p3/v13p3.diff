@@ -1,0 +1,55 @@
+0a1,6
+> // v13p3 (2026-11-03): v13p2 + cfg flag "cb" for online-carousel (admission only at key-component boundaries; campaign P3). Without "cb" identical to v13p2.
+> // v13p2 (2026-11-02): v13 + two switches for the post-hoc campaign P2 only; without them the program behaves exactly as v13.
+> //   TZ_NODIRECT=1: open the key files without O_DIRECT (reads go through the page cache: "fast storage").
+> //   TZ_KEYVRAM=1 : after the reference run, copy every key tile (G1 and G2) of the largest tile size to device memory once; tile reads
+> //                  become no-ops and tile MSMs read their points from device memory ("key in device memory"). The native/reference
+> //                  path still reads from storage, so every result is still checked against an independently read key.
+110c116
+< struct cfg_t { std::string name; int kind; int lgT; int depth; int B; bool hf = false; bool dt = false; bool warm = false; };   // dt (v10): copy each tile to the device once and run every proof on the device copy   // hf: stream the H key first   // kind 0=native 1=tile
+---
+> struct cfg_t { std::string name; int kind; int lgT; int depth; int B; bool hf = false; bool dt = false; bool warm = false; bool cb = false; };   // v13p3 cb: online-carousel admits only at key-component boundaries   // dt (v10): copy each tile to the device once and run every proof on the device copy   // hf: stream the H key first   // kind 0=native 1=tile
+176a183
+>         else if (tok[i] == "cb") { if (c.kind != 4) return false; c.cb = true; }   // v13p3: join only at the first tile of a key component
+280c287
+< static void read_tile(const tl_t& x, size_t tn, char* dst) {
+---
+> static void read_tile_raw(const tl_t& x, size_t tn, char* dst) {
+282a290,301
+> // v13p2 TZ_KEYVRAM: the whole key as device-resident tiles of one size (KV_TN points); tile t of component j at index KV_OFF[j] + t
+> static bool KEYVRAM = false; static char* KV_BASE = nullptr; static size_t KV_TN = 0; static size_t KV_OFF[5] = {0, 0, 0, 0, 0};
+> static bool kv_on(size_t tn) { return KEYVRAM && KV_BASE && KV_TN == tn; }
+> static affine_t* kv_ptr(const tl_t& x, size_t tn) { return (affine_t*)(KV_BASE + (KV_OFF[x.j] + x.t) * tn * PT); }
+> static void kv_preload(int lgT, char* staging) {
+>     size_t tn = (size_t)1 << lgT, tot = 0; for (int j = 0; j < NC; j++) { KV_OFF[j] = tot; tot += tiles_of(j, tn); }
+>     double a = now_ms(); CK(cudaMalloc((void**)&KV_BASE, tot * tn * PT));
+>     for (int j = 0; j < NC; j++) for (size_t t = 0; t < tiles_of(j, tn); t++) { tl_t x{j, t}; read_tile_raw(x, tn, staging); CK(cudaMemcpy(KV_BASE + (KV_OFF[j] + t) * tn * PT, staging, tn * PT, cudaMemcpyHostToDevice)); }
+>     CK(cudaDeviceSynchronize()); KV_TN = tn; size_t f, t2; CK(cudaMemGetInfo(&f, &t2));
+>     printf("# keyvram preload lgT=%d tiles=%zu bytes_MiB=%zu ms=%.1f vram_free_MiB=%zu\n", lgT, tot, (tot * tn * PT) >> 20, now_ms() - a, f >> 20);
+> }
+> static void read_tile(const tl_t& x, size_t tn, char* dst) { if (kv_on(tn)) return; read_tile_raw(x, tn, dst); }   // key in device memory: nothing to read
+287a307
+>     if (kv_on(tn)) dp = kv_ptr(x, tn);   // TZ_KEYVRAM: points already in device memory (G1 and G2)
+293c313,314
+<         point2_t out; RustError e = msm2_for(lgT)->invoke(out, (const affine2_t*)hbuf, np, dev_ptr_t<scalar_t>(sc), true);
+---
+>         point2_t out; RustError e = dp ? msm2_for(lgT)->invoke(out, dev_ptr_t<affine2_t>((affine2_t*)dp), np, dev_ptr_t<scalar_t>(sc), true)
+>                                        : msm2_for(lgT)->invoke(out, (const affine2_t*)hbuf, np, dev_ptr_t<scalar_t>(sc), true);
+363a385
+> //                     (v13p3 flag cb: join only at the next key-component boundary)
+411c433,434
+<             while (next < narr && arr[next] <= now_rel() && !freeS.empty()) {
+---
+>             const bool bnd = !c.cb || g % G == 0 || S[g % G].j != S[(g + G - 1) % G].j;   // v13p3: admission point?
+>             while (bnd && next < narr && arr[next] <= now_rel() && !freeS.empty()) {
+455c478
+<         int fd = open(keys[keys.size() == 1 ? 0 : j].c_str(), O_RDONLY | O_DIRECT); if (fd < 0) { perror("open O_DIRECT"); return 1; } FDS.push_back(fd);
+---
+>         int fd = open(keys[keys.size() == 1 ? 0 : j].c_str(), O_RDONLY | (getenv("TZ_NODIRECT") ? 0 : O_DIRECT)); if (fd < 0) { perror("open key"); return 1; } FDS.push_back(fd);
+461c484
+<         FD2 = open(g2, O_RDONLY | O_DIRECT); if (FD2 < 0) { perror("open TZ_G2 O_DIRECT"); return 1; }
+---
+>         FD2 = open(g2, O_RDONLY | (getenv("TZ_NODIRECT") ? 0 : O_DIRECT)); if (FD2 < 0) { perror("open TZ_G2"); return 1; }
+523a547,548
+>     KEYVRAM = getenv("TZ_KEYVRAM") != nullptr;
+>     if (KEYVRAM) { if (!maxlgT) { fprintf(stderr, "TZ_KEYVRAM needs a tiled cfg\n"); return 1; } kv_preload(maxlgT, (char*)tilebuf[0]); }

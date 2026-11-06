@@ -1,0 +1,86 @@
+### real_sha_off.txt (circuit dir out_sha)
+ext_ref cfg=native proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ref cfg=native proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+SUMMARY 2/2 assembled proofs verify, equal the arkworks reference, and reject a corrupted MSM
+### real_sha_on7.txt (circuit dir out_sha)
+ext_ref cfg=native proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ref cfg=native proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+SUMMARY 11/11 assembled proofs verify, equal the arkworks reference, and reject a corrupted MSM
+### real_sha_on11.txt (circuit dir out_sha)
+ext_ref cfg=native proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ref cfg=native proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+SUMMARY 11/11 assembled proofs verify, equal the arkworks reference, and reject a corrupted MSM
+### real_sha_on13.txt (circuit dir out_sha)
+ext_ref cfg=native proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ref cfg=native proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+SUMMARY 11/11 assembled proofs verify, equal the arkworks reference, and reject a corrupted MSM
+### real_merkle_off.txt (circuit dir out_merkle2)
+ext_ref cfg=native proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ref cfg=native proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+SUMMARY 2/2 assembled proofs verify, equal the arkworks reference, and reject a corrupted MSM
+### real_merkle_on7.txt (circuit dir out_merkle2)
+ext_ref cfg=native proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ref cfg=native proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+SUMMARY 11/11 assembled proofs verify, equal the arkworks reference, and reject a corrupted MSM
+### real_merkle_on11.txt (circuit dir out_merkle2)
+ext_ref cfg=native proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ref cfg=native proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+SUMMARY 11/11 assembled proofs verify, equal the arkworks reference, and reject a corrupted MSM
+### real_merkle_on13.txt (circuit dir out_merkle2)
+ext_ref cfg=native proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ref cfg=native proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=1: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+ext_ring cfg=online-carousel:12:2:b2:hf proof=0: G2_from=ring verifies=true equals_reference=true corrupted_rejected=true
+SUMMARY 11/11 assembled proofs verify, equal the arkworks reference, and reject a corrupted MSM

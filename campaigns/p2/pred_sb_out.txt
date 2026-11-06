@@ -1,0 +1,9 @@
+# PREDICTION before the sb runs (frozen model 84e73be3 / calib 422ae296); n=2^26, tiles 2^24, D=2, 100 arrivals, seeds 101/103/107
+S=4: offline per-proof 2488 ms, capacity 0.402 proofs/s
+  rho=0.45: lambda=0.181/s  reduction median 23.3% (range 21.7..24.9)
+  rho=0.65: lambda=0.261/s  reduction median 24.3% (range 21.9..24.9)
+  rho=0.85: lambda=0.342/s  reduction median 19.0% (range 18.5..21.9)
+S=8: offline per-proof 2459 ms, capacity 0.407 proofs/s
+  rho=0.45: lambda=0.183/s  reduction median 24.4% (range 19.6..25.6)
+  rho=0.65: lambda=0.264/s  reduction median 23.1% (range 16.8..24.9)
+  rho=0.85: lambda=0.346/s  reduction median 12.5% (range 6.8..16.6)

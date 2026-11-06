@@ -1,0 +1,10 @@
+# P3 PREDICTIONS (frozen model 84e73be3 / calib 422ae296), fixed before the P3 runs
+## (a) cb_on: mean-latency reduction vs static batching, median (range) over 20 seeds
+  lambda=0.15: tile boundary 22.8% (17.8..26.0); component boundary 20.0% (15.6..22.3); tile better than component in 20/20 seeds
+  lambda=0.21: tile boundary 24.3% (16.9..27.9); component boundary 22.2% (15.6..25.0); tile better than component in 19/20 seeds
+  lambda=0.28: tile boundary 23.9% (10.1..32.8); component boundary 20.5% (6.3..31.4); tile better than component in 18/20 seeds
+## (b) c26 estimate: page-cache reads at 2^26 (read per tile x 77/122)
+  offline per proof 2503 ms, capacity 0.399/s, R/M 1.57
+  rho=0.45: lambda=0.180/s reduction 12.1% (10.8..16.6)
+  rho=0.65: lambda=0.260/s reduction 12.1% (10.8..16.1)
+  rho=0.85: lambda=0.340/s reduction 13.3% (6.2..14.5)
