@@ -1,0 +1,9 @@
+# tierzk_groth16 gpu=NVIDIA RTX PRO 6000 Blackwell Workstation Edition n=2^20 keys=1 g2=1 g2_file_points=16777216 reps=2 rho=20% k=4 max_B=2
+# vram_used_after_setup_MiB=462 (matrices 48 MiB, per-proof vectors 64 MiB x 2, temps 96 MiB)
+# reference native B=2 total_ms=228.3 poly_ms=12.7 msm_gpu_ms=125.4 read_ms=89.4 checks_failed=0
+# TZ_FREE_REF: native reference MSM contexts freed
+# warmup cfg=stream:18:2:b1:hf total_ms=117.0 poly_ms=5.3 msm_gpu_ms=107.1 wait_ms=4.2 read_ms=89.8 correct=OK
+# warmup cfg=stream:18:2:b2:hf total_ms=227.4 poly_ms=10.5 msm_gpu_ms=211.9 wait_ms=4.3 read_ms=93.7 correct=OK
+tierzk_groth16,bls12-381,n=2^20,g2=1,rho=20,k=4,cfg=stream:18:2:b1:hf,reps=2,total_med_ms=112.08,q1=111.88,q3=112.29,poly_med_ms=1.36,msm_gpu_med_ms=106.51,wait_med_ms=4.16,read_med_ms=89.70,per_proof_med_ms=112.08,ratio_to_stream:18:2:b1:hf_med=1.000,ratio_q1=1.000,ratio_q3=1.000,vram_peak_MiB=494,vram_cfg_MiB=462,fails=0
+tierzk_groth16,bls12-381,n=2^20,g2=1,rho=20,k=4,cfg=stream:18:2:b2:hf,reps=2,total_med_ms=217.38,q1=217.26,q3=217.51,poly_med_ms=2.73,msm_gpu_med_ms=210.85,wait_med_ms=3.76,read_med_ms=90.24,per_proof_med_ms=108.69,ratio_to_stream:18:2:b1:hf_med=0.970,ratio_q1=0.969,ratio_q3=0.971,vram_peak_MiB=494,vram_cfg_MiB=462,fails=0
+exit=0

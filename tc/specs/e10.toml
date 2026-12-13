@@ -1,0 +1,266 @@
+[meta]
+exp = "E10"
+description = "E10 of tierzk_tc (PLAN.md 2c): registered predictions recomputed and compared, then 30 online processes with H2 arrivals (CV2 = 4) at the E7 anchors k = 0 and 24, in blocks by seed."
+
+[guard]
+pilot = true
+max_hours = 10
+approve_over_hours = 8
+approved = "Vo Tan Khoa 2026-12-06: E10 (bursty arrivals, about 4 hours on the whole node after E7) approved in the paper chat"
+min_free_gb = 5
+fail_fast = 2
+max_fail_ratio = 0.25
+inputs = ["$LAB_DATA/tz/bin/tierzk_groth16_v13p5", "$LAB_DATA/tz/e7/full/lambdas.tsv", "~/tierzk_nvme/bases_g1_lg26.bin", "~/tierzk_nvme/bases_g2_lg24.bin", "tz/model/tierzk_model2.py", "tz/model/calib.json", "tz/model/tierzk_model_rv.py", "tz/model/burst.py", "tz/model/pred_burst.py", "tz/run/cell_burst.sh", "tz/run/arrcheck.py", "tz/run/gate.sh", "tz/run/env.sh", "tz/run/summarize.py", "results/uitgpu/E7/pred_rm_recal_full.json", "tz/e10/pred_burst_registered.txt", "tz/e10/pred_burst_registered.json"]
+inputs_sha256 = { "results/uitgpu/E7/pred_rm_recal_full.json" = "d45a37f3f101e90922f0e0db6c38fe57a6ada55d951e1d07e60a9431f58b88bb", "tz/e10/pred_burst_registered.txt" = "ce719a8a1d6ffd1220a8edd051c5bab2d66adef49891840f9b35b4064ff8f2c9", "tz/e10/pred_burst_registered.json" = "7d405f71e5ab4fafa1e233f5abb50d2f975b02e70c38f6e8e66f0bbb21fc7a81" }
+
+[defaults]
+reps = 1
+warmup = 0
+
+[[bench]]
+name = "pred"
+params = { state = "full" }
+run = "mkdir -p results/$LAB_MACHINE/E10 && python3 -I tz/model/pred_burst.py results/uitgpu/E7/pred_rm_recal_full.json results/$LAB_MACHINE/E10/pred_burst_job_{state} && cmp tz/e10/pred_burst_registered.txt results/$LAB_MACHINE/E10/pred_burst_job_{state}.txt && echo pred_same=1"
+timeout_s = 900
+metrics = { same = 'pred_same=(1)' }
+check = 'pred_same=1'
+
+[[bench]]
+name = "on_even_k0_r0.85_s101_cv4"
+params = { state = "full", cfg = "even_k0", rho = "0.85", seed = "101", order = "static_first", cv2 = "4", lam = "0.28" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.45_s101_cv4"
+params = { state = "full", cfg = "even_k24", rho = "0.45", seed = "101", order = "static_first", cv2 = "4", lam = "0.27" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.65_s101_cv4"
+params = { state = "full", cfg = "even_k24", rho = "0.65", seed = "101", order = "static_first", cv2 = "4", lam = "0.39" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.85_s101_cv4"
+params = { state = "full", cfg = "even_k24", rho = "0.85", seed = "101", order = "static_first", cv2 = "4", lam = "0.52" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.45_s101_cv4"
+params = { state = "full", cfg = "even_k0", rho = "0.45", seed = "101", order = "static_first", cv2 = "4", lam = "0.15" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.65_s101_cv4"
+params = { state = "full", cfg = "even_k0", rho = "0.65", seed = "101", order = "static_first", cv2 = "4", lam = "0.21" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.65_s103_cv4"
+params = { state = "full", cfg = "even_k0", rho = "0.65", seed = "103", order = "tierzk_first", cv2 = "4", lam = "0.21" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.65_s103_cv4"
+params = { state = "full", cfg = "even_k24", rho = "0.65", seed = "103", order = "tierzk_first", cv2 = "4", lam = "0.39" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.45_s103_cv4"
+params = { state = "full", cfg = "even_k24", rho = "0.45", seed = "103", order = "tierzk_first", cv2 = "4", lam = "0.27" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.45_s103_cv4"
+params = { state = "full", cfg = "even_k0", rho = "0.45", seed = "103", order = "tierzk_first", cv2 = "4", lam = "0.15" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.85_s103_cv4"
+params = { state = "full", cfg = "even_k24", rho = "0.85", seed = "103", order = "tierzk_first", cv2 = "4", lam = "0.52" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.85_s103_cv4"
+params = { state = "full", cfg = "even_k0", rho = "0.85", seed = "103", order = "tierzk_first", cv2 = "4", lam = "0.28" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.65_s107_cv4"
+params = { state = "full", cfg = "even_k0", rho = "0.65", seed = "107", order = "static_first", cv2 = "4", lam = "0.21" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.45_s107_cv4"
+params = { state = "full", cfg = "even_k0", rho = "0.45", seed = "107", order = "static_first", cv2 = "4", lam = "0.15" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.45_s107_cv4"
+params = { state = "full", cfg = "even_k24", rho = "0.45", seed = "107", order = "static_first", cv2 = "4", lam = "0.27" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.85_s107_cv4"
+params = { state = "full", cfg = "even_k0", rho = "0.85", seed = "107", order = "static_first", cv2 = "4", lam = "0.28" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.85_s107_cv4"
+params = { state = "full", cfg = "even_k24", rho = "0.85", seed = "107", order = "static_first", cv2 = "4", lam = "0.52" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.65_s107_cv4"
+params = { state = "full", cfg = "even_k24", rho = "0.65", seed = "107", order = "static_first", cv2 = "4", lam = "0.39" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.45_s109_cv4"
+params = { state = "full", cfg = "even_k24", rho = "0.45", seed = "109", order = "tierzk_first", cv2 = "4", lam = "0.27" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.85_s109_cv4"
+params = { state = "full", cfg = "even_k0", rho = "0.85", seed = "109", order = "tierzk_first", cv2 = "4", lam = "0.28" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.45_s109_cv4"
+params = { state = "full", cfg = "even_k0", rho = "0.45", seed = "109", order = "tierzk_first", cv2 = "4", lam = "0.15" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.65_s109_cv4"
+params = { state = "full", cfg = "even_k0", rho = "0.65", seed = "109", order = "tierzk_first", cv2 = "4", lam = "0.21" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.85_s109_cv4"
+params = { state = "full", cfg = "even_k24", rho = "0.85", seed = "109", order = "tierzk_first", cv2 = "4", lam = "0.52" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.65_s109_cv4"
+params = { state = "full", cfg = "even_k24", rho = "0.65", seed = "109", order = "tierzk_first", cv2 = "4", lam = "0.39" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.65_s113_cv4"
+params = { state = "full", cfg = "even_k24", rho = "0.65", seed = "113", order = "static_first", cv2 = "4", lam = "0.39" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.85_s113_cv4"
+params = { state = "full", cfg = "even_k0", rho = "0.85", seed = "113", order = "static_first", cv2 = "4", lam = "0.28" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.45_s113_cv4"
+params = { state = "full", cfg = "even_k0", rho = "0.45", seed = "113", order = "static_first", cv2 = "4", lam = "0.15" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.65_s113_cv4"
+params = { state = "full", cfg = "even_k0", rho = "0.65", seed = "113", order = "static_first", cv2 = "4", lam = "0.21" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.85_s113_cv4"
+params = { state = "full", cfg = "even_k24", rho = "0.85", seed = "113", order = "static_first", cv2 = "4", lam = "0.52" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.45_s113_cv4"
+params = { state = "full", cfg = "even_k24", rho = "0.45", seed = "113", order = "static_first", cv2 = "4", lam = "0.27" }
+run = "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])', arr_diff_ms = 'max_abs_diff_ms=([0-9.]+)' }
+check = 'burst_ok=1'

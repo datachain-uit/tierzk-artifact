@@ -1,0 +1,46 @@
+# E11 REGISTERED PREDICTIONS (tierzk_tc), module-level isolation of C4. Frozen-model outputs only.
+# inputs: pred_rm_out.json 6d6e27bd, calib.json 422ae296, e11_isolation.py d0451b32; S = 2; poly_ms = 189.8
+# cell | R/M | TightLLM port G_static, G_TierZK (proofs/s) | tie | choices: DES model, R/M>=1 rule, TightLLM port (tie -> static) | model-predicted regret % of each rule
+even_0_0.45      R/M 2.480 | G 0.3600 0.3600 | tie True | tierzk tierzk static |  0.00  0.00 32.53
+even_0_0.65      R/M 2.480 | G 0.3600 0.3600 | tie True | tierzk tierzk static |  0.00  0.00 28.51
+even_0_0.85      R/M 2.480 | G 0.3600 0.3600 | tie True | tierzk tierzk static |  0.00  0.00 34.45
+even_10_0.45     R/M 1.700 | G 0.4770 0.4770 | tie True | tierzk tierzk static |  0.00  0.00 16.47
+even_10_0.65     R/M 1.700 | G 0.4770 0.4770 | tie True | tierzk tierzk static |  0.00  0.00 19.20
+even_10_0.85     R/M 1.700 | G 0.4770 0.4770 | tie True | tierzk tierzk static |  0.00  0.00 25.85
+even_14_0.45     R/M 1.302 | G 0.5083 0.5083 | tie True | tierzk tierzk static |  0.00  0.00 11.80
+even_14_0.65     R/M 1.302 | G 0.5083 0.5083 | tie True | tierzk tierzk static |  0.00  0.00 12.67
+even_14_0.85     R/M 1.302 | G 0.5083 0.5083 | tie True | tierzk tierzk static |  0.00  0.00 14.28
+even_16_0.45     R/M 1.084 | G 0.5266 0.5266 | tie True | tierzk tierzk static |  0.00  0.00  6.31
+even_16_0.65     R/M 1.084 | G 0.5266 0.5266 | tie True | tierzk tierzk static |  0.00  0.00  7.20
+even_16_0.85     R/M 1.084 | G 0.5266 0.5266 | tie True | tierzk tierzk static |  0.00  0.00  9.23
+even_19_0.45     R/M 0.718 | G 0.5547 0.5547 | tie True | static static static |  0.30  0.30  0.30
+even_19_0.65     R/M 0.718 | G 0.5547 0.5547 | tie True | tierzk static static |  0.00  1.13  1.13
+even_19_0.85     R/M 0.718 | G 0.5547 0.5547 | tie True | tierzk static static |  0.00  6.37  6.37
+even_20_0.45     R/M 0.586 | G 0.5650 0.5650 | tie True | static static static |  0.00  0.00  0.00
+even_20_0.65     R/M 0.586 | G 0.5650 0.5650 | tie True | static static static |  0.21  0.21  0.21
+even_20_0.85     R/M 0.586 | G 0.5650 0.5650 | tie True | tierzk static static |  0.00  4.10  4.10
+even_21_0.45     R/M 0.449 | G 0.5757 0.5757 | tie True | static static static |  0.00  0.00  0.00
+even_21_0.65     R/M 0.449 | G 0.5757 0.5757 | tie True | static static static |  0.00  0.00  0.00
+even_21_0.85     R/M 0.449 | G 0.5757 0.5757 | tie True | static static static |  0.00  0.00  0.00
+even_22_0.45     R/M 0.306 | G 0.5877 0.5877 | tie True | static static static |  0.00  0.00  0.00
+even_22_0.65     R/M 0.306 | G 0.5877 0.5877 | tie True | static static static |  0.00  0.00  0.00
+even_22_0.85     R/M 0.306 | G 0.5877 0.5877 | tie True | static static static |  0.00  0.00  0.00
+even_24_0.45     R/M 0.000 | G 0.6095 0.6095 | tie True | static static static |  0.00  0.00  0.00
+even_24_0.65     R/M 0.000 | G 0.6095 0.6095 | tie True | static static static |  0.00  0.00  0.00
+even_24_0.85     R/M 0.000 | G 0.6095 0.6095 | tie True | static static static |  0.00  0.00  0.00
+block_16_0.45    R/M 1.068 | G 0.5199 0.5199 | tie True | tierzk tierzk static |  0.00  0.00 16.58
+block_16_0.65    R/M 1.068 | G 0.5199 0.5199 | tie True | tierzk tierzk static |  0.00  0.00 14.56
+block_16_0.85    R/M 1.068 | G 0.5199 0.5199 | tie True | tierzk tierzk static |  0.00  0.00 16.90
+block_20_0.45    R/M 0.582 | G 0.5611 0.5611 | tie True | tierzk static static |  0.00  8.20  8.20
+block_20_0.65    R/M 0.582 | G 0.5611 0.5611 | tie True | tierzk static static |  0.00  7.09  7.09
+block_20_0.85    R/M 0.582 | G 0.5611 0.5611 | tie True | tierzk static static |  0.00  5.90  5.90
+block_22_0.45    R/M 0.304 | G 0.5843 0.5843 | tie True | static static static |  0.00  0.00  0.00
+block_22_0.65    R/M 0.304 | G 0.5843 0.5843 | tie True | static static static |  0.11  0.11  0.11
+block_22_0.85    R/M 0.304 | G 0.5843 0.5843 | tie True | tierzk static static |  0.00  1.24  1.24
+## Summary
+cells 36; TightLLM port ties in 36 of 36 cells (|G_static - G_TierZK| <= 1%)
+disagreements with the DES model: R/M>=1 rule 7, TightLLM port 22, always TierZK 14
+model-predicted regret of model    : mean 0.02%, max 0.30%, cells with regret > 0: 3
+model-predicted regret of rm1      : mean 0.96%, max 8.20%, cells with regret > 0: 10
+model-predicted regret of tight    : mean 8.37%, max 34.45%, cells with regret > 0: 25
+model-predicted regret of always_tz: mean 1.85%, max 9.86%, cells with regret > 0: 11

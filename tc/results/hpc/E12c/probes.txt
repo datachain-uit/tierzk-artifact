@@ -1,0 +1,6 @@
+probe k=0 exit=0 ok=1 vram_free_MiB=15573
+probe k=12 exit=2 ok=0 
+probe k=6 exit=0 ok=1 vram_free_MiB=6357
+probe k=9 exit=4 ok=0 vram_free_MiB=1749
+probe k=7 exit=0 ok=1 vram_free_MiB=4821
+probe k=8 exit=4 ok=0 vram_free_MiB=3285

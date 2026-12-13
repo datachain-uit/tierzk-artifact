@@ -1,0 +1,75 @@
+== job 646 on khkttt-01-414snm4 (uitgpu) at 2026-12-06T16:15:04+07:00
+== commit 0522688b10347ea402f240c6e04295b2e93147f2 clean (frozen copy /local/home/khoavt/data/lab-data/wt/646)
+== cpus allowed: 8  load: 0.14 0.05 0.01
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 595.91.07, 2 MiB, 26
+== prep 20261206-161504 on khkttt-01-414snm4 job 646 commit 0522688b10347ea402f240c6e04295b2e93147f2
+== 1. storage and quota
+Disk quotas for user khoavt (uid 1008): 
+     Filesystem   space   quota   limit   grace   files   quota   limit   grace
+ /dev/nvme0n1p3  16409M  20480M  30720M           66302       0       0        
+/dev/mapper/vg_data-lv_data
+                 73039M    100G    200G            466k       0       0        
+Filesystem                   Size  Used Avail Use% Mounted on
+/dev/nvme0n1p3               767G  231G  537G  31% /local
+/dev/nvme0n1p3               767G  231G  537G  31% /local
+/dev/mapper/vg_data-lv_data  3.7T  509G  3.2T  14% /data/users
+lrwxrwxrwx  1 khoavt khoavt     18 Oct 28 15:06 data -> /data/users/khoavt
+-rw-rw-r--  1 khoavt khoavt    437 Oct 31 12:04 env.sh
+lrwxrwxrwx  1 khoavt khoavt     30 Nov 18 07:08 tierzk_nvme -> /data/users/khoavt/tierzk_nvme
+== 2. toolchain
+sourcing ~/env.sh
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+sppark: /local/home/khoavt/data/work/sppark at 69440fd
+blst: cargo registry (/local/home/khoavt/data/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blst-0.3.17/blst), lib /local/home/khoavt/data/target/release/build/blst-4c4217c2d98dce22/out/libblst.a
+== 3. build
+PASS: build v13p3
+PASS: build v13p4
+PASS: build gen_bases
+PASS: build gen_g2bases
+e9dd138c000a50da2f9169bd8706de25  tierzk_groth16_v13p3
+85a0a05ae2e4f675c64c48248c1b974d  tierzk_groth16_v13p4
+0d6b5e88d097012a2cb0d2c1ce2463d9  gen_bases
+00085aa9e052c2c6e2e4c5108021e97f  gen_g2bases
+== 4. base files on the home NVMe (/local/home/khoavt/tierzk_nvme)
+/local/home/khoavt/tierzk_nvme is a link to /data/users/khoavt/tierzk_nvme: moved aside, a real folder is made
+PASS: /local/home/khoavt/tierzk_nvme is on the /local NVMe
+generate /local/home/khoavt/tierzk_nvme/bases_g1_lg20.bin
+wrote /local/home/khoavt/tierzk_nvme/bases_g1_lg20.bin.part: n=2^20 (1048576 points, 96.0 MiB) k=2^14 seed=1 point_sz=96 gen=1.0s total=1.0s
+  done in 1 s
+generate /local/home/khoavt/tierzk_nvme/bases_g1_lg26.bin
+wrote /local/home/khoavt/tierzk_nvme/bases_g1_lg26.bin.part: n=2^26 (67108864 points, 6144.0 MiB) k=2^14 seed=1 point_sz=96 gen=1.0s total=1.9s
+  done in 2 s
+generate /local/home/khoavt/tierzk_nvme/bases_g2_lg24.bin
+1048576/167772162097152/167772163145728/167772164194304/167772165242880/167772166291456/167772167340032/167772168388608/167772169437184/1677721610485760/1677721611534336/1677721612582912/1677721613631488/1677721614680064/1677721615728640/1677721616777216/16777216
+wrote /local/home/khoavt/tierzk_nvme/bases_g2_lg24.bin.part: 16777216 G2 points (3221225472 bytes + 4096 header)
+  done in 26 s
+b426ebeaea01fb0722af1480b355b0e28c602866d4f6b7b5699c0d1709d1303d  bases_g1_lg20.bin
+a169204350326c67dfbc699562144b5e9e6594e5f0fd52df11c16abf4d7e787e  bases_g1_lg26.bin
+462c4493e0646324980c37747d77587a8265199c93859cc1083a8d807e4ba6ac  bases_g2_lg24.bin
+PASS: lg20 equals the 2026-11-27 regeneration (b426ebea)
+PASS: g2_lg24 equals the campaign file (462c4493)
+/dev/mapper/vg_data-lv_data
+                 73046M    100G    200G            466k       0       0        
+== 5. smoke tests of v13p4 at n = 2^20 (tiles 2^18, 24-tile ring)
+-- p3_off
+PASS: v13p3 offline correct
+-- p4_off
+PASS: v13p4 without switch offline correct
+-- p4_off_k0
+PASS: v13p4 k=0 correct, 0 resident tile visits in 6 passes, preload tiles=0 of=24 placement=even
+-- p4_off_k12
+PASS: v13p4 k=12 correct, 72 resident tile visits in 6 passes, preload tiles=12 of=24 placement=even
+-- p4_off_k24
+PASS: v13p4 k=24 correct, 144 resident tile visits in 6 passes, preload tiles=24 of=24 placement=even
+-- p4_off_kb16
+PASS: v13p4 k=block:16 correct, 96 resident tile visits in 6 passes, preload tiles=16 of=24 placement=block
+-- p4_off_kvall
+PASS: v13p4 TZ_KEYVRAM=1 holds all 24 tiles, correct
+-- p4_on_k12
+PASS: v13p4 online k=12: both policies match the reference, 24 event lines with take_ms
+-- p4_on_kb16
+PASS: v13p4 online k=block:16: both policies match the reference, 24 event lines with take_ms
+-- p4_neg
+PASS: negative test: a corrupted MSM is detected
+== RESULT: PASS

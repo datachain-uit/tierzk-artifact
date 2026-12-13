@@ -1,0 +1,2 @@
+run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,param_state,param_cfg,param_rho,param_seed,param_order,metric_static_mean_s,metric_tierzk_mean_s,metric_reduction_pct,metric_static_p90_s,metric_tierzk_p90_s,metric_nvme_read_mib,metric_shared,notes
+20261206-183123_on_even_k16_r0.85_s103,E7,uitgpu,on_even_k16_r0.85_s103,0,ok,316.515497,314.0679,7821.09,full,even_k16,0.85,103,tierzk_first,6.431,5.912,8.070,10.368,8.892,858624,0,

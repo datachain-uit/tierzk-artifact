@@ -1,0 +1,20 @@
+# tierzk_groth16 gpu=NVIDIA RTX PRO 6000 Blackwell Workstation Edition n=2^20 keys=1 g2=1 g2_file_points=16777216 reps=1 rho=20% k=4 max_B=2
+# vram_used_after_setup_MiB=430 (matrices 48 MiB, per-proof vectors 64 MiB x 2, temps 96 MiB)
+# reference native B=2 total_ms=232.2 poly_ms=12.8 msm_gpu_ms=128.1 read_ms=90.5 checks_failed=0
+# TZ_FREE_REF: native reference MSM contexts freed
+# NEGATIVE TEST po_early=1 (TierZK-PO proofs join before POLY: failures expected)
+# keyvram preload lgT=18 tiles=12 of=24 placement=even ring_positions=1:3:5:7:9:11:13:15:17:19:21:23 bytes_MiB=288 ms=51.2 vram_free_MiB=95961
+# ev,cfg=online-carousel:18:2:b2:hf:po,proof=0,slot=0,arr_ms=15.4,admit_ms=15.6,join_tile=0,done_ms=108.3,take_ms=15.5
+# ev,cfg=online-carousel:18:2:b2:hf:po,proof=1,slot=1,arr_ms=15.9,admit_ms=217.6,join_tile=0,done_ms=313.8,take_ms=18.3
+# ev,cfg=online-carousel:18:2:b2:hf:po,proof=2,slot=0,arr_ms=88.0,admit_ms=419.1,join_tile=0,done_ms=512.8,take_ms=108.3
+# ev,cfg=online-carousel:18:2:b2:hf:po,proof=3,slot=1,arr_ms=115.3,admit_ms=620.7,join_tile=0,done_ms=716.6,take_ms=313.8
+# ev,cfg=online-carousel:18:2:b2:hf:po,proof=4,slot=0,arr_ms=134.1,admit_ms=822.3,join_tile=0,done_ms=916.5,take_ms=512.8
+# ev,cfg=online-carousel:18:2:b2:hf:po,proof=5,slot=1,arr_ms=143.0,admit_ms=1023.9,join_tile=0,done_ms=1118.6,take_ms=716.6
+# ev,cfg=online-carousel:18:2:b2:hf:po,proof=6,slot=0,arr_ms=162.7,admit_ms=1225.5,join_tile=0,done_ms=1323.1,take_ms=916.5
+# ev,cfg=online-carousel:18:2:b2:hf:po,proof=7,slot=1,arr_ms=175.1,admit_ms=1427.2,join_tile=0,done_ms=1522.8,take_ms=1118.6
+# ev,cfg=online-carousel:18:2:b2:hf:po,proof=8,slot=0,arr_ms=179.6,admit_ms=1629.0,join_tile=0,done_ms=1727.1,take_ms=1323.1
+# ev,cfg=online-carousel:18:2:b2:hf:po,proof=9,slot=1,arr_ms=196.3,admit_ms=1830.7,join_tile=0,done_ms=1927.1,take_ms=1522.9
+# ev,cfg=online-carousel:18:2:b2:hf:po,proof=10,slot=0,arr_ms=199.7,admit_ms=2032.5,join_tile=0,done_ms=2129.2,take_ms=1727.1
+# ev,cfg=online-carousel:18:2:b2:hf:po,proof=11,slot=1,arr_ms=300.0,admit_ms=2234.3,join_tile=0,done_ms=2331.8,take_ms=1927.2
+tierzk_online,n=2^20,g2=1,cfg=online-carousel:18:2:b2:hf:po,lambda=40.000,norm=1,narr=12,seed=7,thru_per_s=4.9254,p50_s=0.976,mean_s=1.077,p90_s=1.731,p99_s=1.930,max_s=2.032,msm_mismatch=12,vram_cfg_MiB=782
+exit=6

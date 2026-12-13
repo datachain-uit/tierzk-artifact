@@ -1,0 +1,19 @@
+[meta]
+exp = "E9"
+description = "Registered predictions of E7 and E8 (PLAN.md 2a): frozen TierZK model 84e73be3 with calib 422ae296, extended per tile (tz/model/tierzk_model_rv.py), after its equivalence test. Must run before any E7 or E8 measurement."
+
+[guard]
+pilot = false        # deterministic model run of a few seconds on the CPU: no pilot needed
+inputs = ["tz/model/tierzk_model2.py", "tz/model/calib.json", "tz/model/tierzk_model_rv.py", "tz/model/test_model_rv.py", "tz/model/pred_rm.py", "tz/inputs/g16_p2_kv_off_x_161.out", "tz/inputs/g16_p3_c26_off_x_171.out"]
+inputs_sha256 = { "tz/model/tierzk_model2.py" = "fcb99cc3440d6dda522910c21c35f1d2dc696965746f981b1239b0179f02ebf6", "tz/model/calib.json" = "55153838d826324a4978a38daa12167f07adf226af31931191af3a2bafdfe3be", "tz/inputs/g16_p2_kv_off_x_161.out" = "4520f060a4a3987aee1f5ed7af2177ef160a6da4d072dae871e5482a40de6000", "tz/inputs/g16_p3_c26_off_x_171.out" = "43831f86917f83c290e8757d9650b800203bb4b9afc75c1a914cfe9bd66ab0b8" }
+
+[defaults]
+reps = 1
+warmup = 0
+timeout_s = 900
+
+[[bench]]
+name = "pred_rm"
+run = "mkdir -p results/$LAB_MACHINE/E9 && python3 -I tz/model/test_model_rv.py && python3 -I tz/model/pred_rm.py results/$LAB_MACHINE/E9/pred_rm_out"
+metrics = { rmstar_rho045 = 'rho=0\.45: R/M\* = ([0-9.]+)', rmstar_rho065 = 'rho=0\.65: R/M\* = ([0-9.]+)', rmstar_rho085 = 'rho=0\.85: R/M\* = ([0-9.]+)' }
+check = 'test_model_rv: OK'

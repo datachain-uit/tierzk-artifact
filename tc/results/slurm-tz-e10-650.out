@@ -1,0 +1,92 @@
+== job 650 on khkttt-01-414snm4 (uitgpu) at 2026-12-07T22:58:13+07:00
+== commit 772423ba964c05afb44e1511f4cd7119d5382c32 clean (frozen copy /local/home/khoavt/data/lab-data/wt/650)
+== cpus allowed: 24  load: 0.99 0.90 0.96
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 595.91.07, 2 MiB, 47
+== prep e10 20261207-225813 on khkttt-01-414snm4 job 650 commit 772423ba964c05afb44e1511f4cd7119d5382c32
+== 2. toolchain
+sourcing ~/env.sh
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+sppark: /local/home/khoavt/data/work/sppark at 69440fd
+blst: cargo registry (/local/home/khoavt/data/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blst-0.3.17/blst), lib /local/home/khoavt/data/target/release/build/blst-4c4217c2d98dce22/out/libblst.a
+== 3. build v13p5
+PASS: build v13p5
+85a0a05ae2e4f675c64c48248c1b974d  tierzk_groth16_v13p4
+ecaf175b6b36f61c05dfd6e1afc8d4ab  tierzk_groth16_v13p5
+== 4. smoke tests at n = 2^20
+-- p4_on_k12
+-- p5_on_k12
+PASS: v13p5 without TZ_ARRCV2: same 12 Poisson arrivals as v13p4, both policies match the reference
+-- p5_on_cv4_k0
+PASS: v13p5 TZ_ARRCV2=4 k=0: both policies match the reference, arrivals equal burst.py (arrivals policies=2 h2_lines=2 max_abs_diff_ms=0.046 cv2_realized=3.09 arr_ok=1)
+-- p5_on_cv4_k24
+PASS: v13p5 TZ_ARRCV2=4 k=24: both policies match the reference, arrivals equal burst.py (arrivals policies=2 h2_lines=2 max_abs_diff_ms=0.046 cv2_realized=3.09 arr_ok=1)
+== RESULT: PASS
+   pilot pred: ok, setup 0.0 s, one repetition 0.1 s
+   pilot on_even_k0_r0.85_s139_cv4: ok, setup 0.0 s, one repetition 393.2 s
+   pilot on_even_k24_r0.45_s149_cv4: ok, setup 0.0 s, one repetition 405.1 s
+== pilot verdict: ok, full run about 13.3 min
+pilot skipped: pilot spec specs/e10_pilot.toml passed earlier in this job (650) with the same commit
+== 20261207-231207_pred: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      0.103 s
+== 20261207-231207_on_even_k0_r0.85_s101_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      404.570 s
+== 20261207-231207_on_even_k24_r0.45_s101_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      396.275 s
+== 20261207-231207_on_even_k24_r0.65_s101_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      289.894 s
+== 20261207-231207_on_even_k24_r0.85_s101_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      233.104 s
+== 20261207-231207_on_even_k0_r0.45_s101_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      695.840 s
+== 20261207-231207_on_even_k0_r0.65_s101_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      516.974 s
+== 20261207-231207_on_even_k0_r0.65_s103_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      521.718 s
+== 20261207-231207_on_even_k24_r0.65_s103_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      291.757 s
+== 20261207-231207_on_even_k24_r0.45_s103_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      403.584 s
+== 20261207-231207_on_even_k0_r0.45_s103_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      708.091 s
+== 20261207-231207_on_even_k24_r0.85_s103_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      238.227 s
+== 20261207-231207_on_even_k0_r0.85_s103_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      417.913 s
+== 20261207-231207_on_even_k0_r0.65_s107_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      511.880 s
+== 20261207-231207_on_even_k0_r0.45_s107_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      699.553 s
+== 20261207-231207_on_even_k24_r0.45_s107_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      396.206 s
+== 20261207-231207_on_even_k0_r0.85_s107_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      427.021 s
+== 20261207-231207_on_even_k24_r0.85_s107_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      245.671 s
+== 20261207-231207_on_even_k24_r0.65_s107_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      288.121 s
+== 20261207-231207_on_even_k24_r0.45_s109_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      396.189 s
+== 20261207-231207_on_even_k0_r0.85_s109_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      408.855 s
+== 20261207-231207_on_even_k0_r0.45_s109_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      696.541 s
+== 20261207-231207_on_even_k0_r0.65_s109_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      515.346 s
+== 20261207-231207_on_even_k24_r0.85_s109_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      234.616 s
+== 20261207-231207_on_even_k24_r0.65_s109_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      288.277 s
+== 20261207-231207_on_even_k24_r0.65_s113_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      306.957 s
+== 20261207-231207_on_even_k0_r0.85_s113_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      454.024 s
+== 20261207-231207_on_even_k0_r0.45_s113_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      698.437 s
+== 20261207-231207_on_even_k0_r0.65_s113_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      542.551 s
+== 20261207-231207_on_even_k24_r0.85_s113_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      259.835 s
+== 20261207-231207_on_even_k24_r0.45_s113_cv4: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      398.155 s
+== verdict: ok

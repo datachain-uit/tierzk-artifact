@@ -1,0 +1,112 @@
+2026-12-12T06:54:19+07:00 idle_gate state=exclusive waited_s=5 other_jobs=none foreign_gpu_procs=none util=0
+# tierzk_groth16 gpu=NVIDIA RTX PRO 6000 Blackwell Workstation Edition n=2^26 keys=1 g2=1 g2_file_points=16777216 reps=1 rho=20% k=4 max_B=2
+# vram_used_after_setup_MiB=17940 (matrices 3072 MiB, per-proof vectors 4096 MiB x 2, temps 6144 MiB)
+# reference native B=2 total_ms=9399.5 poly_ms=642.3 msm_gpu_ms=2763.2 read_ms=5943.3 checks_failed=0
+# TZ_FREE_REF: native reference MSM contexts freed
+# v13p6 TZ_PREFETCH=streamed: static batching prefetches the first D streamed tiles of the next pass
+# keyvram preload lgT=24 tiles=20 of=24 placement=even ring_positions=1:2:3:4:5:7:8:9:10:11:13:14:15:16:17:19:20:21:22:23 bytes_MiB=30720 ms=5321.6 vram_free_MiB=48339
+# prefetch: streamed cfg=online-greedy:24:2:b2:hf:w D=2 positions=0:6
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=0,slot=0,arr_ms=3935.1,admit_ms=3935.3,join_tile=0,done_ms=6191.9,take_ms=3935.3
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=1,slot=0,arr_ms=3975.3,admit_ms=6191.9,join_tile=0,done_ms=10130.6,take_ms=6191.9
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=2,slot=1,arr_ms=4701.6,admit_ms=6191.9,join_tile=0,done_ms=10130.6,take_ms=6191.9
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=3,slot=0,arr_ms=6578.9,admit_ms=10130.6,join_tile=0,done_ms=12559.1,take_ms=10130.6
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=4,slot=0,arr_ms=11143.1,admit_ms=12559.1,join_tile=0,done_ms=16442.0,take_ms=12559.1
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=5,slot=1,arr_ms=11617.3,admit_ms=12559.1,join_tile=0,done_ms=16442.0,take_ms=12559.1
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=6,slot=0,arr_ms=19765.0,admit_ms=19765.2,join_tile=0,done_ms=22012.1,take_ms=19765.2
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=7,slot=0,arr_ms=20104.8,admit_ms=22012.1,join_tile=0,done_ms=25908.1,take_ms=22012.1
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=8,slot=1,arr_ms=20662.5,admit_ms=22012.1,join_tile=0,done_ms=25908.1,take_ms=22012.1
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=9,slot=0,arr_ms=21053.4,admit_ms=25908.2,join_tile=0,done_ms=29774.7,take_ms=25908.2
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=10,slot=1,arr_ms=21556.2,admit_ms=25908.2,join_tile=0,done_ms=29774.7,take_ms=25908.2
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=11,slot=0,arr_ms=26428.5,admit_ms=29774.7,join_tile=0,done_ms=32172.8,take_ms=29774.7
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=12,slot=0,arr_ms=31849.0,admit_ms=32172.8,join_tile=0,done_ms=34570.8,take_ms=32172.8
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=13,slot=0,arr_ms=32735.5,admit_ms=34570.8,join_tile=0,done_ms=36948.8,take_ms=34570.8
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=14,slot=0,arr_ms=36336.1,admit_ms=36948.8,join_tile=0,done_ms=39381.3,take_ms=36948.8
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=15,slot=0,arr_ms=39843.7,admit_ms=39843.9,join_tile=0,done_ms=41972.5,take_ms=39843.9
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=16,slot=0,arr_ms=42943.1,admit_ms=42943.3,join_tile=0,done_ms=45066.1,take_ms=42943.3
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=17,slot=0,arr_ms=45603.0,admit_ms=45603.2,join_tile=0,done_ms=47708.0,take_ms=45603.2
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=18,slot=0,arr_ms=46005.4,admit_ms=47708.1,join_tile=0,done_ms=50128.4,take_ms=47708.1
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=19,slot=0,arr_ms=47857.5,admit_ms=50128.4,join_tile=0,done_ms=54015.1,take_ms=50128.4
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=20,slot=1,arr_ms=48170.9,admit_ms=50128.4,join_tile=0,done_ms=54015.1,take_ms=50128.4
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=21,slot=0,arr_ms=49275.0,admit_ms=54015.1,join_tile=0,done_ms=57886.8,take_ms=54015.1
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=22,slot=1,arr_ms=49544.1,admit_ms=54015.1,join_tile=0,done_ms=57886.8,take_ms=54015.1
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=23,slot=0,arr_ms=59637.4,admit_ms=59637.6,join_tile=0,done_ms=61942.9,take_ms=59637.6
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=24,slot=0,arr_ms=61036.4,admit_ms=61943.0,join_tile=0,done_ms=65860.7,take_ms=61943.0
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=25,slot=1,arr_ms=61388.3,admit_ms=61943.0,join_tile=0,done_ms=65860.7,take_ms=61943.0
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=26,slot=0,arr_ms=63218.7,admit_ms=65860.7,join_tile=0,done_ms=69699.4,take_ms=65860.7
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=27,slot=1,arr_ms=64467.2,admit_ms=65860.7,join_tile=0,done_ms=69699.4,take_ms=65860.7
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=28,slot=0,arr_ms=66661.7,admit_ms=69699.5,join_tile=0,done_ms=72101.4,take_ms=69699.5
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=29,slot=0,arr_ms=73150.4,admit_ms=73150.7,join_tile=0,done_ms=75305.4,take_ms=73150.7
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=30,slot=0,arr_ms=79014.7,admit_ms=79014.9,join_tile=0,done_ms=81250.4,take_ms=79014.9
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=31,slot=0,arr_ms=86528.0,admit_ms=86528.2,join_tile=0,done_ms=88783.6,take_ms=86528.2
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=32,slot=0,arr_ms=89030.5,admit_ms=89030.7,join_tile=0,done_ms=91223.9,take_ms=89030.7
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=33,slot=0,arr_ms=92484.1,admit_ms=92484.3,join_tile=0,done_ms=94661.9,take_ms=92484.3
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=34,slot=0,arr_ms=93053.5,admit_ms=94661.9,join_tile=0,done_ms=98497.9,take_ms=94661.9
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=35,slot=1,arr_ms=93382.6,admit_ms=94661.9,join_tile=0,done_ms=98497.9,take_ms=94661.9
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=36,slot=0,arr_ms=93407.5,admit_ms=98497.9,join_tile=0,done_ms=102355.0,take_ms=98497.9
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=37,slot=1,arr_ms=96123.3,admit_ms=98497.9,join_tile=0,done_ms=102355.0,take_ms=98497.9
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=38,slot=0,arr_ms=99188.5,admit_ms=102355.1,join_tile=0,done_ms=106260.2,take_ms=102355.1
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=39,slot=1,arr_ms=99208.3,admit_ms=102355.1,join_tile=0,done_ms=106260.2,take_ms=102355.1
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=40,slot=0,arr_ms=102840.2,admit_ms=106260.2,join_tile=0,done_ms=110150.4,take_ms=106260.2
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=41,slot=1,arr_ms=104448.2,admit_ms=106260.2,join_tile=0,done_ms=110150.4,take_ms=106260.2
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=42,slot=0,arr_ms=105218.3,admit_ms=110150.4,join_tile=0,done_ms=114015.6,take_ms=110150.4
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=43,slot=1,arr_ms=106744.2,admit_ms=110150.4,join_tile=0,done_ms=114015.6,take_ms=110150.4
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=44,slot=0,arr_ms=112304.1,admit_ms=114015.6,join_tile=0,done_ms=117872.5,take_ms=114015.6
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=45,slot=1,arr_ms=112705.0,admit_ms=114015.6,join_tile=0,done_ms=117872.5,take_ms=114015.6
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=46,slot=0,arr_ms=119015.9,admit_ms=119016.1,join_tile=0,done_ms=121155.3,take_ms=119016.1
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=47,slot=0,arr_ms=119773.7,admit_ms=121155.3,join_tile=0,done_ms=123545.0,take_ms=121155.3
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=48,slot=0,arr_ms=121616.5,admit_ms=123545.0,join_tile=0,done_ms=127444.8,take_ms=123545.0
+# ev,cfg=online-greedy:24:2:b2:hf:w,proof=49,slot=1,arr_ms=121951.2,admit_ms=123545.0,join_tile=0,done_ms=127444.8,take_ms=123545.0
+tierzk_online,n=2^26,g2=1,cfg=online-greedy:24:2:b2:hf:w,lambda=0.410,norm=1,narr=50,seed=101,thru_per_s=0.3909,p50_s=5.299,mean_s=5.041,p90_s=8.219,p99_s=8.797,max_s=8.948,msm_mismatch=0,vram_cfg_MiB=49396
+# ev,cfg=online-carousel:24:2:b2:hf,proof=0,slot=0,arr_ms=3935.1,admit_ms=4126.4,join_tile=0,done_ms=8017.9,take_ms=3935.4
+# ev,cfg=online-carousel:24:2:b2:hf,proof=1,slot=1,arr_ms=3975.3,admit_ms=4318.2,join_tile=0,done_ms=8017.9,take_ms=4126.5
+# ev,cfg=online-carousel:24:2:b2:hf,proof=2,slot=1,arr_ms=4701.6,admit_ms=8209.6,join_tile=0,done_ms=11968.4,take_ms=8017.9
+# ev,cfg=online-carousel:24:2:b2:hf,proof=3,slot=0,arr_ms=6578.9,admit_ms=8401.4,join_tile=0,done_ms=11968.4,take_ms=8209.6
+# ev,cfg=online-carousel:24:2:b2:hf,proof=4,slot=0,arr_ms=11143.1,admit_ms=12160.1,join_tile=0,done_ms=15935.3,take_ms=11968.4
+# ev,cfg=online-carousel:24:2:b2:hf,proof=5,slot=1,arr_ms=11617.3,admit_ms=12352.1,join_tile=0,done_ms=15935.3,take_ms=12160.1
+# ev,cfg=online-carousel:24:2:b2:hf,proof=6,slot=1,arr_ms=19765.0,admit_ms=19956.3,join_tile=0,done_ms=23687.4,take_ms=19765.2
+# ev,cfg=online-carousel:24:2:b2:hf,proof=7,slot=0,arr_ms=20104.8,admit_ms=20352.5,join_tile=2,done_ms=24284.9,take_ms=20160.8
+# ev,cfg=online-carousel:24:2:b2:hf,proof=8,slot=1,arr_ms=20662.5,admit_ms=23879.1,join_tile=0,done_ms=27639.4,take_ms=23687.5
+# ev,cfg=online-carousel:24:2:b2:hf,proof=9,slot=0,arr_ms=21053.4,admit_ms=24476.9,join_tile=2,done_ms=28235.6,take_ms=24285.0
+# ev,cfg=online-carousel:24:2:b2:hf,proof=10,slot=1,arr_ms=21556.2,admit_ms=27831.3,join_tile=0,done_ms=31559.3,take_ms=27639.5
+# ev,cfg=online-carousel:24:2:b2:hf,proof=11,slot=0,arr_ms=26428.5,admit_ms=28427.6,join_tile=2,done_ms=31853.0,take_ms=28235.6
+# ev,cfg=online-carousel:24:2:b2:hf,proof=12,slot=0,arr_ms=31849.0,admit_ms=32044.9,join_tile=2,done_ms=35308.9,take_ms=31853.0
+# ev,cfg=online-carousel:24:2:b2:hf,proof=13,slot=1,arr_ms=32735.5,admit_ms=32935.9,join_tile=11,done_ms=35987.7,take_ms=32743.9
+# ev,cfg=online-carousel:24:2:b2:hf,proof=14,slot=1,arr_ms=36336.1,admit_ms=36528.2,join_tile=11,done_ms=38602.4,take_ms=36336.4
+# ev,cfg=online-carousel:24:2:b2:hf,proof=15,slot=1,arr_ms=39843.7,admit_ms=40035.3,join_tile=11,done_ms=42183.0,take_ms=39843.8
+# ev,cfg=online-carousel:24:2:b2:hf,proof=16,slot=1,arr_ms=42943.1,admit_ms=43134.9,join_tile=11,done_ms=45247.0,take_ms=42943.3
+# ev,cfg=online-carousel:24:2:b2:hf,proof=17,slot=1,arr_ms=45603.0,admit_ms=45794.8,join_tile=11,done_ms=49271.3,take_ms=45603.1
+# ev,cfg=online-carousel:24:2:b2:hf,proof=18,slot=0,arr_ms=46005.4,admit_ms=46220.5,join_tile=16,done_ms=49928.4,take_ms=46028.7
+# ev,cfg=online-carousel:24:2:b2:hf,proof=19,slot=1,arr_ms=47857.5,admit_ms=49463.2,join_tile=11,done_ms=53170.2,take_ms=49271.3
+# ev,cfg=online-carousel:24:2:b2:hf,proof=20,slot=0,arr_ms=48170.9,admit_ms=50120.3,join_tile=16,done_ms=53830.7,take_ms=49928.4
+# ev,cfg=online-carousel:24:2:b2:hf,proof=21,slot=1,arr_ms=49275.0,admit_ms=53362.1,join_tile=11,done_ms=57072.9,take_ms=53170.2
+# ev,cfg=online-carousel:24:2:b2:hf,proof=22,slot=0,arr_ms=49544.1,admit_ms=54022.6,join_tile=16,done_ms=57525.9,take_ms=53830.7
+# ev,cfg=online-carousel:24:2:b2:hf,proof=23,slot=0,arr_ms=59637.4,admit_ms=59829.0,join_tile=16,done_ms=62909.6,take_ms=59637.6
+# ev,cfg=online-carousel:24:2:b2:hf,proof=24,slot=1,arr_ms=61036.4,admit_ms=61284.6,join_tile=3,done_ms=65179.7,take_ms=61092.8
+# ev,cfg=online-carousel:24:2:b2:hf,proof=25,slot=0,arr_ms=61388.3,admit_ms=63101.3,join_tile=16,done_ms=66958.8,take_ms=62909.6
+# ev,cfg=online-carousel:24:2:b2:hf,proof=26,slot=1,arr_ms=63218.7,admit_ms=65372.0,join_tile=3,done_ms=69212.7,take_ms=65179.7
+# ev,cfg=online-carousel:24:2:b2:hf,proof=27,slot=0,arr_ms=64467.2,admit_ms=67150.7,join_tile=16,done_ms=71000.7,take_ms=66958.8
+# ev,cfg=online-carousel:24:2:b2:hf,proof=28,slot=1,arr_ms=66661.7,admit_ms=69404.7,join_tile=3,done_ms=72265.2,take_ms=69212.7
+# ev,cfg=online-carousel:24:2:b2:hf,proof=29,slot=1,arr_ms=73150.4,admit_ms=73342.4,join_tile=3,done_ms=75683.3,take_ms=73150.7
+# ev,cfg=online-carousel:24:2:b2:hf,proof=30,slot=1,arr_ms=79014.7,admit_ms=79206.3,join_tile=3,done_ms=81707.6,take_ms=79014.9
+# ev,cfg=online-carousel:24:2:b2:hf,proof=31,slot=1,arr_ms=86528.0,admit_ms=86719.2,join_tile=3,done_ms=89468.9,take_ms=86528.1
+# ev,cfg=online-carousel:24:2:b2:hf,proof=32,slot=0,arr_ms=89030.5,admit_ms=89290.0,join_tile=2,done_ms=91715.2,take_ms=89098.4
+# ev,cfg=online-carousel:24:2:b2:hf,proof=33,slot=0,arr_ms=92484.1,admit_ms=92675.5,join_tile=2,done_ms=96199.7,take_ms=92484.3
+# ev,cfg=online-carousel:24:2:b2:hf,proof=34,slot=1,arr_ms=93053.5,admit_ms=93387.0,join_tile=7,done_ms=97224.9,take_ms=93195.7
+# ev,cfg=online-carousel:24:2:b2:hf,proof=35,slot=0,arr_ms=93382.6,admit_ms=96391.6,join_tile=2,done_ms=100205.5,take_ms=96199.7
+# ev,cfg=online-carousel:24:2:b2:hf,proof=36,slot=1,arr_ms=93407.5,admit_ms=97416.7,join_tile=7,done_ms=101207.5,take_ms=97224.9
+# ev,cfg=online-carousel:24:2:b2:hf,proof=37,slot=0,arr_ms=96123.3,admit_ms=100397.5,join_tile=2,done_ms=104209.0,take_ms=100205.5
+# ev,cfg=online-carousel:24:2:b2:hf,proof=38,slot=1,arr_ms=99188.5,admit_ms=101399.2,join_tile=7,done_ms=105228.1,take_ms=101207.5
+# ev,cfg=online-carousel:24:2:b2:hf,proof=39,slot=0,arr_ms=99208.3,admit_ms=104400.8,join_tile=2,done_ms=108225.6,take_ms=104209.0
+# ev,cfg=online-carousel:24:2:b2:hf,proof=40,slot=1,arr_ms=102840.2,admit_ms=105419.9,join_tile=7,done_ms=109228.0,take_ms=105228.2
+# ev,cfg=online-carousel:24:2:b2:hf,proof=41,slot=0,arr_ms=104448.2,admit_ms=108417.7,join_tile=2,done_ms=112239.8,take_ms=108225.6
+# ev,cfg=online-carousel:24:2:b2:hf,proof=42,slot=1,arr_ms=105218.3,admit_ms=109419.9,join_tile=7,done_ms=113264.4,take_ms=109228.1
+# ev,cfg=online-carousel:24:2:b2:hf,proof=43,slot=0,arr_ms=106744.2,admit_ms=112431.9,join_tile=2,done_ms=116274.7,take_ms=112239.9
+# ev,cfg=online-carousel:24:2:b2:hf,proof=44,slot=1,arr_ms=112304.1,admit_ms=113456.4,join_tile=7,done_ms=117275.4,take_ms=113264.4
+# ev,cfg=online-carousel:24:2:b2:hf,proof=45,slot=0,arr_ms=112705.0,admit_ms=116466.8,join_tile=2,done_ms=119056.2,take_ms=116274.7
+# ev,cfg=online-carousel:24:2:b2:hf,proof=46,slot=0,arr_ms=119015.9,admit_ms=119248.4,join_tile=2,done_ms=122809.7,take_ms=119056.2
+# ev,cfg=online-carousel:24:2:b2:hf,proof=47,slot=1,arr_ms=119773.7,admit_ms=119980.8,join_tile=7,done_ms=123812.3,take_ms=119788.9
+# ev,cfg=online-carousel:24:2:b2:hf,proof=48,slot=0,arr_ms=121616.5,admit_ms=123001.9,join_tile=2,done_ms=126823.3,take_ms=122809.7
+# ev,cfg=online-carousel:24:2:b2:hf,proof=49,slot=1,arr_ms=121951.2,admit_ms=124004.4,join_tile=7,done_ms=127355.9,take_ms=123812.4
+tierzk_online,n=2^26,g2=1,cfg=online-carousel:24:2:b2:hf,lambda=0.410,norm=1,narr=50,seed=101,thru_per_s=0.3926,p50_s=5.207,mean_s=5.294,p90_s=7.982,p99_s=9.530,max_s=10.003,msm_mismatch=0,vram_cfg_MiB=49396
+prefetch_want=0:6 prefetch_got=0:6 pf_ok=1
+cell cfg=even_k20 rho=0.85 seed=101 lambda=0.41 order=static_first gate=exclusive shared=0 nvme_read_mib=473088 exit=0 start=2026-12-12T06:54:19+07:00 static_mean_s=5.041 tierzk_mean_s=5.294 static_p90_s=8.219 tierzk_p90_s=7.982 static_thru=0.3909 tierzk_thru=0.3926 reduction_pct=-5.019 prefetch_ok=1 e12a_ok=1

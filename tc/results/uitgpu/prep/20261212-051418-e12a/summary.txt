@@ -1,0 +1,9 @@
+PASS: build v13p6
+PASS: v13p6 without TZ_PREFETCH: same 12 Poisson arrivals as v13p5, both policies match the reference, no streamed prefetch
+PASS: v13p6 TZ_PREFETCH=streamed even_k0: both policies match the reference, same arrivals, prefetch_want=0:1 prefetch_got=0:1 pf_ok=1
+PASS: v13p6 TZ_PREFETCH=streamed even_k16: both policies match the reference, same arrivals, prefetch_want=0:3 prefetch_got=0:3 pf_ok=1
+PASS: v13p6 TZ_PREFETCH=streamed even_k20: both policies match the reference, same arrivals, prefetch_want=0:6 prefetch_got=0:6 pf_ok=1
+PASS: v13p6 TZ_PREFETCH=streamed even_k24: both policies match the reference, same arrivals, prefetch_want=none prefetch_got=none pf_ok=1
+PASS: v13p6 TZ_PREFETCH=streamed block_k16: both policies match the reference, same arrivals, prefetch_want=16:17 prefetch_got=16:17 pf_ok=1
+PASS: v13p6 TZ_PREFETCH=streamed block_k22: both policies match the reference, same arrivals, prefetch_want=22:23 prefetch_got=22:23 pf_ok=1
+== RESULT: PASS

@@ -1,0 +1,18 @@
+[meta]
+exp = "E0"
+description = "Smoke test of the lab channel: a tiny CPU task, to check that runs, results and provenance arrive."
+
+[guard]
+pilot = false        # channel test: no pilot needed; real experiments keep the default (pilot = true)
+
+[defaults]
+reps = 5
+warmup = 1
+timeout_s = 120
+
+[[bench]]
+name = "sum_1e6"
+params = { n = 1000000 }
+run = "python3 -c 'import time; t=time.perf_counter(); s=sum(range({n})); print(f\"inner_ms {{(time.perf_counter()-t)*1e3:.3f}}\")'"
+metrics = { inner_ms = 'inner_ms ([0-9.]+)' }
+check = 'inner_ms [0-9]'

@@ -1,0 +1,42 @@
+# E12a REGISTERED PREDICTIONS (proposed experiment), written 2026-12-12T05:15:16+0700 before any E12a run; calibration pred_rm_recal_full.json md5 f61090f1, e9p2_static_prefetch.py md5 6a517071, pred_e12a.py md5 6d4cea00
+# cell: reduction TierZK vs st2 (fair static) median (range) over 5 seeds; and vs st (as built, E7 policy) for reference
+even_k0   rho=0.45 R/M 2.393 lam 0.15: vs st2  +23.4 (+21.0..+26.3) | vs st  +23.4
+even_k0   rho=0.65 R/M 2.393 lam 0.21: vs st2  +24.5 (+22.5..+26.6) | vs st  +24.5
+even_k0   rho=0.85 R/M 2.393 lam 0.28: vs st2  +22.5 (+20.2..+24.9) | vs st  +22.5
+even_k16  rho=0.45 R/M 1.085 lam 0.19: vs st2   +5.9 (+3.3..+6.9) | vs st   +6.1
+even_k16  rho=0.65 R/M 1.085 lam 0.27: vs st2   +5.5 (+4.2..+8.9) | vs st   +7.0
+even_k16  rho=0.85 R/M 1.085 lam 0.35: vs st2   +9.0 (+8.3..+9.9) | vs st   +8.7
+even_k19  rho=0.45 R/M 0.723 lam 0.21: vs st2   -3.1 (-4.4..-0.1) | vs st   -1.1
+even_k19  rho=0.65 R/M 0.723 lam 0.30: vs st2   +0.3 (-2.7..+4.2) | vs st   +1.5
+even_k19  rho=0.85 R/M 0.723 lam 0.40: vs st2   +1.4 (+0.3..+6.4) | vs st   +2.5
+even_k20  rho=0.45 R/M 0.586 lam 0.22: vs st2   -7.9 (-12.0..-6.5) | vs st   -2.1
+even_k20  rho=0.65 R/M 0.586 lam 0.31: vs st2   -6.6 (-10.4..-3.6) | vs st   -0.8
+even_k20  rho=0.85 R/M 0.586 lam 0.41: vs st2   -4.7 (-7.3..-1.2) | vs st   +0.5
+even_k21  rho=0.45 R/M 0.450 lam 0.22: vs st2  -14.5 (-16.2..-13.0) | vs st   -8.2
+even_k21  rho=0.65 R/M 0.450 lam 0.32: vs st2  -10.7 (-14.0..-10.2) | vs st   -6.1
+even_k21  rho=0.85 R/M 0.450 lam 0.42: vs st2  -11.1 (-12.8..-8.1) | vs st   -4.4
+even_k22  rho=0.45 R/M 0.306 lam 0.24: vs st2  -19.1 (-20.0..-15.3) | vs st  -10.4
+even_k22  rho=0.65 R/M 0.306 lam 0.34: vs st2  -18.3 (-18.5..-15.1) | vs st  -10.5
+even_k22  rho=0.85 R/M 0.306 lam 0.45: vs st2  -14.5 (-16.8..-10.3) | vs st   -7.7
+even_k24  rho=0.45 R/M 0.000 lam 0.27: vs st2  -11.5 (-13.9..-9.3) | vs st  -11.5
+even_k24  rho=0.65 R/M 0.000 lam 0.39: vs st2   -9.1 (-11.4..-8.3) | vs st   -9.1
+even_k24  rho=0.85 R/M 0.000 lam 0.52: vs st2   -5.2 (-7.0..-4.1) | vs st   -5.2
+block_k16 rho=0.45 R/M 1.042 lam 0.22: vs st2   +5.9 (+5.6..+11.9) | vs st  +13.2
+block_k16 rho=0.65 R/M 1.042 lam 0.32: vs st2   +6.8 (+4.3..+10.1) | vs st  +12.8
+block_k16 rho=0.85 R/M 1.042 lam 0.42: vs st2   +7.3 (+4.9..+9.0) | vs st  +12.3
+block_k20 rho=0.45 R/M 0.572 lam 0.24: vs st2   -3.2 (-3.4..+1.6) | vs st   +4.9
+block_k20 rho=0.65 R/M 0.572 lam 0.35: vs st2   +0.3 (-3.5..+4.7) | vs st   +6.1
+block_k20 rho=0.85 R/M 0.572 lam 0.46: vs st2   +2.4 (-0.2..+3.1) | vs st   +6.3
+block_k22 rho=0.45 R/M 0.304 lam 0.25: vs st2  -11.4 (-15.5..-11.3) | vs st   -1.5
+block_k22 rho=0.65 R/M 0.304 lam 0.37: vs st2   -8.0 (-11.2..-3.0) | vs st   +0.1
+block_k22 rho=0.85 R/M 0.304 lam 0.48: vs st2   -3.4 (-5.9..-0.1) | vs st   +1.6
+## R/M* of the even arm against st2, per load
+rho=0.45: 0.847
+rho=0.65: 0.716
+rho=0.85: 0.692
+## block minus even against st2, k = 16, 20, 22 (median of seed pairs pooled over loads)
+k=16: median -0.0 (-5.0..+5.3), block larger in 7/15
+k=20: median +6.8 (+1.8..+11.7), block larger in 15/15
+k=22: median +9.5 (+3.6..+16.7), block larger in 15/15
+txt md5 f7c40c959b9778600312d4979f98bc7a json md5 c4db712c7fb8e0812dee75de7ffcbe2c
+pred_same=1

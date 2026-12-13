@@ -1,0 +1,52 @@
+# E12a SCORE (tierzk_tc). results results/uitgpu/E12a; registered pred_e12a_registered.json md5 05dcc04e; score_e12a.py md5 be232bb4
+processes 150 of 150; valid 150; excluded 0 (0 with MSM mismatch)
+## 1. cells: reduction of TierZK against st2 (median over seeds, TierZK faster in n), registered model median
+even  k= 0 rho=0.45 R/M 2.393:  +24.3% (5/5); model  +23.4%
+even  k= 0 rho=0.65 R/M 2.393:  +26.0% (5/5); model  +24.5%
+even  k= 0 rho=0.85 R/M 2.393:  +23.4% (5/5); model  +22.5%
+even  k=16 rho=0.45 R/M 1.085:   +5.1% (5/5); model   +5.9%
+even  k=16 rho=0.65 R/M 1.085:   +6.1% (5/5); model   +5.5%
+even  k=16 rho=0.85 R/M 1.085:   +9.0% (5/5); model   +9.0%
+even  k=19 rho=0.45 R/M 0.723:   -1.1% (0/5); model   -3.1%
+even  k=19 rho=0.65 R/M 0.723:   +0.2% (3/5); model   +0.3%
+even  k=19 rho=0.85 R/M 0.723:   +3.3% (4/5); model   +1.4%
+even  k=20 rho=0.45 R/M 0.586:   -8.4% (0/5); model   -7.9%
+even  k=20 rho=0.65 R/M 0.586:   -7.5% (0/5); model   -6.6%
+even  k=20 rho=0.85 R/M 0.586:   -5.0% (0/5); model   -4.7%
+even  k=21 rho=0.45 R/M 0.450:  -15.4% (0/5); model  -14.5%
+even  k=21 rho=0.65 R/M 0.450:  -13.5% (0/5); model  -10.7%
+even  k=21 rho=0.85 R/M 0.450:   -9.1% (0/5); model  -11.1%
+even  k=22 rho=0.45 R/M 0.306:  -22.4% (0/5); model  -19.1%
+even  k=22 rho=0.65 R/M 0.306:  -17.3% (0/5); model  -18.3%
+even  k=22 rho=0.85 R/M 0.306:  -13.6% (0/5); model  -14.5%
+even  k=24 rho=0.45 R/M 0.000:  -11.4% (0/5); model  -11.5%
+even  k=24 rho=0.65 R/M 0.000:   -9.3% (0/5); model   -9.1%
+even  k=24 rho=0.85 R/M 0.000:   -4.5% (0/5); model   -5.2%
+block k=16 rho=0.45 R/M 1.042:   +7.8% (5/5); model   +5.9%
+block k=16 rho=0.65 R/M 1.042:   +7.9% (5/5); model   +6.8%
+block k=16 rho=0.85 R/M 1.042:   +6.4% (5/5); model   +7.3%
+block k=20 rho=0.45 R/M 0.572:   -1.0% (2/5); model   -3.2%
+block k=20 rho=0.65 R/M 0.572:   +0.8% (3/5); model   +0.3%
+block k=20 rho=0.85 R/M 0.572:   +3.8% (5/5); model   +2.4%
+block k=22 rho=0.45 R/M 0.304:  -14.7% (0/5); model  -11.4%
+block k=22 rho=0.65 R/M 0.304:  -10.5% (0/5); model   -8.0%
+block k=22 rho=0.85 R/M 0.304:   -4.8% (0/5); model   -3.4%
+## 2. P-F1 anchors
+rho=0.45: k=0 TierZK faster 5/5; k=24 st2 faster 5/5
+rho=0.65: k=0 TierZK faster 5/5; k=24 st2 faster 5/5
+rho=0.85: k=0 TierZK faster 5/5; k=24 st2 faster 5/5
+P-F1 HOLDS
+## 3. P-F2 crossover R/M* of the even arm against st2 (bootstrap 10000, seeds resampled within level)
+rho=0.45: measured R/M* 0.788, 95% [0.736, 0.885] (10000 of 10000 resamples cross); registered 0.847; holds: True
+rho=0.65: measured R/M* 0.72, 95% [0.686, 0.833] (10000 of 10000 resamples cross); registered 0.716; holds: True
+rho=0.85: measured R/M* 0.669, 95% [0.648, 0.769] (10000 of 10000 resamples cross); registered 0.692; holds: True
+P-F2 HOLDS
+## 4. P-F3 placement: block minus even reduction, 15 seed pairs pooled over loads, exact Wilcoxon, Holm over k = 20, 22
+k=20: median +7.7 points over 15 pairs, block larger in 15; p 3.05e-05, Holm 6.1e-05
+k=22: median +6.8 points over 15 pairs, block larger in 15; p 3.05e-05, Holm 6.1e-05
+k=16: median +1.3 points over 15 pairs (within 3 of zero: True)
+P-F3 HOLDS
+## 5. P-F4 accuracy of the registered model (abs error of each policy mean latency per process)
+errors n=300: median 3.8%, max 11.7%; P-F4 HOLDS
+## 6. P-F5 policy choice (model picks TierZK where its registered median reduction is positive; ties: |median| < 1 point)
+right 28, wrong 0 [], ties 2 of 30; P-F5 HOLDS

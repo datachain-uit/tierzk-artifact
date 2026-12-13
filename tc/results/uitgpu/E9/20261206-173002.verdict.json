@@ -1,0 +1,20 @@
+{
+ "verdict": "ok",
+ "reasons": [],
+ "stamp": "20261206-173002",
+ "spec": "specs/e9_pred.toml",
+ "spec_sha": "2d2b88f3fe0ebd2cb84f93f9fb4d264c5059dd8d92675fd8239c3e70734725b3",
+ "commit": "576695c0ff677c1b166d7d1442fef4202a67c436",
+ "machine": "uitgpu",
+ "repetitions": 1,
+ "not_usable": 0,
+ "measured": 1,
+ "measured_not_usable": 0,
+ "finished": "2026-12-06T17:30:03+07:00",
+ "elapsed_h": 0.0001,
+ "benches": {
+  "pred_rm": "ok"
+ },
+ "pilot": null,
+ "pilot_skipped": ""
+}

@@ -1,0 +1,113 @@
+--- tierzk_groth16_v13p3.cu	2026-11-06 02:30:06.350968596 +0000
++++ tierzk_groth16_v13p4.cu	2026-12-06 08:57:00.315613241 +0000
+@@ -1,3 +1,10 @@
++// v13p4 (2026-12-06, tierzk_tc experiment E7): v13p3 + TZ_KEYVRAM_TILES=k. Only k of the G ring tiles of the largest tile size are held in
++//   device memory, evenly spaced over the H-first ring order: ring position g is resident iff floor((g+1)k/G) > floor(gk/G). Their reads
++//   become no-ops and their MSMs read the points in place, as TZ_KEYVRAM=1 does for every tile (TZ_KEYVRAM=1 is now k = G).
++//   TZ_KEYVRAM_TILES=block:k holds the first k ring positions instead (H, A, B1, L, then B2: k = 16 is the whole G1 part). Streamed
++//   tiles use the D ring buffers as before. Trace lines end with res=0/1; event lines end with take_ms (the proof leaves the queue:
++//   batch start for static batching, start of POLY for the carousel). Without TZ_KEYVRAM_TILES the program computes and schedules exactly
++//   as v13p3; only the two output fields are added.
+ // v13p3 (2026-11-03): v13p2 + cfg flag "cb" for online-carousel (admission only at key-component boundaries; campaign P3). Without "cb" identical to v13p2.
+ // v13p2 (2026-11-02): v13 + two switches for the post-hoc campaign P2 only; without them the program behaves exactly as v13.
+ //   TZ_NODIRECT=1: open the key files without O_DIRECT (reads go through the page cache: "fast storage").
+@@ -287,24 +294,30 @@
+ static void read_tile_raw(const tl_t& x, size_t tn, char* dst) {
+     if (x.j < 4) read_full(FDS[x.j], dst, tn * PT, (off_t)(HDR + x.t * tn * PT)); else read_g2(dst, x.t * (tn / 2), tn / 2);
+ }
+-// v13p2 TZ_KEYVRAM: the whole key as device-resident tiles of one size (KV_TN points); tile t of component j at index KV_OFF[j] + t
+-static bool KEYVRAM = false; static char* KV_BASE = nullptr; static size_t KV_TN = 0; static size_t KV_OFF[5] = {0, 0, 0, 0, 0};
++// v13p2 TZ_KEYVRAM, v13p4 TZ_KEYVRAM_TILES: resident tiles of one size (KV_TN points); tile t of component j sits in device slot KV_SLOT[j][t]
++static bool KEYVRAM = false; static char* KV_BASE = nullptr; static size_t KV_TN = 0;
++static std::vector<long> KV_SLOT[5];   // -1: the tile is streamed from storage
+ static bool kv_on(size_t tn) { return KEYVRAM && KV_BASE && KV_TN == tn; }
+-static affine_t* kv_ptr(const tl_t& x, size_t tn) { return (affine_t*)(KV_BASE + (KV_OFF[x.j] + x.t) * tn * PT); }
+-static void kv_preload(int lgT, char* staging) {
+-    size_t tn = (size_t)1 << lgT, tot = 0; for (int j = 0; j < NC; j++) { KV_OFF[j] = tot; tot += tiles_of(j, tn); }
+-    double a = now_ms(); CK(cudaMalloc((void**)&KV_BASE, tot * tn * PT));
+-    for (int j = 0; j < NC; j++) for (size_t t = 0; t < tiles_of(j, tn); t++) { tl_t x{j, t}; read_tile_raw(x, tn, staging); CK(cudaMemcpy(KV_BASE + (KV_OFF[j] + t) * tn * PT, staging, tn * PT, cudaMemcpyHostToDevice)); }
++static bool kv_res(const tl_t& x, size_t tn) { return kv_on(tn) && KV_SLOT[x.j][x.t] >= 0; }
++static affine_t* kv_ptr(const tl_t& x, size_t tn) { return (affine_t*)(KV_BASE + (size_t)KV_SLOT[x.j][x.t] * tn * PT); }
++static void kv_preload(int lgT, char* staging, long k, bool block) {   // k < 0: every tile (TZ_KEYVRAM=1); block: first k positions
++    size_t tn = (size_t)1 << lgT; const std::vector<tl_t> S = ring_seq(tn, true); const size_t G = S.size();
++    const size_t kk = (k < 0 || (size_t)k > G) ? G : (size_t)k;
++    for (int j = 0; j < NC; j++) KV_SLOT[j].assign(tiles_of(j, tn), -1);
++    size_t nres = 0; std::string pos;
++    for (size_t g = 0; g < G; g++) if (block ? g < kk : ((g + 1) * kk) / G > (g * kk) / G) { KV_SLOT[S[g].j][S[g].t] = (long)nres++; pos += (pos.empty() ? "" : ":") + std::to_string(g); }
++    double a = now_ms(); if (nres) CK(cudaMalloc((void**)&KV_BASE, nres * tn * PT));
++    for (size_t g = 0; g < G; g++) { const tl_t& x = S[g]; const long sl = KV_SLOT[x.j][x.t]; if (sl < 0) continue; read_tile_raw(x, tn, staging); CK(cudaMemcpy(KV_BASE + (size_t)sl * tn * PT, staging, tn * PT, cudaMemcpyHostToDevice)); }
+     CK(cudaDeviceSynchronize()); KV_TN = tn; size_t f, t2; CK(cudaMemGetInfo(&f, &t2));
+-    printf("# keyvram preload lgT=%d tiles=%zu bytes_MiB=%zu ms=%.1f vram_free_MiB=%zu\n", lgT, tot, (tot * tn * PT) >> 20, now_ms() - a, f >> 20);
++    printf("# keyvram preload lgT=%d tiles=%zu of=%zu placement=%s ring_positions=%s bytes_MiB=%zu ms=%.1f vram_free_MiB=%zu\n", lgT, nres, G, block ? "block" : "even", pos.empty() ? "none" : pos.c_str(), (nres * tn * PT) >> 20, now_ms() - a, f >> 20);
+ }
+-static void read_tile(const tl_t& x, size_t tn, char* dst) { if (kv_on(tn)) return; read_tile_raw(x, tn, dst); }   // key in device memory: nothing to read
++static void read_tile(const tl_t& x, size_t tn, char* dst) { if (kv_res(x, tn)) return; read_tile_raw(x, tn, dst); }   // resident tile: nothing to read
+ static msm2_type* msm2_for(int lgT) { if (!MSM2_TILE.count(lgT)) MSM2_TILE[lgT] = new msm2_type(nullptr, N); return MSM2_TILE[lgT]; }
+ static msm_type* msm1_for(int lgT) { if (!MSM_TILE.count(lgT)) MSM_TILE[lgT] = new msm_type(nullptr, N); return MSM_TILE[lgT]; }
+ // one tile for one proof: adds the tile's MSM to the proof's accumulator of component x.j
+ static void exec_tile(const tl_t& x, size_t tn, int lgT, affine_t* hbuf, affine_t* dp, int b, blst_p1* acc1, blst_p2& acc2, bool last_tile_of_A0) {
+     size_t np = tpts(x.j, tn); scalar_t* sc = scal_for(x.j, b) + x.t * np;
+-    if (kv_on(tn)) dp = kv_ptr(x, tn);   // TZ_KEYVRAM: points already in device memory (G1 and G2)
++    if (kv_res(x, tn)) dp = kv_ptr(x, tn);   // TZ_KEYVRAM(_TILES): points already in device memory (G1 and G2)
+     if (x.j < 4) {
+         point_t out; RustError e = TILE_INVOKE(msm1_for(lgT), out, hbuf, dp, np, sc);
+         CK(cudaDeviceSynchronize()); check_invoke(e); track_vram();
+@@ -357,7 +370,7 @@
+         tce[g] = now_ms() - t0; { std::lock_guard<std::mutex> lk(mu); released = g + 1; } cv.notify_all();
+     }
+     rd.join(); R.read += read_ms;
+-    if (TRACE) for (size_t g = 0; g < G; g++) printf("# trace lgT=%d B=%d g=%zu key=%d rs=%.1f re=%.1f cs=%.1f ce=%.1f\n", lgT, B, g, S[g].j, trs[g], tre[g], tcs[g], tce[g]);
++    if (TRACE) for (size_t g = 0; g < G; g++) printf("# trace lgT=%d B=%d g=%zu key=%d rs=%.1f re=%.1f cs=%.1f ce=%.1f res=%d\n", lgT, B, g, S[g].j, trs[g], tre[g], tcs[g], tce[g], (int)kv_res(S[g], tn));
+ }
+ static run_t run_cfg(const cfg_t& c, bool check, int& fails, affine_t* natbuf, std::vector<affine_t*>& tilebuf) {
+     run_t R; R.sums.assign(c.B * NKEYS, zero_p()); R.sums2.assign(c.B, zero_p2()); CUR_DT = c.dt;
+@@ -411,7 +424,7 @@
+             if (c.warm) pf = std::thread(prefetch);
+             double done = now_rel();
+             for (int b = 0; b < k; b++) {
+-                if (EVENTS) printf("# ev,cfg=%s,proof=%d,slot=%d,arr_ms=%.1f,admit_ms=%.1f,join_tile=0,done_ms=%.1f\n", c.name.c_str(), next + b, b, arr[next + b], bstart, done);
++                if (EVENTS) printf("# ev,cfg=%s,proof=%d,slot=%d,arr_ms=%.1f,admit_ms=%.1f,join_tile=0,done_ms=%.1f,take_ms=%.1f\n", c.name.c_str(), next + b, b, arr[next + b], bstart, done, bstart);
+                 lat.push_back(done - arr[next + b]); if (!proof_ok(&R.sums[b * NKEYS], R.sums2[b], b, REF, REF2)) bad++;
+             }
+             next += k;
+@@ -426,15 +439,15 @@
+                 { std::lock_guard<std::mutex> lk(mu); filled = g + 1; } cv.notify_all();
+             }
+         });
+-        struct pf_t { int slot; double arr; size_t left; blst_p1 s[NKEYS]; blst_p2 s2; int id; double adm; size_t g0; };
++        struct pf_t { int slot; double arr; size_t left; blst_p1 s[NKEYS]; blst_p2 s2; int id; double adm; size_t g0; double take; };
+         std::vector<pf_t> fl; std::vector<int> freeS; for (int q = SL - 1; q >= 0; q--) freeS.push_back(q);
+         for (size_t g = 0; next < narr || !fl.empty(); g++) {
+             if (fl.empty() && next < narr && arr[next] > now_rel()) wait_until(arr[next]);
+             const bool bnd = !c.cb || g % G == 0 || S[g % G].j != S[(g + G - 1) % G].j;   // v13p3: admission point?
+             while (bnd && next < narr && arr[next] <= now_rel() && !freeS.empty()) {
+-                int sl = freeS.back(); freeS.pop_back(); poly_phase(sl, false, fails);
++                int sl = freeS.back(); freeS.pop_back(); const double take = now_rel(); poly_phase(sl, false, fails);
+                 pf_t pf; pf.slot = sl; pf.arr = arr[next]; pf.left = G; for (int q = 0; q < NKEYS; q++) pf.s[q] = zero_p(); pf.s2 = zero_p2();
+-                pf.id = next; pf.adm = now_rel(); pf.g0 = g % G; fl.push_back(pf); next++;
++                pf.id = next; pf.adm = now_rel(); pf.g0 = g % G; pf.take = take; fl.push_back(pf); next++;
+             }
+             { std::unique_lock<std::mutex> lk(mu); cv.wait(lk, [&] { return filled > g; }); }
+             const tl_t& x = S[g % G];
+@@ -444,7 +457,7 @@
+             double tnow = now_rel();
+             for (auto it = fl.begin(); it != fl.end();) {
+                 if (it->left == 0) {
+-                    if (EVENTS) printf("# ev,cfg=%s,proof=%d,slot=%d,arr_ms=%.1f,admit_ms=%.1f,join_tile=%zu,done_ms=%.1f\n", c.name.c_str(), it->id, it->slot, it->arr, it->adm, it->g0, tnow);
++                    if (EVENTS) printf("# ev,cfg=%s,proof=%d,slot=%d,arr_ms=%.1f,admit_ms=%.1f,join_tile=%zu,done_ms=%.1f,take_ms=%.1f\n", c.name.c_str(), it->id, it->slot, it->arr, it->adm, it->g0, tnow, it->take);
+                     if (EXT_DIR) { for (int q = 0; q < NKEYS; q++) print_ext("ext_ring", c.name, it->slot, q, it->s[q]); if (NC == 5) print_ext2("ext_ring", c.name, it->slot, it->s2); }
+                     lat.push_back(tnow - it->arr); if (!proof_ok(it->s, it->s2, it->slot, REF, REF2)) bad++;
+                     freeS.push_back(it->slot); it = fl.erase(it);
+@@ -544,8 +557,10 @@
+     printf("# reference native B=%d total_ms=%.1f poly_ms=%.1f msm_gpu_ms=%.1f read_ms=%.1f checks_failed=%d\n", maxb, REFR.total, REFR.poly, REFR.msm_gpu, REFR.read, fails);
+     std::vector<blst_p1> REF = REFR.sums; std::vector<blst_p2> REF2 = REFR.sums2;
+     if (getenv("TZ_FREE_REF")) { if (MSM_FULL) { delete MSM_FULL; MSM_FULL = nullptr; } if (MSM2_FULL) { delete MSM2_FULL; MSM2_FULL = nullptr; } CK(cudaDeviceSynchronize()); printf("# TZ_FREE_REF: native reference MSM contexts freed\n"); }
+-    KEYVRAM = getenv("TZ_KEYVRAM") != nullptr;
+-    if (KEYVRAM) { if (!maxlgT) { fprintf(stderr, "TZ_KEYVRAM needs a tiled cfg\n"); return 1; } kv_preload(maxlgT, (char*)tilebuf[0]); }
++    KEYVRAM = getenv("TZ_KEYVRAM") != nullptr || getenv("TZ_KEYVRAM_TILES") != nullptr;
++    if (KEYVRAM) { if (!maxlgT) { fprintf(stderr, "TZ_KEYVRAM needs a tiled cfg\n"); return 1; }
++        const char* kt = getenv("TZ_KEYVRAM_TILES"); const bool blk = kt && strncmp(kt, "block:", 6) == 0;
++        const long kres = kt ? atol(blk ? kt + 6 : kt) : -1; kv_preload(maxlgT, (char*)tilebuf[0], kres, blk); }
+     if (EXT_DIR) for (int b = 0; b < maxb; b++) { for (int j = 0; j < NKEYS; j++) print_ext("ext_ref", "native", b, j, REF[b * NKEYS + j]); if (NC == 5) print_ext2("ext_ref", "native", b, REF2[b]); }
+     auto all_eq = [&](const run_t& R) { for (size_t i = 0; i < R.sums.size(); i++) if (!blst_p1_is_equal(&R.sums[i], &REF[i])) return false;
+         if (NC == 5) for (size_t b = 0; b < R.sums2.size(); b++) if (!blst_p2_is_equal(&R.sums2[b], &REF2[b])) return false; return true; };

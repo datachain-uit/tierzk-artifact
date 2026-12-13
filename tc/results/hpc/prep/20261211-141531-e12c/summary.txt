@@ -1,0 +1,12 @@
+PASS: build v13p6 (sm_90)
+PASS: build gen_bases
+PASS: build gen_g2bases
+PASS: /tmp/tierzk-365856 is on a local disk (/dev/md1       ext4)
+PASS: bases_g1_lg20.bin equals the uitgpu file (b426ebea)
+PASS: bases_g1_lg26.bin equals the uitgpu file (a1692043)
+PASS: bases_g2_lg24.bin equals the uitgpu file (462c4493)
+PASS: node copy equals /datastore (sha256)
+PASS: smoke k=0: st2 and TierZK match the reference, prefetch_want=0:1 prefetch_got=0:1 pf_ok=1
+PASS: smoke k=12: st2 and TierZK match the reference, prefetch_want=0:2 prefetch_got=0:2 pf_ok=1
+PASS: smoke k=24: st2 and TierZK match the reference, prefetch_want=none prefetch_got=none pf_ok=1
+== RESULT: PASS

@@ -1,0 +1,4 @@
+bench,cpu_s,exp,machine,peak_rss_mb,rep,run_id,status,wall_s,metric_arr_diff_ms,metric_nvme_read_mib,metric_reduction_pct,metric_same,metric_shared,metric_static_mean_s,metric_static_p90_s,metric_tierzk_mean_s,metric_tierzk_p90_s,notes,param_cfg,param_cv2,param_lam,param_order,param_rho,param_seed,param_state
+pred,0.1007,E10,uitgpu,17.08,0,20261207-225846-pilot_pred,ok,0.103602,,,,1,,,,,,pilot,,,,,,,pilot
+on_even_k0_r0.85_s139_cv4,416.6423,E10,uitgpu,7821.42,0,20261207-225846-pilot_on_even_k0_r0.85_s139_cv4,ok,393.152168,0.050,2153472,19.988,,0,13.538,22.149,10.832,17.740,pilot,even_k0,4,0.28,static_first,0.85,139,pilot
+on_even_k24_r0.45_s149_cv4,266.4058,E10,uitgpu,7820.93,0,20261207-225846-pilot_on_even_k24_r0.45_s149_cv4,ok,405.134746,0.048,73728,-6.346,,0,3.514,6.494,3.737,6.691,pilot,even_k24,4,0.27,tierzk_first,0.45,149,pilot

@@ -1,0 +1,11 @@
+# E10 REGISTERED PREDICTIONS (tierzk_tc). H2 arrivals CV2 = 4.0, 50 proofs, S = 2, D = 2; calibration and loads of the E7 job (pred_rm_recal_full.json md5 f61090f1, written 2026-12-06T18:53:44+0700); tierzk_model2.py 84e73be3, calib.json 422ae296, tierzk_model_rv.py 3cfaa274, burst.py 6fb4766b, pred_burst.py c0d9e53a
+# Reduction = 1 - TierZK mean / static mean (percent), per seed. W = mean wait (take - arrival), T = mean service (done - take), seconds.
+  even_k0  R/M 2.39 rho=0.45 lambda=0.15: CV2=4 reduction median   25.2% (  21.0..  31.6), TierZK faster in 5/5 | Poisson (E7 cells)   23.4% (  21.0..  26.3) | burst minus Poisson, median of seed pairs   +1.0 points | static mean  8.92 s, TierZK  6.65 s
+  even_k0  R/M 2.39 rho=0.65 lambda=0.21: CV2=4 reduction median   21.4% (  12.8..  24.6), TierZK faster in 5/5 | Poisson (E7 cells)   24.5% (  22.5..  26.6) | burst minus Poisson, median of seed pairs   -2.0 points | static mean 10.78 s, TierZK  8.54 s
+  even_k0  R/M 2.39 rho=0.85 lambda=0.28: CV2=4 reduction median   21.2% (  13.1..  23.8), TierZK faster in 5/5 | Poisson (E7 cells)   22.5% (  20.2..  24.9) | burst minus Poisson, median of seed pairs   -1.1 points | static mean 15.42 s, TierZK 12.15 s
+  even_k24 R/M 0.00 rho=0.45 lambda=0.27: CV2=4 reduction median  -11.9% ( -14.2..  -4.8), TierZK faster in 0/5 | Poisson (E7 cells)  -11.5% ( -13.9..  -9.3) | burst minus Poisson, median of seed pairs   -0.3 points | static mean  2.76 s, TierZK  3.04 s
+  even_k24 R/M 0.00 rho=0.65 lambda=0.39: CV2=4 reduction median   -4.2% (  -6.3..  -2.2), TierZK faster in 0/5 | Poisson (E7 cells)   -9.1% ( -11.4..  -8.3) | burst minus Poisson, median of seed pairs   +4.9 points | static mean  4.66 s, TierZK  4.86 s
+  even_k24 R/M 0.00 rho=0.85 lambda=0.52: CV2=4 reduction median   -2.3% (  -3.3..  -0.8), TierZK faster in 0/5 | Poisson (E7 cells)   -5.2% (  -7.0..  -4.1) | burst minus Poisson, median of seed pairs   +2.8 points | static mean  7.27 s, TierZK  7.45 s
+  even_k0: over the 15 cells with CV2=4, TierZK waits less than static in 15/15 and is served longer in 0/15
+  even_k24: over the 15 cells with CV2=4, TierZK waits less than static in 12/15 and is served longer in 15/15
+pred_burst_ok=1

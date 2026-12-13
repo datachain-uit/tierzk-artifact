@@ -1,0 +1,8 @@
+e9dd138c000a50da2f9169bd8706de25  tierzk_groth16_v13p3
+85a0a05ae2e4f675c64c48248c1b974d  tierzk_groth16_v13p4
+0d6b5e88d097012a2cb0d2c1ce2463d9  gen_bases
+00085aa9e052c2c6e2e4c5108021e97f  gen_g2bases
+db098aa1235a951899de640d1cc543e2  tz/src/tierzk_groth16_v13p3.cu
+e1a36aee5b3c0c414776b892e7fe05cc  tz/src/tierzk_groth16_v13p4.cu
+e1f72745596a6522ad66602d59ee828b  tz/tools/gen_bases.cpp
+3284137dbd123fbe2d061280d9d5f2ed  tz/tools/gen_g2bases.cpp

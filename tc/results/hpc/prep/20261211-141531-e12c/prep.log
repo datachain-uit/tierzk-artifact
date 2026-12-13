@@ -1,0 +1,39 @@
+== prep e12c 20261211-141531 on h200node01 job 365856 commit ca3b4c3a5354ff37f2e5f80bce88e77bffb90cbc local /tmp/tierzk-365856
+== 1. toolchain
+Build cuda_12.9.r12.9/compiler.36037853_0
+nvcc: Build cuda_12.9.r12.9/compiler.36037853_0
+sppark: 69440fd55006489431fef54f0ee45f2b67db7c75
+blst: v0.3.17-47-g4135abf
+g++: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+python3: Python 3.12.3
+GPU 0: NVIDIA H200 (UUID: GPU-793f0faa-6d3a-fbce-a704-fdb3a110d9d5)
+  MIG 2g.35gb     Device  0: (UUID: MIG-f9dfd530-ca4b-5a5e-953f-0f51877c971c)
+NVIDIA H200, 580.126.20
+cpus: 8
+/dev/md1            ext4  1.8T  467G  1.2T  28% /
+10.206.3.12:/nfs-ai nfs4  170T   93T   78T  55% /datastore
+== 2. build (sm_90)
+PASS: build v13p6 (sm_90)
+PASS: build gen_bases
+PASS: build gen_g2bases
+f33964fc5acaf76bd7c75e55a37861d8  tierzk_groth16_v13p6_sm90
+a9be7aa666614aec4281a773723a8222  gen_bases
+cf5a050cc7918624097f1d24c8977117  gen_g2bases
+== 3. base files on /datastore (/datastore/khoavt/lab-data/tz/keys), copy on the node NVMe (/tmp/tierzk-365856)
+PASS: /tmp/tierzk-365856 is on a local disk (/dev/md1       ext4)
+keep /datastore/khoavt/lab-data/tz/keys/bases_g1_lg20.bin
+keep /datastore/khoavt/lab-data/tz/keys/bases_g1_lg26.bin
+keep /datastore/khoavt/lab-data/tz/keys/bases_g2_lg24.bin
+b426ebeaea01fb0722af1480b355b0e28c602866d4f6b7b5699c0d1709d1303d  bases_g1_lg20.bin
+a169204350326c67dfbc699562144b5e9e6594e5f0fd52df11c16abf4d7e787e  bases_g1_lg26.bin
+462c4493e0646324980c37747d77587a8265199c93859cc1083a8d807e4ba6ac  bases_g2_lg24.bin
+PASS: bases_g1_lg20.bin equals the uitgpu file (b426ebea)
+PASS: bases_g1_lg26.bin equals the uitgpu file (a1692043)
+PASS: bases_g2_lg24.bin equals the uitgpu file (462c4493)
+copied to /tmp/tierzk-365856 in 6 s
+PASS: node copy equals /datastore (sha256)
+== 4. smoke tests at n = 2^20 (tiles 2^18, 24-tile ring)
+PASS: smoke k=0: st2 and TierZK match the reference, prefetch_want=0:1 prefetch_got=0:1 pf_ok=1
+PASS: smoke k=12: st2 and TierZK match the reference, prefetch_want=0:2 prefetch_got=0:2 pf_ok=1
+PASS: smoke k=24: st2 and TierZK match the reference, prefetch_want=none prefetch_got=none pf_ok=1
+== RESULT: PASS

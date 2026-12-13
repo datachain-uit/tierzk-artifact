@@ -1,0 +1,126 @@
+{
+ "spec": "specs/e10.toml",
+ "spec_sha256": "8a0b6f7926b3109ca23d5c84a8fa1b67e84f2653dd292310470324ce9836a7c6",
+ "exp": "E10",
+ "description": "E10 of tierzk_tc (PLAN.md 2c): registered predictions recomputed and compared, then 30 online processes with H2 arrivals (CV2 = 4) at the E7 anchors k = 0 and 24, in blocks by seed.",
+ "started": "2026-12-07T23:12:09+07:00",
+ "machine_label": "uitgpu",
+ "machine": {
+  "label": "uitgpu",
+  "hostname": "khkttt-01-414snm4",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cpu_model": "Intel(R) Core(TM) Ultra 9 285K",
+  "cpu_count": 24,
+  "memory": "62.2 GB",
+  "gpus": [
+   "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB, 595.91.07"
+  ],
+  "governor": "powersave",
+  "loadavg": "1.03 1.00 1.09 1/670 568509",
+  "slurm_job": "650",
+  "lab_run_id": null
+ },
+ "git": {
+  "commit": "772423ba964c05afb44e1511f4cd7119d5382c32",
+  "dirty": false,
+  "dirty_files": [],
+  "branch": "HEAD",
+  "frozen_copy": "/local/home/khoavt/data/lab-data/wt/650"
+ },
+ "bench": {
+  "reps": 1,
+  "warmup": 0,
+  "name": "on_even_k0_r0.85_s101_cv4",
+  "params": {
+   "state": "full",
+   "cfg": "even_k0",
+   "rho": "0.85",
+   "seed": "101",
+   "order": "static_first",
+   "cv2": "4",
+   "lam": "0.28"
+  },
+  "run": "bash tz/run/cell_burst.sh $LAB_DATA/tz/e10/{state} {cfg} {rho} {seed} {order} {cv2} {lam}",
+  "timeout_s": 2700,
+  "metrics": {
+   "static_mean_s": "static_mean_s=([0-9.]+)",
+   "tierzk_mean_s": "tierzk_mean_s=([0-9.]+)",
+   "reduction_pct": "reduction_pct=(-?[0-9.]+)",
+   "static_p90_s": "static_p90_s=([0-9.]+)",
+   "tierzk_p90_s": "tierzk_p90_s=([0-9.]+)",
+   "nvme_read_mib": "nvme_read_mib=(-?[0-9]+)",
+   "shared": "shared=([01])",
+   "arr_diff_ms": "max_abs_diff_ms=([0-9.]+)"
+  },
+  "check": "burst_ok=1"
+ },
+ "guard": {
+  "pilot": true,
+  "max_hours": 10,
+  "approve_over_hours": 8,
+  "approved": "Vo Tan Khoa 2026-12-06: E10 (bursty arrivals, about 4 hours on the whole node after E7) approved in the paper chat",
+  "min_free_gb": 5,
+  "fail_fast": 2,
+  "max_fail_ratio": 0.25,
+  "inputs": [
+   "$LAB_DATA/tz/bin/tierzk_groth16_v13p5",
+   "$LAB_DATA/tz/e7/full/lambdas.tsv",
+   "~/tierzk_nvme/bases_g1_lg26.bin",
+   "~/tierzk_nvme/bases_g2_lg24.bin",
+   "tz/model/tierzk_model2.py",
+   "tz/model/calib.json",
+   "tz/model/tierzk_model_rv.py",
+   "tz/model/burst.py",
+   "tz/model/pred_burst.py",
+   "tz/run/cell_burst.sh",
+   "tz/run/arrcheck.py",
+   "tz/run/gate.sh",
+   "tz/run/env.sh",
+   "tz/run/summarize.py",
+   "results/uitgpu/E7/pred_rm_recal_full.json",
+   "tz/e10/pred_burst_registered.txt",
+   "tz/e10/pred_burst_registered.json"
+  ],
+  "inputs_sha256": {
+   "results/uitgpu/E7/pred_rm_recal_full.json": "d45a37f3f101e90922f0e0db6c38fe57a6ada55d951e1d07e60a9431f58b88bb",
+   "tz/e10/pred_burst_registered.txt": "ce719a8a1d6ffd1220a8edd051c5bab2d66adef49891840f9b35b4064ff8f2c9",
+   "tz/e10/pred_burst_registered.json": "7d405f71e5ab4fafa1e233f5abb50d2f975b02e70c38f6e8e66f0bbb21fc7a81"
+  }
+ },
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {
+   "$LAB_DATA/tz/bin/tierzk_groth16_v13p5": "a06b29a658180de4234af67acac0f8fb99498e070d3e6d84f111cabc78c14776",
+   "$LAB_DATA/tz/e7/full/lambdas.tsv": "1c4c0c8d747413859bd7817460b1eb50ebbe8138a6bdbf78841a580eaa32c794",
+   "~/tierzk_nvme/bases_g1_lg26.bin": "a169204350326c67dfbc699562144b5e9e6594e5f0fd52df11c16abf4d7e787e",
+   "~/tierzk_nvme/bases_g2_lg24.bin": "462c4493e0646324980c37747d77587a8265199c93859cc1083a8d807e4ba6ac",
+   "tz/model/tierzk_model2.py": "fcb99cc3440d6dda522910c21c35f1d2dc696965746f981b1239b0179f02ebf6",
+   "tz/model/calib.json": "55153838d826324a4978a38daa12167f07adf226af31931191af3a2bafdfe3be",
+   "tz/model/tierzk_model_rv.py": "b6eaf24cae44d308b8c8eda9f2ae6e18280a39a00637fbe931b6e1bda0670b63",
+   "tz/model/burst.py": "a4b519e696b01eba5841e9f9ba1b14776dc322876d650b20376e2c1be2212e73",
+   "tz/model/pred_burst.py": "93f9a4732e9b94f4bade5ce87867238cbc5837650b971e621a65b1ec4f6f12b4",
+   "tz/run/cell_burst.sh": "d55898ab029ddea65a1c1c82e138bc767d7f7ba640cc209f108b6955f565052d",
+   "tz/run/arrcheck.py": "5c40438e5e97f54b80f17c15253ee88b217f3780032cd46cb739f490858ef086",
+   "tz/run/gate.sh": "c4a8a3816185af1f228d2e9347ea3420b775257ec026a92dc11c6700bc36c370",
+   "tz/run/env.sh": "ca76944ffe272c52c02bd53a8a747240bbf8e43d4b2e6fa35e0d43ae2ba2add2",
+   "tz/run/summarize.py": "7b543732fbd43c64c36debc24c4d2c1c3074088c6339ac28cc4086e3b8d0cd73",
+   "results/uitgpu/E7/pred_rm_recal_full.json": "d45a37f3f101e90922f0e0db6c38fe57a6ada55d951e1d07e60a9431f58b88bb",
+   "tz/e10/pred_burst_registered.txt": "ce719a8a1d6ffd1220a8edd051c5bab2d66adef49891840f9b35b4064ff8f2c9",
+   "tz/e10/pred_burst_registered.json": "7d405f71e5ab4fafa1e233f5abb50d2f975b02e70c38f6e8e66f0bbb21fc7a81"
+  },
+  "free_gb": {
+   "results": 566.17,
+   "LAB_DATA": 3452.99
+  },
+  "slurm_left_s": 42363,
+  "checked": "2026-12-07T23:12:09+07:00"
+ },
+ "pilot": null,
+ "pilot_skipped": "pilot spec specs/e10_pilot.toml passed earlier in this job (650) with the same commit",
+ "finished": "2026-12-07T23:18:54+07:00",
+ "stopped": "",
+ "aborted": ""
+}

@@ -1,0 +1,150 @@
+== job 365856 on h200node01 (hpc) at 2026-12-11T14:15:31+07:00
+== commit ca3b4c3a5354ff37f2e5f80bce88e77bffb90cbc clean (frozen copy /datastore/khoavt/lab-data/wt/365856)
+== cpus allowed: 8  load: 54.21 59.45 47.46
+NVIDIA H200, 580.126.20, 12947 MiB, 38
+== prep e12c 20261211-141531 on h200node01 job 365856 commit ca3b4c3a5354ff37f2e5f80bce88e77bffb90cbc local /tmp/tierzk-365856
+== 1. toolchain
+Build cuda_12.9.r12.9/compiler.36037853_0
+nvcc: Build cuda_12.9.r12.9/compiler.36037853_0
+sppark: 69440fd55006489431fef54f0ee45f2b67db7c75
+blst: v0.3.17-47-g4135abf
+g++: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+python3: Python 3.12.3
+GPU 0: NVIDIA H200 (UUID: GPU-793f0faa-6d3a-fbce-a704-fdb3a110d9d5)
+  MIG 2g.35gb     Device  0: (UUID: MIG-f9dfd530-ca4b-5a5e-953f-0f51877c971c)
+NVIDIA H200, 580.126.20
+cpus: 8
+/dev/md1            ext4  1.8T  467G  1.2T  28% /
+10.206.3.12:/nfs-ai nfs4  170T   93T   78T  55% /datastore
+== 2. build (sm_90)
+PASS: build v13p6 (sm_90)
+PASS: build gen_bases
+PASS: build gen_g2bases
+f33964fc5acaf76bd7c75e55a37861d8  tierzk_groth16_v13p6_sm90
+a9be7aa666614aec4281a773723a8222  gen_bases
+cf5a050cc7918624097f1d24c8977117  gen_g2bases
+== 3. base files on /datastore (/datastore/khoavt/lab-data/tz/keys), copy on the node NVMe (/tmp/tierzk-365856)
+PASS: /tmp/tierzk-365856 is on a local disk (/dev/md1       ext4)
+keep /datastore/khoavt/lab-data/tz/keys/bases_g1_lg20.bin
+keep /datastore/khoavt/lab-data/tz/keys/bases_g1_lg26.bin
+keep /datastore/khoavt/lab-data/tz/keys/bases_g2_lg24.bin
+b426ebeaea01fb0722af1480b355b0e28c602866d4f6b7b5699c0d1709d1303d  bases_g1_lg20.bin
+a169204350326c67dfbc699562144b5e9e6594e5f0fd52df11c16abf4d7e787e  bases_g1_lg26.bin
+462c4493e0646324980c37747d77587a8265199c93859cc1083a8d807e4ba6ac  bases_g2_lg24.bin
+PASS: bases_g1_lg20.bin equals the uitgpu file (b426ebea)
+PASS: bases_g1_lg26.bin equals the uitgpu file (a1692043)
+PASS: bases_g2_lg24.bin equals the uitgpu file (462c4493)
+copied to /tmp/tierzk-365856 in 6 s
+PASS: node copy equals /datastore (sha256)
+== 4. smoke tests at n = 2^20 (tiles 2^18, 24-tile ring)
+PASS: smoke k=0: st2 and TierZK match the reference, prefetch_want=0:1 prefetch_got=0:1 pf_ok=1
+PASS: smoke k=12: st2 and TierZK match the reference, prefetch_want=0:2 prefetch_got=0:2 pf_ok=1
+PASS: smoke k=24: st2 and TierZK match the reference, prefetch_want=none prefetch_got=none pf_ok=1
+== RESULT: PASS
+   pilot kmax: ok, setup 0.0 s, one repetition 258.5 s
+   pilot off_loc_k0: ok, setup 0.0 s, one repetition 301.1 s
+   pilot recal: ok, setup 0.0 s, one repetition 0.1 s
+   pilot on_loc_k0_r0.85_s139: ok, setup 0.0 s, one repetition 986.6 s
+== pilot verdict: ok, full run about 25.8 min
+pilot skipped: pilot spec specs/e12c_pilot.toml passed earlier in this job (365856) with the same commit
+== 20261211-144301_kmax: 1 reps + 0 warm-up on hpc
+   rep   0: ok      256.963 s
+== 20261211-144301_off_loc_k0: 1 reps + 0 warm-up on hpc
+   rep   0: ok      299.376 s
+== 20261211-144301_off_nfs_k0: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1119.261 s
+== 20261211-144301_off_loc_kmax: 1 reps + 0 warm-up on hpc
+   rep   0: ok      295.992 s
+== 20261211-144301_recal: 1 reps + 0 warm-up on hpc
+   rep   0: ok      0.103 s
+== 20261211-144301_on_loc_k0_r0.65_s101: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1295.363 s
+== 20261211-144301_on_loc_k0_r0.45_s101: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1839.480 s
+== 20261211-144301_on_loc_kmax_r0.45_s101: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1778.615 s
+== 20261211-144301_on_loc_kmax_r0.65_s101: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1267.703 s
+== 20261211-144301_on_nfs_k0_r0.45_s101: 1 reps + 0 warm-up on hpc
+   rep   0: ok      5442.844 s
+== 20261211-144301_on_loc_kmax_r0.85_s101: 1 reps + 0 warm-up on hpc
+   rep   0: ok      988.035 s
+== 20261211-144301_on_loc_k0_r0.85_s101: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1010.814 s
+== 20261211-144301_on_nfs_k0_r0.85_s101: 1 reps + 0 warm-up on hpc
+   rep   0: ok      3055.466 s
+== 20261211-144301_on_nfs_k0_r0.65_s101: 1 reps + 0 warm-up on hpc
+   rep   0: ok      3895.256 s
+== 20261211-144301_on_loc_kmax_r0.45_s103: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1778.848 s
+== 20261211-144301_on_loc_kmax_r0.65_s103: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1260.607 s
+== 20261211-144301_on_nfs_k0_r0.45_s103: 1 reps + 0 warm-up on hpc
+   rep   0: ok      5450.165 s
+== 20261211-144301_on_loc_kmax_r0.85_s103: 1 reps + 0 warm-up on hpc
+   rep   0: ok      974.424 s
+== 20261211-144301_on_nfs_k0_r0.65_s103: 1 reps + 0 warm-up on hpc
+   rep   0: ok      3881.048 s
+== 20261211-144301_on_loc_k0_r0.85_s103: 1 reps + 0 warm-up on hpc
+   rep   0: ok      999.253 s
+== 20261211-144301_on_loc_k0_r0.65_s103: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1290.823 s
+== 20261211-144301_on_nfs_k0_r0.85_s103: 1 reps + 0 warm-up on hpc
+   rep   0: ok      3017.110 s
+== 20261211-144301_on_loc_k0_r0.45_s103: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1840.242 s
+== 20261211-144301_on_nfs_k0_r0.65_s107: 1 reps + 0 warm-up on hpc
+   rep   0: ok      3911.517 s
+== 20261211-144301_on_loc_kmax_r0.85_s107: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1014.377 s
+== 20261211-144301_on_nfs_k0_r0.45_s107: 1 reps + 0 warm-up on hpc
+   rep   0: ok      5451.343 s
+== 20261211-144301_on_loc_k0_r0.85_s107: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1040.367 s
+== 20261211-144301_on_loc_kmax_r0.65_s107: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1271.760 s
+== 20261211-144301_on_loc_kmax_r0.45_s107: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1772.842 s
+== 20261211-144301_on_nfs_k0_r0.85_s107: 1 reps + 0 warm-up on hpc
+   rep   0: ok      3111.598 s
+== 20261211-144301_on_loc_k0_r0.65_s107: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1300.012 s
+== 20261211-144301_on_loc_k0_r0.45_s107: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1833.515 s
+== 20261211-144301_on_loc_k0_r0.85_s109: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1024.465 s
+== 20261211-144301_on_loc_kmax_r0.45_s109: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1773.201 s
+== 20261211-144301_on_nfs_k0_r0.85_s109: 1 reps + 0 warm-up on hpc
+   rep   0: ok      3041.409 s
+== 20261211-144301_on_nfs_k0_r0.45_s109: 1 reps + 0 warm-up on hpc
+   rep   0: ok      5432.129 s
+== 20261211-144301_on_loc_kmax_r0.85_s109: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1000.794 s
+== 20261211-144301_on_loc_k0_r0.45_s109: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1833.784 s
+== 20261211-144301_on_loc_kmax_r0.65_s109: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1257.493 s
+== 20261211-144301_on_loc_k0_r0.65_s109: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1287.301 s
+== 20261211-144301_on_nfs_k0_r0.65_s109: 1 reps + 0 warm-up on hpc
+   rep   0: ok      3877.874 s
+== 20261211-144301_on_nfs_k0_r0.65_s113: 1 reps + 0 warm-up on hpc
+   rep   0: ok      3894.068 s
+== 20261211-144301_on_loc_k0_r0.85_s113: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1034.216 s
+== 20261211-144301_on_nfs_k0_r0.85_s113: 1 reps + 0 warm-up on hpc
+   rep   0: ok      3097.751 s
+== 20261211-144301_on_loc_kmax_r0.65_s113: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1282.652 s
+== 20261211-144301_on_loc_kmax_r0.85_s113: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1010.731 s
+== 20261211-144301_on_loc_kmax_r0.45_s113: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1780.921 s
+== 20261211-144301_on_loc_k0_r0.45_s113: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1839.965 s
+== 20261211-144301_on_nfs_k0_r0.45_s113: 1 reps + 0 warm-up on hpc
+   rep   0: ok      5429.368 s
+== 20261211-144301_on_loc_k0_r0.65_s113: 1 reps + 0 warm-up on hpc
+   rep   0: ok      1311.668 s
+== verdict: ok

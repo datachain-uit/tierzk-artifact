@@ -1,0 +1,35 @@
+# E12b REGISTERED PREDICTIONS, written 2026-12-11T10:00:14+0700 before any E12b run; calibration pred_rm_recal_full.json md5 f61090f1, po_model.py md5 e780a8f8, e9p2_static_prefetch.py md5 6a517071, pred_e12b.py md5 47f553f5
+# cell: reduction of mean latency (%), median (range) over 5 seeds: TZ vs st2 | PO vs TZ and PO vs st2 at alpha 0 and alpha 1
+even_k0   rho=0.45 R/M 2.393: TZ vs st2  +23.4 (+21.0..+26.3) | PO vs TZ a0   -1.8 (-2.3..-1.3) a1   -0.9 (-1.1..-0.5) | PO vs st2 a0  +22.1 (+19.6..+24.7) a1  +22.9 (+20.3..+25.5)
+even_k0   rho=0.65 R/M 2.393: TZ vs st2  +24.5 (+22.5..+26.6) | PO vs TZ a0   -2.8 (-4.0..-1.6) a1   -0.2 (-2.1..+0.0) | PO vs st2 a0  +21.9 (+21.0..+24.5) a1  +24.1 (+22.3..+26.4)
+even_k0   rho=0.85 R/M 2.393: TZ vs st2  +22.5 (+20.2..+24.9) | PO vs TZ a0   -4.5 (-8.4..-3.0) a1   -0.5 (-3.1..+3.2) | PO vs st2 a0  +19.0 (+13.5..+21.6) a1  +23.4 (+17.7..+24.8)
+even_k16  rho=0.45 R/M 1.085: TZ vs st2   +5.9 (+3.3..+6.9) | PO vs TZ a0   +2.8 (-0.7..+4.7) a1   +1.3 (-2.4..+2.5) | PO vs st2 a0   +6.7 (+5.2..+10.9) a1   +5.4 (+3.7..+8.8)
+even_k16  rho=0.65 R/M 1.085: TZ vs st2   +5.5 (+4.2..+8.9) | PO vs TZ a0   +3.4 (+2.1..+4.9) a1   +1.6 (-0.5..+3.5) | PO vs st2 a0   +8.9 (+7.0..+12.1) a1   +7.2 (+5.1..+10.3)
+even_k16  rho=0.85 R/M 1.085: TZ vs st2   +9.0 (+8.3..+9.9) | PO vs TZ a0   +2.4 (+0.3..+6.6) a1   -1.3 (-3.0..+3.2) | PO vs st2 a0  +12.0 (+9.2..+14.4) a1   +8.7 (+6.9..+11.3)
+even_k19  rho=0.45 R/M 0.723: TZ vs st2   -3.1 (-4.4..-0.1) | PO vs TZ a0   +5.3 (+3.9..+6.5) a1   +2.8 (-0.0..+5.4) | PO vs st2 a0   +2.6 (+1.8..+5.2) a1   -0.2 (-0.6..+1.8)
+even_k19  rho=0.65 R/M 0.723: TZ vs st2   +0.3 (-2.7..+4.2) | PO vs TZ a0   +6.7 (+5.6..+9.2) a1   +2.7 (+1.1..+4.5) | PO vs st2 a0   +7.5 (+4.1..+10.0) a1   +3.1 (+1.0..+5.2)
+even_k19  rho=0.85 R/M 0.723: TZ vs st2   +1.4 (+0.3..+6.4) | PO vs TZ a0   +9.1 (+6.7..+13.4) a1   +3.3 (+1.9..+6.4) | PO vs st2 a0  +12.6 (+8.6..+13.7) a1   +6.9 (+4.3..+8.2)
+even_k20  rho=0.45 R/M 0.586: TZ vs st2   -7.9 (-12.0..-6.5) | PO vs TZ a0   +6.2 (+3.6..+8.2) a1   +1.0 (-0.5..+3.9) | PO vs st2 a0   -2.6 (-4.6..+1.4) a1   -7.5 (-8.4..-5.5)
+even_k20  rho=0.65 R/M 0.586: TZ vs st2   -6.6 (-10.4..-3.6) | PO vs TZ a0   +8.5 (+6.8..+9.2) a1   +2.4 (+1.1..+5.0) | PO vs st2 a0   +2.2 (-0.6..+5.3) a1   -4.0 (-5.4..-1.8)
+even_k20  rho=0.85 R/M 0.586: TZ vs st2   -4.7 (-7.3..-1.2) | PO vs TZ a0   +9.8 (+9.0..+13.8) a1   +2.5 (+1.1..+5.9) | PO vs st2 a0   +7.8 (+5.5..+8.4) a1   -1.0 (-2.1..+0.9)
+even_k21  rho=0.45 R/M 0.450: TZ vs st2  -14.5 (-16.2..-13.0) | PO vs TZ a0   +7.7 (+5.4..+9.5) a1   +3.7 (+2.4..+6.6) | PO vs st2 a0   -5.2 (-9.4..-3.7) a1   -9.4 (-11.8..-8.5)
+even_k21  rho=0.65 R/M 0.450: TZ vs st2  -10.7 (-14.0..-10.2) | PO vs TZ a0  +10.2 (+6.4..+13.5) a1   +2.9 (+1.0..+6.1) | PO vs st2 a0   -0.0 (-3.2..+4.2) a1   -8.6 (-9.6..-4.0)
+even_k21  rho=0.85 R/M 0.450: TZ vs st2  -11.1 (-12.8..-8.1) | PO vs TZ a0  +15.1 (+10.4..+17.4) a1   +5.8 (+3.1..+7.6) | PO vs st2 a0   +5.8 (+2.7..+6.8) a1   -4.3 (-5.2..-3.4)
+even_k22  rho=0.45 R/M 0.306: TZ vs st2  -19.1 (-20.0..-15.3) | PO vs TZ a0   +8.1 (+6.5..+10.6) a1   +1.7 (+0.7..+4.2) | PO vs st2 a0   -7.5 (-11.3..-6.6) a1  -15.1 (-17.2..-14.5)
+even_k22  rho=0.65 R/M 0.306: TZ vs st2  -18.3 (-18.5..-15.1) | PO vs TZ a0  +12.9 (+9.9..+15.3) a1   +4.3 (+3.0..+6.2) | PO vs st2 a0   -3.0 (-5.0..+2.5) a1  -13.1 (-14.0..-8.0)
+even_k22  rho=0.85 R/M 0.306: TZ vs st2  -14.5 (-16.8..-10.3) | PO vs TZ a0  +16.6 (+13.9..+21.2) a1   +6.4 (+4.6..+9.1) | PO vs st2 a0   +5.0 (+2.0..+8.0) a1   -7.2 (-8.1..-5.2)
+even_k24  rho=0.45 R/M 0.000: TZ vs st2  -11.5 (-13.9..-9.3) | PO vs TZ a0  +12.3 (+9.7..+14.2) a1   +3.7 (+3.5..+4.0) | PO vs st2 a0   +1.9 (+1.4..+3.8) a1   -7.5 (-9.3..-5.3)
+even_k24  rho=0.65 R/M 0.000: TZ vs st2   -9.1 (-11.4..-8.3) | PO vs TZ a0  +17.9 (+14.6..+20.4) a1   +5.8 (+4.4..+6.2) | PO vs st2 a0   +8.6 (+6.8..+13.8) a1   -4.4 (-4.8..-2.0)
+even_k24  rho=0.85 R/M 0.000: TZ vs st2   -5.2 (-7.0..-4.1) | PO vs TZ a0  +23.1 (+19.8..+26.0) a1   +7.0 (+6.5..+8.7) | PO vs st2 a0  +19.1 (+15.3..+22.9) a1   +2.6 (+1.0..+4.0)
+## R/M* against st2 per load (zero crossings of the cell medians over R/M): TZ | PO alpha 0 | PO alpha 1
+rho=0.45: 0.847 | 0.062, 0.654 | 0.736
+rho=0.65: 0.716 | 0.227, 0.453 | 0.664
+rho=0.85: 0.692 | none | 0.082, 0.603
+## PO vs TZ pooled over the three loads (15 seed pairs per level): median at alpha 0 | alpha 1
+even_k0  :   -2.8 |   -0.5  (alpha 1: positive in 3/15)
+even_k16 :   +2.8 |   +1.2  (alpha 1: positive in 9/15)
+even_k19 :   +6.7 |   +3.0  (alpha 1: positive in 14/15)
+even_k20 :   +8.5 |   +2.1  (alpha 1: positive in 14/15)
+even_k21 :  +10.2 |   +3.8  (alpha 1: positive in 15/15)
+even_k22 :  +12.9 |   +4.3  (alpha 1: positive in 15/15)
+even_k24 :  +17.9 |   +5.8  (alpha 1: positive in 15/15)

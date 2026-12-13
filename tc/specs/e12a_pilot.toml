@@ -1,0 +1,39 @@
+[meta]
+exp = "E12a"
+description = "Pilot of E12a: the prediction check and two processes (even k = 20, block k = 20) with seeds outside the analysed set; not used in the analysis."
+
+[guard]
+pilot = true
+max_hours = 2
+approve_over_hours = 8
+min_free_gb = 5
+inputs = ["$LAB_DATA/tz/bin/tierzk_groth16_v13p6", "$LAB_DATA/tz/e7/full/lambdas.tsv", "~/tierzk_nvme/bases_g1_lg26.bin", "~/tierzk_nvme/bases_g2_lg24.bin", "tz/model/tierzk_model2.py", "tz/model/calib.json", "tz/model/tierzk_model_rv.py", "tz/analysis/e9p2_static_prefetch.py", "tz/model/pred_e12a.py", "tz/run/cell_e12a.sh", "tz/run/pfcheck.py", "tz/run/gate.sh", "tz/run/env.sh", "tz/run/summarize.py", "results/uitgpu/E7/pred_rm_recal_full.json", "results/uitgpu/E7/lambdas.tsv", "tz/e12/pred_e12a_registered.txt", "tz/e12/pred_e12a_registered.json"]
+inputs_sha256 = { "results/uitgpu/E7/pred_rm_recal_full.json" = "d45a37f3f101e90922f0e0db6c38fe57a6ada55d951e1d07e60a9431f58b88bb", "results/uitgpu/E7/lambdas.tsv" = "1c4c0c8d747413859bd7817460b1eb50ebbe8138a6bdbf78841a580eaa32c794", "tz/e12/pred_e12a_registered.txt" = "f3f8c52eccb375bcf7b814ea9cac4eef8b767364e42a1716f537431e0d89a275", "tz/e12/pred_e12a_registered.json" = "2698b1eb1c531677cc0411f6a818102189adf657fd76fddda9b195b51dadbc56" }
+
+[defaults]
+reps = 1
+warmup = 0
+
+[[bench]]
+name = "pred"
+params = { state = "pilot" }
+run = "mkdir -p results/$LAB_MACHINE/E12a && python3 -I tz/model/pred_e12a.py results/$LAB_MACHINE/E12a/pred_e12a_job_{state} && cmp <(tail -n +2 tz/e12/pred_e12a_registered.txt) <(tail -n +2 results/$LAB_MACHINE/E12a/pred_e12a_job_{state}.txt) && echo pred_same=1"
+timeout_s = 900
+metrics = { same = 'pred_same=(1)' }
+check = 'pred_same=1'
+
+[[bench]]
+name = "on_even_k20_r0.45_s139_st2"
+params = { state = "pilot", cfg = "even_k20", rho = "0.45", seed = "139", order = "static_first", lam = "0.22" }
+run = "bash tz/run/cell_e12a.sh $LAB_DATA/tz/e12a/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12a_ok=1'
+
+[[bench]]
+name = "on_block_k20_r0.85_s149_st2"
+params = { state = "pilot", cfg = "block_k20", rho = "0.85", seed = "149", order = "tierzk_first", lam = "0.46" }
+run = "bash tz/run/cell_e12a.sh $LAB_DATA/tz/e12a/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 2700
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', static_p90_s = 'static_p90_s=([0-9.]+)', tierzk_p90_s = 'tierzk_p90_s=([0-9.]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12a_ok=1'

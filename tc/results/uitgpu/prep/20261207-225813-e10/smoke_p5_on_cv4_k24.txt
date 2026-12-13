@@ -1,0 +1,35 @@
+# tierzk_groth16 gpu=NVIDIA RTX PRO 6000 Blackwell Workstation Edition n=2^20 keys=1 g2=1 g2_file_points=16777216 reps=1 rho=20% k=4 max_B=2
+# vram_used_after_setup_MiB=430 (matrices 48 MiB, per-proof vectors 64 MiB x 2, temps 96 MiB)
+# reference native B=2 total_ms=228.5 poly_ms=12.8 msm_gpu_ms=128.1 read_ms=86.7 checks_failed=0
+# TZ_FREE_REF: native reference MSM contexts freed
+# keyvram preload lgT=18 tiles=24 of=24 placement=even ring_positions=0:1:2:3:4:5:6:7:8:9:10:11:12:13:14:15:16:17:18:19:20:21:22:23 bytes_MiB=576 ms=99.3 vram_free_MiB=95673
+# arrivals: h2 cv2=4.000 p1=0.887298 lambda=6.0000 narr=12 seed=7
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=0,slot=0,arr_ms=1.1,admit_ms=1.2,join_tile=0,done_ms=106.5,take_ms=1.2
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=1,slot=0,arr_ms=448.9,admit_ms=449.1,join_tile=0,done_ms=556.6,take_ms=449.1
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=2,slot=0,arr_ms=467.6,admit_ms=556.7,join_tile=0,done_ms=753.8,take_ms=556.7
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=3,slot=1,arr_ms=493.4,admit_ms=556.7,join_tile=0,done_ms=753.8,take_ms=556.7
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=4,slot=0,arr_ms=528.1,admit_ms=753.8,join_tile=0,done_ms=949.3,take_ms=753.8
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=5,slot=1,arr_ms=737.3,admit_ms=753.8,join_tile=0,done_ms=949.3,take_ms=753.8
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=6,slot=0,arr_ms=1787.3,admit_ms=1787.6,join_tile=0,done_ms=1892.5,take_ms=1787.6
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=7,slot=0,arr_ms=1839.0,admit_ms=1892.6,join_tile=0,done_ms=2087.8,take_ms=1892.6
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=8,slot=1,arr_ms=1864.7,admit_ms=1892.6,join_tile=0,done_ms=2087.8,take_ms=1892.6
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=9,slot=0,arr_ms=1956.8,admit_ms=2087.8,join_tile=0,done_ms=2284.3,take_ms=2087.8
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=10,slot=1,arr_ms=1964.1,admit_ms=2087.8,join_tile=0,done_ms=2284.3,take_ms=2087.8
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=11,slot=0,arr_ms=2000.0,admit_ms=2284.3,join_tile=0,done_ms=2381.5,take_ms=2284.3
+tierzk_online,n=2^20,g2=1,cfg=online-greedy:18:2:b2:hf:w,lambda=6.000,norm=1,narr=12,seed=7,thru_per_s=5.0386,p50_s=0.249,mean_s=0.250,p90_s=0.328,p99_s=0.381,max_s=0.421,msm_mismatch=0,vram_cfg_MiB=1038
+# arrivals: h2 cv2=4.000 p1=0.887298 lambda=6.0000 narr=12 seed=7
+# ev,cfg=online-carousel:18:2:b2:hf,proof=0,slot=0,arr_ms=1.1,admit_ms=2.6,join_tile=0,done_ms=97.8,take_ms=1.2
+# ev,cfg=online-carousel:18:2:b2:hf,proof=1,slot=0,arr_ms=448.9,admit_ms=450.4,join_tile=0,done_ms=634.0,take_ms=449.0
+# ev,cfg=online-carousel:18:2:b2:hf,proof=2,slot=1,arr_ms=467.6,admit_ms=469.6,join_tile=3,done_ms=665.9,take_ms=468.2
+# ev,cfg=online-carousel:18:2:b2:hf,proof=3,slot=0,arr_ms=493.4,admit_ms=635.4,join_tile=0,done_ms=831.7,take_ms=634.0
+# ev,cfg=online-carousel:18:2:b2:hf,proof=4,slot=1,arr_ms=528.1,admit_ms=667.3,join_tile=3,done_ms=864.1,take_ms=665.9
+# ev,cfg=online-carousel:18:2:b2:hf,proof=5,slot=0,arr_ms=737.3,admit_ms=833.1,join_tile=0,done_ms=944.7,take_ms=831.7
+# ev,cfg=online-carousel:18:2:b2:hf,proof=6,slot=0,arr_ms=1787.3,admit_ms=1789.0,join_tile=0,done_ms=1936.9,take_ms=1787.6
+# ev,cfg=online-carousel:18:2:b2:hf,proof=7,slot=1,arr_ms=1839.0,admit_ms=1843.7,join_tile=13,done_ms=2039.3,take_ms=1842.3
+# ev,cfg=online-carousel:18:2:b2:hf,proof=8,slot=0,arr_ms=1864.7,admit_ms=1938.3,join_tile=0,done_ms=2131.4,take_ms=1936.9
+# ev,cfg=online-carousel:18:2:b2:hf,proof=9,slot=1,arr_ms=1956.8,admit_ms=2040.7,join_tile=13,done_ms=2234.2,take_ms=2039.4
+# ev,cfg=online-carousel:18:2:b2:hf,proof=10,slot=0,arr_ms=1964.1,admit_ms=2132.8,join_tile=0,done_ms=2327.0,take_ms=2131.5
+# ev,cfg=online-carousel:18:2:b2:hf,proof=11,slot=1,arr_ms=2000.0,admit_ms=2235.6,join_tile=13,done_ms=2377.1,take_ms=2234.2
+tierzk_online,n=2^20,g2=1,cfg=online-carousel:18:2:b2:hf,lambda=6.000,norm=1,narr=12,seed=7,thru_per_s=5.0477,p50_s=0.207,mean_s=0.250,p90_s=0.338,p99_s=0.363,max_s=0.377,msm_mismatch=0,vram_cfg_MiB=1038
+exit=0
+arrivals policies=2 h2_lines=2 max_abs_diff_ms=0.046 cv2_realized=3.09 arr_ok=1

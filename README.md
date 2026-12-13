@@ -1,6 +1,6 @@
 # TierZK artifact
 
-Code and result data for *TierZK: Low-Latency Out-of-Core Groth16 Zero-Knowledge Proving on Memory-Constrained GPUs via Cooperative Key Scans* (Khoa Tan Vo, Tu-Anh Nguyen-Hoang; submitted to IEEE TPDS).
+Code and result data for *TierZK: Latency-Aware Sharing of Proving-Key Reads Among Concurrent Zero-Knowledge Proofs on Memory-Constrained GPUs* (Khoa Tan Vo, Tu-Anh Nguyen-Hoang; submitted to IEEE Transactions on Computers).
 
 TierZK streams a Groth16 proving key (BLS12-381) from storage as a cyclic tile scan. Proofs join the scan at a tile boundary and leave after one rotation with exact MSM results. Admission is bounded by host- and device-memory budgets.
 
@@ -15,6 +15,7 @@ TierZK streams a Groth16 proving key (BLS12-381) from storage as a cyclic tile s
 | `tools/zkreal/` | Rust tool (arkworks). It exports keys and witnesses of the real circuits, then assembles TierZK's MSM results into Groth16 proofs and verifies them with a pairing check. |
 | `circuits/` | SHA-256 and Merkle circom circuits and their inputs. |
 | `results/` | Raw results of every campaign, prediction scores, and proof-verification logs. |
+| `tc/` | Experiments E7 to E12 added for the IEEE TC version: kept key tiles, bursty arrivals, the polynomial phase on a second CUDA stream and a second GPU, with code, specifications, raw results and scoring scripts (see `tc/README.md`). |
 | `docs/REPRODUCE.md` | Maps each result of the paper to its code and raw data, and explains how to rerun everything. |
 
 Campaign names, which the scripts and logs use:
@@ -27,7 +28,7 @@ Campaign names, which the scripts and logs use:
 | `campaigns/p3` | Post hoc campaign P3 | v13p3 | Sections 7.3 and 7.6 |
 | `campaigns/p4` | Post hoc campaign P4: repeated vs all-distinct base points | v13p3 (P3 binary) | Section 6, Supplemental App. C |
 
-The names C1–C3 in the frozen predictions refer to earlier pilot runs, which are not part of the paper.
+The names C1–C3 in the frozen predictions refer to earlier pilot runs, which are not part of the paper. Section numbers in this table and in `docs/REPRODUCE.md` refer to the earlier version of the paper; `tc/README.md` maps the experiments added for the IEEE TC version to its sections.
 
 ## Requirements
 

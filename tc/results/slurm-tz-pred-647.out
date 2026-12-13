@@ -1,0 +1,7 @@
+== job 647 on khkttt-01-414snm4 (uitgpu) at 2026-12-06T17:30:02+07:00
+== commit 576695c0ff677c1b166d7d1442fef4202a67c436 clean (frozen copy /local/home/khoavt/data/lab-data/wt/647)
+== cpus allowed: 1  load: 0.00 0.03 0.00
+No devices were found
+== 20261206-173002_pred_rm: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      0.344 s
+== verdict: ok

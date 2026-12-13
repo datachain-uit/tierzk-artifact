@@ -1,0 +1,2 @@
+run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,param_state,param_cfg,param_rho,param_seed,param_order,param_lam,metric_static_mean_s,metric_tierzk_mean_s,metric_po_mean_s,metric_red_po_tz_pct,metric_red_po_st2_pct,metric_red_tz_st2_pct,metric_po_overlap,metric_nvme_read_mib,metric_shared,notes
+20261212-213359_on_even_k24_r0.45_s107_po,E12b,uitgpu,on_even_k24_r0.45_s107_po,0,ok,584.279732,393.4391,7821.17,full,even_k24,0.45,107,po-st-tz,0.27,2.366,2.65,2.31,12.830,2.367,-12.003,19,73728,0,

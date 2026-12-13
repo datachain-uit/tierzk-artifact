@@ -1,0 +1,2 @@
+run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,param_state,param_cfg,metric_b1_ms,metric_b2_ms,metric_nvme_read_mib,metric_shared,notes
+20261206-183123_off_block_k20,E7,uitgpu,off_block_k20,0,ok,87.732237,101.9542,7824.68,full,block_k20,2288.62,1853.98,202752,0,

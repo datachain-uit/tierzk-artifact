@@ -1,0 +1,367 @@
+[meta]
+exp = "E12c"
+description = "E12c of tierzk_tc (PLAN.md 2e): kmax probe, offline stage of loc_k0, nfs_k0 and loc_kmax, recalibration and predictions, then 45 online processes, st2 against TierZK, on one H200 MIG 2g.35gb slice."
+
+[guard]
+pilot = true
+max_hours = 68
+approve_over_hours = 8
+approved = "Vo Tan Khoa 2026-12-11: E12c on HPC-UIT H200 MIG 2g.35gb approved in the paper chat"
+min_free_gb = 5
+fail_fast = 2
+max_fail_ratio = 0.25
+inputs = ["$LAB_DATA/tz/bin/tierzk_groth16_v13p6_sm90", "$LAB_DATA/tz/keys/bases_g1_lg26.bin", "$LAB_DATA/tz/keys/bases_g2_lg24.bin", "tz/model/tierzk_model2.py", "tz/model/calib.json", "tz/model/tierzk_model_rv.py", "tz/analysis/e9p2_static_prefetch.py", "tz/model/recal_e12c.py", "tz/run/env_hpc.sh", "tz/run/gate_hpc.sh", "tz/run/kmax_hpc.sh", "tz/run/offline_hpc.sh", "tz/run/cell_e12c.sh", "tz/run/pfcheck.py", "tz/run/summarize.py"]
+
+[defaults]
+reps = 1
+warmup = 0
+
+[[bench]]
+name = "kmax"
+run = "bash tz/run/kmax_hpc.sh $LAB_DATA/tz/e12c/full"
+timeout_s = 5400
+metrics = { kmax = 'kmax=([0-9]+)' }
+check = 'kmax_ok=1'
+
+[[bench]]
+name = "off_loc_k0"
+run = "bash tz/run/offline_hpc.sh $LAB_DATA/tz/e12c/full loc_k0"
+timeout_s = 7200
+metrics = { b1_ms = 'b1_ms=([0-9.]+)', b2_ms = 'b2_ms=([0-9.]+)', k = 'k=([0-9]+)' }
+check = 'offline_ok=1'
+
+[[bench]]
+name = "off_nfs_k0"
+run = "bash tz/run/offline_hpc.sh $LAB_DATA/tz/e12c/full nfs_k0"
+timeout_s = 7200
+metrics = { b1_ms = 'b1_ms=([0-9.]+)', b2_ms = 'b2_ms=([0-9.]+)', k = 'k=([0-9]+)' }
+check = 'offline_ok=1'
+
+[[bench]]
+name = "off_loc_kmax"
+run = "bash tz/run/offline_hpc.sh $LAB_DATA/tz/e12c/full loc_kmax"
+timeout_s = 7200
+metrics = { b1_ms = 'b1_ms=([0-9.]+)', b2_ms = 'b2_ms=([0-9.]+)', k = 'k=([0-9]+)' }
+check = 'offline_ok=1'
+
+[[bench]]
+name = "recal"
+run = "mkdir -p results/$LAB_MACHINE/E12c && python3 -I tz/model/recal_e12c.py $LAB_DATA/tz/e12c/full tz/e12/cells_c_full.json results/$LAB_MACHINE/E12c/pred_e12c_full"
+timeout_s = 900
+metrics = { done = 'recal_ok=(1)' }
+check = 'recal_ok=1'
+
+[[bench]]
+name = "on_loc_k0_r0.65_s101"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_k0 0.65 101 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_k0_r0.45_s101"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_k0 0.45 101 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_kmax_r0.45_s101"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_kmax 0.45 101 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_kmax_r0.65_s101"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_kmax 0.65 101 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_nfs_k0_r0.45_s101"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full nfs_k0 0.45 101 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_kmax_r0.85_s101"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_kmax 0.85 101 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_k0_r0.85_s101"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_k0 0.85 101 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_nfs_k0_r0.85_s101"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full nfs_k0 0.85 101 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_nfs_k0_r0.65_s101"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full nfs_k0 0.65 101 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_kmax_r0.45_s103"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_kmax 0.45 103 tierzk_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_kmax_r0.65_s103"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_kmax 0.65 103 tierzk_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_nfs_k0_r0.45_s103"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full nfs_k0 0.45 103 tierzk_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_kmax_r0.85_s103"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_kmax 0.85 103 tierzk_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_nfs_k0_r0.65_s103"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full nfs_k0 0.65 103 tierzk_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_k0_r0.85_s103"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_k0 0.85 103 tierzk_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_k0_r0.65_s103"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_k0 0.65 103 tierzk_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_nfs_k0_r0.85_s103"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full nfs_k0 0.85 103 tierzk_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_k0_r0.45_s103"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_k0 0.45 103 tierzk_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_nfs_k0_r0.65_s107"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full nfs_k0 0.65 107 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_kmax_r0.85_s107"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_kmax 0.85 107 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_nfs_k0_r0.45_s107"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full nfs_k0 0.45 107 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_k0_r0.85_s107"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_k0 0.85 107 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_kmax_r0.65_s107"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_kmax 0.65 107 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_kmax_r0.45_s107"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_kmax 0.45 107 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_nfs_k0_r0.85_s107"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full nfs_k0 0.85 107 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_k0_r0.65_s107"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_k0 0.65 107 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_k0_r0.45_s107"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_k0 0.45 107 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_k0_r0.85_s109"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_k0 0.85 109 tierzk_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_kmax_r0.45_s109"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_kmax 0.45 109 tierzk_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_nfs_k0_r0.85_s109"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full nfs_k0 0.85 109 tierzk_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_nfs_k0_r0.45_s109"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full nfs_k0 0.45 109 tierzk_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_kmax_r0.85_s109"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_kmax 0.85 109 tierzk_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_k0_r0.45_s109"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_k0 0.45 109 tierzk_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_kmax_r0.65_s109"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_kmax 0.65 109 tierzk_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_k0_r0.65_s109"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_k0 0.65 109 tierzk_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_nfs_k0_r0.65_s109"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full nfs_k0 0.65 109 tierzk_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_nfs_k0_r0.65_s113"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full nfs_k0 0.65 113 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_k0_r0.85_s113"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_k0 0.85 113 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_nfs_k0_r0.85_s113"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full nfs_k0 0.85 113 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_kmax_r0.65_s113"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_kmax 0.65 113 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_kmax_r0.85_s113"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_kmax 0.85 113 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_kmax_r0.45_s113"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_kmax 0.45 113 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_k0_r0.45_s113"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_k0 0.45 113 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_nfs_k0_r0.45_s113"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full nfs_k0 0.45 113 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'
+
+[[bench]]
+name = "on_loc_k0_r0.65_s113"
+run = "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_k0 0.65 113 static_first"
+timeout_s = 14400
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', reduction_pct = 'reduction_pct=(-?[0-9.]+)', k = ' k=([0-9]+)', lam = 'lambda=([0-9.]+)', foreign = 'foreign=([01])' }
+check = 'e12c_ok=1'

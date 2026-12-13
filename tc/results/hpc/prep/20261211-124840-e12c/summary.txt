@@ -1,0 +1,9 @@
+PASS: build v13p6 (sm_90)
+PASS: build gen_bases
+PASS: build gen_g2bases
+PASS: /tmp/tierzk-363697 is on a local disk (/dev/md1       ext4)
+PASS: bases_g1_lg20.bin equals the uitgpu file (b426ebea)
+PASS: bases_g1_lg26.bin equals the uitgpu file (a1692043)
+PASS: bases_g2_lg24.bin equals the uitgpu file (462c4493)
+FAIL: node copy differs
+== RESULT: FAIL

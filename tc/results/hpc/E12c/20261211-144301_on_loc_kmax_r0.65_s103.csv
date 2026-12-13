@@ -1,0 +1,2 @@
+run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,metric_static_mean_s,metric_tierzk_mean_s,metric_reduction_pct,metric_k,metric_lam,metric_foreign,notes
+20261211-144301_on_loc_kmax_r0.65_s103,E12c,hpc,on_loc_kmax_r0.65_s103,0,ok,1260.606839,995.0894,7805.16,14.615,15.396,-5.344,6,0.083,0,

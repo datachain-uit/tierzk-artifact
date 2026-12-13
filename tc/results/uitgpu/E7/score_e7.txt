@@ -1,0 +1,71 @@
+# E7/E8 SCORE (tierzk_tc). results results/uitgpu/E7; registered pred_rm_out.json md5 6d6e27bd; recal predictions written 2026-12-06T18:53:44+0700 md5 f61090f1; score_e7.py md5 d5e61653
+processes 255; valid 255; excluded 0 (0 with MSM mismatch)
+## 1. Cells: reduction static -> TierZK % (median, range, seeds in favour), measured R/M, W and T in ms (static/TierZK)
+even  k= 0 rho=0.45 R/M 2.393: +23.9 (+21.4..+26.9), 5/5; W 2454/611 T 5718/5581; beta/M 0.091
+even  k= 0 rho=0.65 R/M 2.393: +24.8 (+20.8..+27.4), 5/5; W 3338/1271 T 5788/5623; beta/M 0.111
+even  k= 0 rho=0.85 R/M 2.393: +22.8 (+20.4..+25.0), 5/5; W 5071/2752 T 5846/5646; beta/M 0.126
+even  k=10 rho=0.45 R/M 1.682: +13.8 (+12.5..+17.9), 5/5; W 1595/534 T 4598/4750; beta/M 0.541
+even  k=10 rho=0.65 R/M 1.682: +17.5 (+14.6..+19.4), 5/5; W 2469/1123 T 4818/4928; beta/M 0.541
+even  k=10 rho=0.85 R/M 1.682: +18.3 (+13.0..+21.4), 5/5; W 4054/2429 T 5083/5066; beta/M 0.596
+even  k=14 rho=0.45 R/M 1.304: +10.7 (+7.5..+12.9), 5/5; W 1392/531 T 3938/4253; beta/M 0.708
+even  k=14 rho=0.65 R/M 1.304: +12.1 (+7.8..+15.4), 5/5; W 2039/1012 T 4187/4445; beta/M 0.737
+even  k=14 rho=0.85 R/M 1.304: +13.5 (+8.2..+15.3), 5/5; W 3326/2237 T 4466/4563; beta/M 0.759
+even  k=16 rho=0.45 R/M 1.085: +3.8 (+0.7..+8.7), 10/10; W 1131/529 T 3535/3945; beta/M 0.796; Wilcoxon p 0.002, Holm 0.023
+even  k=16 rho=0.65 R/M 1.085: +6.5 (+4.0..+11.9), 10/10; W 1898/1137 T 3789/4149; beta/M 0.793; Wilcoxon p 0.002, Holm 0.023
+even  k=16 rho=0.85 R/M 1.085: +8.2 (+2.7..+12.4), 10/10; W 2943/2166 T 4109/4294; beta/M 0.819; Wilcoxon p 0.002, Holm 0.023
+even  k=19 rho=0.45 R/M 0.723: -0.3 (-4.8..+2.5), 3/10; W 818/411 T 2849/3271; beta/M 0.888; Wilcoxon p 0.32, Holm 0.64
+even  k=19 rho=0.65 R/M 0.723: +1.0 (-1.1..+3.7), 7/10; W 1431/956 T 3104/3527; beta/M 0.918; Wilcoxon p 0.074, Holm 0.37
+even  k=19 rho=0.85 R/M 0.723: +5.2 (-1.3..+13.4), 9/10; W 2510/1930 T 3462/3714; beta/M 0.927; Wilcoxon p 0.0039, Holm 0.027
+even  k=20 rho=0.45 R/M 0.586: -3.6 (-6.9..-0.5), 0/10; W 744/412 T 2673/3123; beta/M 0.925; Wilcoxon p 0.002, Holm 0.023
+even  k=20 rho=0.65 R/M 0.586: -1.7 (-4.0..+2.1), 3/10; W 1317/902 T 2911/3378; beta/M 0.962; Wilcoxon p 0.084, Holm 0.37
+even  k=20 rho=0.85 R/M 0.586: +1.2 (-3.7..+6.1), 6/10; W 2265/1906 T 3302/3605; beta/M 0.998; Wilcoxon p 0.43, Holm 0.64
+even  k=21 rho=0.45 R/M 0.450: -7.2 (-11.3..-2.2), 0/10; W 610/356 T 2457/2922; beta/M 0.977; Wilcoxon p 0.002, Holm 0.023
+even  k=21 rho=0.65 R/M 0.450: -5.8 (-8.2..+4.2), 1/10; W 1163/855 T 2731/3212; beta/M 1.020; Wilcoxon p 0.0098, Holm 0.059
+even  k=21 rho=0.85 R/M 0.450: -3.1 (-5.6..+5.9), 2/10; W 2005/1765 T 3091/3435; beta/M 1.047; Wilcoxon p 0.13, Holm 0.39
+even  k=22 rho=0.45 R/M 0.306: -10.7 (-12.5..-9.0), 0/5; W 573/329 T 2173/2709; beta/M 1.014
+even  k=22 rho=0.65 R/M 0.306: -10.4 (-11.7..-9.9), 0/5; W 956/751 T 2479/3049; beta/M 1.060
+even  k=22 rho=0.85 R/M 0.306: -7.0 (-8.9..-1.6), 0/5; W 1722/1613 T 2846/3237; beta/M 1.089
+even  k=24 rho=0.45 R/M 0.000: -11.6 (-14.0..-9.3), 0/5; W 493/298 T 1889/2354; beta/M 1.074
+even  k=24 rho=0.65 R/M 0.000: -8.8 (-11.6..-8.5), 0/5; W 890/710 T 2211/2681; beta/M 1.136
+even  k=24 rho=0.85 R/M 0.000: -4.4 (-8.0..-3.3), 0/5; W 1794/1711 T 2622/2927; beta/M 1.199
+block k=16 rho=0.45 R/M 1.042: +12.8 (+12.4..+16.7), 5/5; W 1138/417 T 3255/3367; beta/M 0.672
+block k=16 rho=0.65 R/M 1.042: +12.2 (+9.8..+17.0), 5/5; W 1750/943 T 3505/3622; beta/M 0.682
+block k=16 rho=0.85 R/M 1.042: +13.5 (+8.0..+16.3), 5/5; W 3000/2098 T 3739/3772; beta/M 0.728
+block k=20 rho=0.45 R/M 0.572: +4.5 (+4.5..+10.1), 5/5; W 791/345 T 2622/2867; beta/M 0.872
+block k=20 rho=0.65 R/M 0.572: +6.3 (+3.8..+7.4), 5/5; W 1392/846 T 2891/3189; beta/M 0.895
+block k=20 rho=0.85 R/M 0.572: +5.4 (+5.1..+8.2), 5/5; W 2411/1918 T 3212/3359; beta/M 0.970
+block k=22 rho=0.45 R/M 0.304: -1.9 (-3.6..-0.3), 0/5; W 653/329 T 2282/2657; beta/M 0.948
+block k=22 rho=0.65 R/M 0.304: -0.3 (-1.8..+0.5), 2/5; W 1228/830 T 2581/2993; beta/M 1.022
+block k=22 rho=0.85 R/M 0.304: +1.7 (+0.8..+7.4), 5/5; W 2122/1774 T 2995/3187; beta/M 1.066
+pc    k= 0 rho=0.45 R/M 1.639: +11.8 (+8.7..+15.3), 5/5; W 1404/491 T 4081/4353; beta/M 0.590
+pc    k= 0 rho=0.65 R/M 1.639: +12.9 (+10.3..+15.5), 5/5; W 2290/1165 T 4375/4637; beta/M 0.588
+pc    k= 0 rho=0.85 R/M 1.639: +11.9 (+10.3..+14.0), 5/5; W 3474/2363 T 4658/4775; beta/M 0.619
+## 2. P-RM1 crossover R/M* on the even arm (bootstrap 10000, seeds resampled within level)
+rho=0.45: measured R/M* 0.746, 95% [0.716, 0.794] (10000 of 10000 resamples cross); registered model R/M* 0.788; holds: True
+rho=0.65: measured R/M* 0.672, 95% [0.575, 0.726] (10000 of 10000 resamples cross); registered model R/M* 0.600; holds: True
+rho=0.85: measured R/M* 0.548, 95% [0.475, 0.618] (10000 of 10000 resamples cross); registered model R/M* 0.581; holds: True
+P-RM1 HOLDS (per load above)
+## 3. P-RM2 anchors
+rho=0.45: k=0 TierZK faster 5/5; k=24 static faster 5/5
+rho=0.65: k=0 TierZK faster 5/5; k=24 static faster 5/5
+rho=0.85: k=0 TierZK faster 5/5; k=24 static faster 5/5
+P-RM2 HOLDS
+## 4. P-RM3 accuracy of the model recalibrated in the job (abs error of each policy mean latency per run)
+errors n=510: median 0.8%, max 7.5%; P-RM3 HOLDS
+## 5. P-RM4 mechanism, even arm
+rho=0.45: (a) TierZK wait below static in every cell True; (b) Spearman(R/M, T_tz - T_st) -0.98; (c) Spearman(R/M, beta/M) -1.00; holds True
+rho=0.65: (a) TierZK wait below static in every cell True; (b) Spearman(R/M, T_tz - T_st) -0.95; (c) Spearman(R/M, beta/M) -1.00; holds True
+rho=0.85: (a) TierZK wait below static in every cell True; (b) Spearman(R/M, T_tz - T_st) -0.95; (c) Spearman(R/M, beta/M) -1.00; holds True
+P-RM4 HOLDS
+## 6. P-RM5 placement: block minus even reduction, seed pairs pooled over loads
+k=16: n=15, median +7.1 points (-0.0..+11.0), block larger in 14/15; Wilcoxon p 0.00012, Holm 0.00018
+k=20: n=15, median +7.6 points (+2.4..+10.7), block larger in 15/15; Wilcoxon p 6.1e-05, Holm 0.00018
+k=22: n=15, median +9.1 points (+7.1..+12.3), block larger in 15/15; Wilcoxon p 6.1e-05, Holm 0.00018
+page cache rho=0.45: R/M 1.639, measured +11.8; E7 curve there +13.5, 95% band [+12.3, +17.1]; inside False
+page cache rho=0.65: R/M 1.639, measured +12.9; E7 curve there +16.9, 95% band [+14.2, +18.6]; inside False
+page cache rho=0.85: R/M 1.639, measured +11.9; E7 curve there +17.8, 95% band [+13.1, +20.6]; inside False
+P-RM5 block part HOLDS; page-cache part FAILS
+## 7. P-RM6 policy choice over all E7 and E8 cells (ties: |median| < 1 point)
+model C4 (recalibrated)   : right 34, wrong 0, ties 2 of 36
+R/M >= measured R/M*      : right 31, wrong 3, ties 2 of 36
+R/M >= 1                  : right 27, wrong 7, ties 2 of 36

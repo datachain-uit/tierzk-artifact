@@ -1,0 +1,7 @@
+# phi collapse (MODEL): residual sd (points) of a quadratic fit of the reduction on R/M and on phi, all arms pooled
+rho=0.45 red_asbuilt: vs R/M 2.78; vs phi 2.19
+rho=0.45 red_fair   : vs R/M 2.61; vs phi 2.60
+rho=0.65 red_asbuilt: vs R/M 2.27; vs phi 2.04
+rho=0.65 red_fair   : vs R/M 2.57; vs phi 2.87
+rho=0.85 red_asbuilt: vs R/M 2.06; vs phi 1.89
+rho=0.85 red_fair   : vs R/M 3.05; vs phi 3.30

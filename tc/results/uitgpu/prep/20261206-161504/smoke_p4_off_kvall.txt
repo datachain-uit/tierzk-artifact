@@ -1,0 +1,10 @@
+# tierzk_groth16 gpu=NVIDIA RTX PRO 6000 Blackwell Workstation Edition n=2^20 keys=1 g2=1 g2_file_points=16777216 reps=2 rho=20% k=4 max_B=2
+# vram_used_after_setup_MiB=462 (matrices 48 MiB, per-proof vectors 64 MiB x 2, temps 96 MiB)
+# reference native B=2 total_ms=228.0 poly_ms=12.7 msm_gpu_ms=124.9 read_ms=89.6 checks_failed=0
+# TZ_FREE_REF: native reference MSM contexts freed
+# keyvram preload lgT=18 tiles=24 of=24 placement=even ring_positions=0:1:2:3:4:5:6:7:8:9:10:11:12:13:14:15:16:17:18:19:20:21:22:23 bytes_MiB=576 ms=99.4 vram_free_MiB=95641
+# warmup cfg=stream:18:2:b1:hf total_ms=112.6 poly_ms=5.2 msm_gpu_ms=106.8 wait_ms=0.1 read_ms=0.0 correct=OK
+# warmup cfg=stream:18:2:b2:hf total_ms=218.1 poly_ms=10.6 msm_gpu_ms=206.6 wait_ms=0.2 read_ms=0.0 correct=OK
+tierzk_groth16,bls12-381,n=2^20,g2=1,rho=20,k=4,cfg=stream:18:2:b1:hf,reps=2,total_med_ms=105.73,q1=105.56,q3=105.91,poly_med_ms=1.37,msm_gpu_med_ms=104.22,wait_med_ms=0.09,read_med_ms=0.01,per_proof_med_ms=105.73,ratio_to_stream:18:2:b1:hf_med=1.000,ratio_q1=1.000,ratio_q3=1.000,vram_peak_MiB=1038,vram_cfg_MiB=1038,fails=0
+tierzk_groth16,bls12-381,n=2^20,g2=1,rho=20,k=4,cfg=stream:18:2:b2:hf,reps=2,total_med_ms=211.94,q1=211.89,q3=211.98,poly_med_ms=2.73,msm_gpu_med_ms=208.99,wait_med_ms=0.17,read_med_ms=0.00,per_proof_med_ms=105.97,ratio_to_stream:18:2:b1:hf_med=1.002,ratio_q1=1.000,ratio_q3=1.004,vram_peak_MiB=1038,vram_cfg_MiB=1038,fails=0
+exit=0

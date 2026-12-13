@@ -1,0 +1,13 @@
+# E7/E8 RECALIBRATED PREDICTIONS, written 2026-12-06T17:58:50+0700 before the first online process; recal_rm.py 8aafd45d, tierzk_model_rv.py 3cfaa274, cells 2aa4ff6d
+block_k20: measured B=2 1837.2 ms/proof, capacity 0.5443/s; model B=2 1813.9 ms; R/M 0.578 (reads 913 ms, MSM 1581 ms)
+even_k0: measured B=2 3033.5 ms/proof, capacity 0.3297/s; model B=2 3035.8 ms; R/M 2.402 (reads 5438 ms, MSM 2264 ms)
+even_k19: measured B=2 2123.7 ms/proof, capacity 0.4709/s; model B=2 2123.2 ms; R/M 0.722 (reads 1156 ms, MSM 1600 ms)
+even_k24: measured B=2 1644.0 ms/proof, capacity 0.6083/s; model B=2 1641.1 ms; R/M 0.000 (reads 0 ms, MSM 1450 ms)
+pc_k0: measured B=2 2609.6 ms/proof, capacity 0.3832/s; model B=2 2598.0 ms; R/M 1.619 (reads 3737 ms, MSM 2308 ms)
+  block_k20 rho=0.85 lambda=0.46: predicted reduction median 8.2% (8.2..8.2), 1 seeds
+  even_k0 rho=0.65 lambda=0.21: predicted reduction median 26.6% (26.6..26.6), 1 seeds
+  even_k19 rho=0.65 lambda=0.31: predicted reduction median -1.1% (-1.1..-1.1), 1 seeds
+  even_k24 rho=0.85 lambda=0.52: predicted reduction median -7.1% (-7.1..-7.1), 1 seeds
+  pc_k0 rho=0.45 lambda=0.17: predicted reduction median 17.8% (17.8..17.8), 1 seeds
+lambdas: block_k20:0.85=0.46 even_k0:0.65=0.21 even_k19:0.65=0.31 even_k24:0.85=0.52 pc_k0:0.45=0.17
+recal_ok=1 txt_md5=5b625f8041fef09a4bbcce3491b68aba json_md5=3acef7d6dccb04b2284cbaaa24a51bab

@@ -1,0 +1,16 @@
+[
+{
+"cfg": "even_k20",
+"rho": "0.45",
+"seed": 139,
+"order": "static_first",
+"lam": "0.22"
+},
+{
+"cfg": "block_k20",
+"rho": "0.85",
+"seed": 149,
+"order": "tierzk_first",
+"lam": "0.46"
+}
+]

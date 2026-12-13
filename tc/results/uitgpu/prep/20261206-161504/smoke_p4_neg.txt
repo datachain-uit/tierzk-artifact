@@ -1,0 +1,9 @@
+# NEGATIVE TEST corrupt_poly=0 corrupt_msm=1 (failures expected)
+# tierzk_groth16 gpu=NVIDIA RTX PRO 6000 Blackwell Workstation Edition n=2^20 keys=1 g2=1 g2_file_points=16777216 reps=1 rho=20% k=4 max_B=1
+# vram_used_after_setup_MiB=398 (matrices 48 MiB, per-proof vectors 64 MiB x 1, temps 96 MiB)
+# reference native B=1 total_ms=163.3 poly_ms=7.4 msm_gpu_ms=67.0 read_ms=88.4 checks_failed=0
+# TZ_FREE_REF: native reference MSM contexts freed
+# keyvram preload lgT=18 tiles=12 of=24 placement=even ring_positions=1:3:5:7:9:11:13:15:17:19:21:23 bytes_MiB=288 ms=49.5 vram_free_MiB=95993
+# warmup cfg=stream:18:2:b1:hf total_ms=118.7 poly_ms=5.2 msm_gpu_ms=108.6 wait_ms=4.5 read_ms=46.2 correct=MISMATCH
+tierzk_groth16,bls12-381,n=2^20,g2=1,rho=20,k=4,cfg=stream:18:2:b1:hf,reps=1,total_med_ms=111.37,q1=111.37,q3=111.37,poly_med_ms=1.36,msm_gpu_med_ms=105.50,wait_med_ms=4.46,read_med_ms=47.10,per_proof_med_ms=111.37,ratio_to_stream:18:2:b1:hf_med=1.000,ratio_q1=1.000,ratio_q3=1.000,vram_peak_MiB=686,vram_cfg_MiB=686,fails=2
+exit=6

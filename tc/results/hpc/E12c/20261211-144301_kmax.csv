@@ -1,0 +1,2 @@
+run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,metric_kmax,notes
+20261211-144301_kmax,E12c,hpc,kmax,0,ok,256.96339,246.2836,7806.96,6,

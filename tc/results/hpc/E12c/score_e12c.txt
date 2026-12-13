@@ -1,0 +1,25 @@
+# E12c SCORE (tierzk_tc, H200 MIG 2g.35gb, kmax 6). results results/hpc/E12c; predictions pred_e12c_full.json md5 5ede2bf8 written 2026-12-11T15:16:00+0700; score_e12c.py md5 3aa588a3
+processes 45 of 45; valid 45; with MSM mismatch 0; with foreign GPU processes visible 0
+P-C1 HOLDS (every proof equals the reference in every process)
+## P-C2 policy choice (ties: |median| < 1 point)
+loc_k0   rho=0.45 R/M 0.835: measured   -6.8% (TierZK faster 0/5), model   -6.8% -> right
+loc_k0   rho=0.65 R/M 0.835: measured   -5.6% (TierZK faster 0/5), model   -4.9% -> right
+loc_k0   rho=0.85 R/M 0.835: measured   -1.8% (TierZK faster 0/5), model   -0.9% -> right
+loc_kmax rho=0.45 R/M 0.641: measured   -7.6% (TierZK faster 0/5), model   -7.1% -> right
+loc_kmax rho=0.65 R/M 0.641: measured   -5.3% (TierZK faster 0/5), model   -5.4% -> right
+loc_kmax rho=0.85 R/M 0.641: measured   -2.5% (TierZK faster 0/5), model   -1.4% -> right
+nfs_k0   rho=0.45 R/M 6.583: measured  +23.4% (TierZK faster 5/5), model  +24.5% -> right
+nfs_k0   rho=0.65 R/M 6.583: measured  +22.8% (TierZK faster 5/5), model  +24.5% -> right
+nfs_k0   rho=0.85 R/M 6.583: measured  +21.0% (TierZK faster 5/5), model  +24.9% -> right
+right 9, wrong 0, ties 0; P-C2 HOLDS
+## P-C3 the rule across machines (R/M* of uitgpu against st2 from E12a; cfgs within 0.1 of R/M* not scored)
+loc_k0_0.45: R/M 0.835 within 0.1 of 0.788: not scored
+loc_k0_0.65: R/M 0.835 above uitgpu R/M* 0.720; TierZK faster: False -> wrong
+loc_k0_0.85: R/M 0.835 above uitgpu R/M* 0.669; TierZK faster: False -> wrong
+loc_kmax_0.45: R/M 0.641 below uitgpu R/M* 0.788; TierZK faster: False -> right
+loc_kmax_0.65: R/M 0.641 within 0.1 of 0.720: not scored
+loc_kmax_0.85: R/M 0.641 within 0.1 of 0.669: not scored
+nfs_k0_0.45: R/M 6.583 above uitgpu R/M* 0.788; TierZK faster: True -> right
+nfs_k0_0.65: R/M 6.583 above uitgpu R/M* 0.720; TierZK faster: True -> right
+nfs_k0_0.85: R/M 6.583 above uitgpu R/M* 0.669; TierZK faster: True -> right
+scored 6, right 4; P-C3 FAILS

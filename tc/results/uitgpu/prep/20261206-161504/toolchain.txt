@@ -1,0 +1,6 @@
+nvcc: Build cuda_13.0.r13.0/compiler.36424714_0
+sppark: /local/home/khoavt/data/work/sppark 69440fd55006489431fef54f0ee45f2b67db7c75
+blst: cargo registry (/local/home/khoavt/data/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blst-0.3.17/blst)
+g++: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+python3: Python 3.12.3
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 595.91.07

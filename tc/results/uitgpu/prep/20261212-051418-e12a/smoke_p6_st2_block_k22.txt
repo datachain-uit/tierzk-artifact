@@ -1,0 +1,35 @@
+# tierzk_groth16 gpu=NVIDIA RTX PRO 6000 Blackwell Workstation Edition n=2^20 keys=1 g2=1 g2_file_points=16777216 reps=1 rho=20% k=4 max_B=2
+# vram_used_after_setup_MiB=430 (matrices 48 MiB, per-proof vectors 64 MiB x 2, temps 96 MiB)
+# reference native B=2 total_ms=231.6 poly_ms=12.7 msm_gpu_ms=127.0 read_ms=91.0 checks_failed=0
+# TZ_FREE_REF: native reference MSM contexts freed
+# v13p6 TZ_PREFETCH=streamed: static batching prefetches the first D streamed tiles of the next pass
+# keyvram preload lgT=18 tiles=22 of=24 placement=block ring_positions=0:1:2:3:4:5:6:7:8:9:10:11:12:13:14:15:16:17:18:19:20:21 bytes_MiB=528 ms=93.8 vram_free_MiB=95721
+# prefetch: streamed cfg=online-greedy:18:2:b2:hf:w D=2 positions=22:23
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=0,slot=0,arr_ms=102.8,admit_ms=102.9,join_tile=0,done_ms=208.2,take_ms=102.9
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=1,slot=0,arr_ms=106.3,admit_ms=208.2,join_tile=0,done_ms=317.2,take_ms=208.2
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=2,slot=0,arr_ms=586.8,admit_ms=587.1,join_tile=0,done_ms=691.1,take_ms=587.1
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=3,slot=0,arr_ms=768.7,admit_ms=768.7,join_tile=0,done_ms=871.1,take_ms=768.7
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=4,slot=0,arr_ms=893.9,admit_ms=894.0,join_tile=0,done_ms=997.0,take_ms=894.0
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=5,slot=0,arr_ms=953.6,admit_ms=997.0,join_tile=0,done_ms=1104.2,take_ms=997.0
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=6,slot=0,arr_ms=1084.9,admit_ms=1104.2,join_tile=0,done_ms=1209.2,take_ms=1104.2
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=7,slot=0,arr_ms=1167.6,admit_ms=1209.2,join_tile=0,done_ms=1412.1,take_ms=1209.2
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=8,slot=1,arr_ms=1197.6,admit_ms=1209.2,join_tile=0,done_ms=1412.1,take_ms=1209.2
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=9,slot=0,arr_ms=1308.4,admit_ms=1412.2,join_tile=0,done_ms=1626.3,take_ms=1412.2
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=10,slot=1,arr_ms=1331.2,admit_ms=1412.2,join_tile=0,done_ms=1626.3,take_ms=1412.2
+# ev,cfg=online-greedy:18:2:b2:hf:w,proof=11,slot=0,arr_ms=2000.0,admit_ms=2000.2,join_tile=0,done_ms=2106.3,take_ms=2000.2
+tierzk_online,n=2^20,g2=1,cfg=online-greedy:18:2:b2:hf:w,lambda=6.000,norm=1,narr=12,seed=7,thru_per_s=5.6682,p50_s=0.124,mean_s=0.173,p90_s=0.245,p99_s=0.295,max_s=0.318,msm_mismatch=0,vram_cfg_MiB=990
+# ev,cfg=online-carousel:18:2:b2:hf,proof=0,slot=0,arr_ms=102.8,admit_ms=104.4,join_tile=0,done_ms=297.2,take_ms=103.0
+# ev,cfg=online-carousel:18:2:b2:hf,proof=1,slot=1,arr_ms=106.3,admit_ms=112.8,join_tile=1,done_ms=302.0,take_ms=111.4
+# ev,cfg=online-carousel:18:2:b2:hf,proof=2,slot=1,arr_ms=586.8,admit_ms=588.5,join_tile=1,done_ms=693.0,take_ms=587.1
+# ev,cfg=online-carousel:18:2:b2:hf,proof=3,slot=1,arr_ms=768.7,admit_ms=770.4,join_tile=1,done_ms=874.5,take_ms=768.9
+# ev,cfg=online-carousel:18:2:b2:hf,proof=4,slot=1,arr_ms=893.9,admit_ms=895.4,join_tile=1,done_ms=1032.4,take_ms=894.0
+# ev,cfg=online-carousel:18:2:b2:hf,proof=5,slot=0,arr_ms=953.6,admit_ms=958.3,join_tile=17,done_ms=1098.5,take_ms=956.9
+# ev,cfg=online-carousel:18:2:b2:hf,proof=6,slot=1,arr_ms=1084.9,admit_ms=1089.9,join_tile=16,done_ms=1218.7,take_ms=1088.5
+# ev,cfg=online-carousel:18:2:b2:hf,proof=7,slot=0,arr_ms=1167.6,admit_ms=1171.0,join_tile=9,done_ms=1368.2,take_ms=1169.6
+# ev,cfg=online-carousel:18:2:b2:hf,proof=8,slot=1,arr_ms=1197.6,admit_ms=1220.1,join_tile=16,done_ms=1416.4,take_ms=1218.7
+# ev,cfg=online-carousel:18:2:b2:hf,proof=9,slot=0,arr_ms=1308.4,admit_ms=1369.6,join_tile=9,done_ms=1564.7,take_ms=1368.2
+# ev,cfg=online-carousel:18:2:b2:hf,proof=10,slot=1,arr_ms=1331.2,admit_ms=1417.8,join_tile=16,done_ms=1588.6,take_ms=1416.4
+# ev,cfg=online-carousel:18:2:b2:hf,proof=11,slot=1,arr_ms=2000.0,admit_ms=2001.6,join_tile=16,done_ms=2104.5,take_ms=2000.2
+tierzk_online,n=2^20,g2=1,cfg=online-carousel:18:2:b2:hf,lambda=6.000,norm=1,narr=12,seed=7,thru_per_s=5.7017,p50_s=0.145,mean_s=0.171,p90_s=0.219,p99_s=0.256,max_s=0.257,msm_mismatch=0,vram_cfg_MiB=990
+exit=0
+prefetch_want=22:23 prefetch_got=22:23 pf_ok=1

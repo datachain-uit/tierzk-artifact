@@ -1,0 +1,7 @@
+# MODEL: k, placement, R/M, offline B1 and B2 ms/proof, reduction, W static/TierZK, T static/TierZK (ms), wait saving, service penalty
+k=16 even        R/M 1.053 B1 3323 B2 2416; red +7.0; W 1761/1019 T 3770/4147; wait saving 742; service penalty 377
+k=16 block_first R/M 1.038 B1 2918 B2 2012; red +11.9; W 1776/962 T 3475/3616; wait saving 814; service penalty 141
+k=16 block_last  R/M 1.064 B1 3015 B2 2126; red +10.0; W 1604/856 T 3395/3581; wait saving 748; service penalty 186
+k=20 even        R/M 0.571 B1 2528 B2 2075; red -1.4; W 1271/821 T 2896/3398; wait saving 450; service penalty 503
+k=20 block_first R/M 0.566 B1 2282 B2 1828; red +5.8; W 1383/850 T 2876/3164; wait saving 533; service penalty 288
+k=20 block_last  R/M 0.578 B1 2314 B2 1873; red +0.5; W 1175/758 T 2654/3079; wait saving 416; service penalty 425

@@ -1,0 +1,248 @@
+== job 732 on khkttt-01-414snm4 (uitgpu) at 2026-12-12T21:10:32+07:00
+== commit 6ff0ca90d3b368bb4d45af9d2976211136a8405a clean (frozen copy /local/home/khoavt/data/lab-data/wt/732)
+== cpus allowed: 24  load: 0.89 1.01 1.08
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 595.91.07, 2 MiB, 56
+== prep e12b 20261212-211032 on khkttt-01-414snm4 job 732 commit 6ff0ca90d3b368bb4d45af9d2976211136a8405a
+== 2. toolchain
+sourcing ~/env.sh
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+sppark: /local/home/khoavt/data/work/sppark at 69440fd
+blst: cargo registry (/local/home/khoavt/data/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blst-0.3.17/blst), lib /local/home/khoavt/data/target/release/build/blst-4c4217c2d98dce22/out/libblst.a
+== 3. build v13p6 and v13p7
+PASS: build v13p6
+PASS: build v13p7
+5b037cb60769ccb91d4d2182745fe39f  tierzk_groth16_v13p6
+7fdfa23dbe7a82aecf39429ccd54befb  tierzk_groth16_v13p7
+== 4. smoke tests at n = 2^20
+-- p6_st2_k20
+-- p7_st2_k20
+PASS: v13p7 without po: same 12 arrivals as v13p6, st2 and TierZK match the reference, streamed prefetch as v13p6
+-- p7_po_even_k0
+PASS: v13p7 po even_k0: st2, TierZK and TierZK-PO match the reference, po_events=12 po_order=1 po_overlap=11 po_ok=1
+-- p7_po_even_k12
+PASS: v13p7 po even_k12: st2, TierZK and TierZK-PO match the reference, po_events=12 po_order=1 po_overlap=11 po_ok=1
+-- p7_po_even_k24
+PASS: v13p7 po even_k24: st2, TierZK and TierZK-PO match the reference, po_events=12 po_order=1 po_overlap=11 po_ok=1
+PASS: TierZK-PO: 33 POLY phases ran beside the scan of another proof
+-- p7_po_early
+PASS: negative test: with TZ_PO_EARLY the TierZK-PO proofs fail the reference check
+== RESULT: PASS
+   pilot pred: ok, setup 0.0 s, one repetition 0.2 s
+   pilot on_even_k24_r0.85_s139_po: ok, setup 0.0 s, one repetition 316.7 s
+   pilot on_even_k0_r0.45_s149_po: ok, setup 0.0 s, one repetition 1035.0 s
+== pilot verdict: ok, full run about 22.5 min
+pilot skipped: pilot spec specs/e12b_pilot.toml passed earlier in this job (732) with the same commit
+== 20261212-213359_pred: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      0.184 s
+== 20261212-213359_on_even_k20_r0.85_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      404.401 s
+== 20261212-213359_on_even_k21_r0.65_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      504.354 s
+== 20261212-213359_on_even_k16_r0.65_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      595.434 s
+== 20261212-213359_on_even_k19_r0.45_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      748.827 s
+== 20261212-213359_on_even_k21_r0.45_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      714.564 s
+== 20261212-213359_on_even_k22_r0.85_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      370.179 s
+== 20261212-213359_on_even_k19_r0.65_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      537.097 s
+== 20261212-213359_on_even_k22_r0.65_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      475.704 s
+== 20261212-213359_on_even_k0_r0.85_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      589.047 s
+== 20261212-213359_on_even_k0_r0.65_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      758.851 s
+== 20261212-213359_on_even_k0_r0.45_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      1039.178 s
+== 20261212-213359_on_even_k21_r0.85_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      394.832 s
+== 20261212-213359_on_even_k24_r0.45_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      586.684 s
+== 20261212-213359_on_even_k24_r0.85_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      324.760 s
+== 20261212-213359_on_even_k20_r0.65_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      519.818 s
+== 20261212-213359_on_even_k22_r0.45_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      657.405 s
+== 20261212-213359_on_even_k16_r0.85_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      470.905 s
+== 20261212-213359_on_even_k16_r0.45_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      824.571 s
+== 20261212-213359_on_even_k24_r0.65_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      417.498 s
+== 20261212-213359_on_even_k20_r0.45_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      715.547 s
+== 20261212-213359_on_even_k19_r0.85_s101_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      414.369 s
+== 20261212-213359_on_even_k20_r0.85_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      399.886 s
+== 20261212-213359_on_even_k21_r0.45_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      715.089 s
+== 20261212-213359_on_even_k19_r0.45_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      749.117 s
+== 20261212-213359_on_even_k19_r0.85_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      409.505 s
+== 20261212-213359_on_even_k24_r0.65_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      416.138 s
+== 20261212-213359_on_even_k19_r0.65_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      535.077 s
+== 20261212-213359_on_even_k0_r0.45_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      1040.650 s
+== 20261212-213359_on_even_k0_r0.85_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      573.902 s
+== 20261212-213359_on_even_k21_r0.85_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      390.953 s
+== 20261212-213359_on_even_k0_r0.65_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      754.230 s
+== 20261212-213359_on_even_k20_r0.45_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      716.276 s
+== 20261212-213359_on_even_k24_r0.85_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      320.416 s
+== 20261212-213359_on_even_k16_r0.85_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      465.158 s
+== 20261212-213359_on_even_k16_r0.65_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      592.801 s
+== 20261212-213359_on_even_k20_r0.65_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      518.427 s
+== 20261212-213359_on_even_k22_r0.85_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      366.667 s
+== 20261212-213359_on_even_k22_r0.45_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      657.475 s
+== 20261212-213359_on_even_k21_r0.65_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      502.512 s
+== 20261212-213359_on_even_k22_r0.65_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      474.100 s
+== 20261212-213359_on_even_k16_r0.45_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      826.150 s
+== 20261212-213359_on_even_k24_r0.45_s103_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      586.664 s
+== 20261212-213359_on_even_k19_r0.65_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      536.829 s
+== 20261212-213359_on_even_k20_r0.65_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      518.883 s
+== 20261212-213359_on_even_k22_r0.45_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      655.498 s
+== 20261212-213359_on_even_k16_r0.85_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      482.372 s
+== 20261212-213359_on_even_k21_r0.45_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      712.884 s
+== 20261212-213359_on_even_k0_r0.65_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      761.661 s
+== 20261212-213359_on_even_k21_r0.85_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      403.315 s
+== 20261212-213359_on_even_k24_r0.45_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      584.280 s
+== 20261212-213359_on_even_k20_r0.85_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      413.672 s
+== 20261212-213359_on_even_k22_r0.65_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      475.199 s
+== 20261212-213359_on_even_k16_r0.65_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      597.526 s
+== 20261212-213359_on_even_k20_r0.45_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      713.813 s
+== 20261212-213359_on_even_k21_r0.65_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      503.620 s
+== 20261212-213359_on_even_k19_r0.45_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      747.031 s
+== 20261212-213359_on_even_k0_r0.85_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      605.491 s
+== 20261212-213359_on_even_k22_r0.85_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      378.032 s
+== 20261212-213359_on_even_k19_r0.85_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      424.868 s
+== 20261212-213359_on_even_k24_r0.65_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      418.270 s
+== 20261212-213359_on_even_k24_r0.85_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      332.555 s
+== 20261212-213359_on_even_k16_r0.45_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      824.637 s
+== 20261212-213359_on_even_k0_r0.45_s107_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      1037.863 s
+== 20261212-213359_on_even_k22_r0.85_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      369.032 s
+== 20261212-213359_on_even_k19_r0.85_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      416.459 s
+== 20261212-213359_on_even_k0_r0.45_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      1039.034 s
+== 20261212-213359_on_even_k21_r0.65_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      501.183 s
+== 20261212-213359_on_even_k16_r0.45_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      824.425 s
+== 20261212-213359_on_even_k24_r0.65_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      414.922 s
+== 20261212-213359_on_even_k22_r0.45_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      655.788 s
+== 20261212-213359_on_even_k20_r0.45_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      714.151 s
+== 20261212-213359_on_even_k20_r0.65_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      517.049 s
+== 20261212-213359_on_even_k19_r0.65_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      533.953 s
+== 20261212-213359_on_even_k22_r0.65_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      472.906 s
+== 20261212-213359_on_even_k24_r0.85_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      326.793 s
+== 20261212-213359_on_even_k16_r0.65_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      591.439 s
+== 20261212-213359_on_even_k16_r0.85_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      473.246 s
+== 20261212-213359_on_even_k0_r0.65_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      754.346 s
+== 20261212-213359_on_even_k0_r0.85_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      591.906 s
+== 20261212-213359_on_even_k20_r0.85_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      402.158 s
+== 20261212-213359_on_even_k24_r0.45_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      584.907 s
+== 20261212-213359_on_even_k19_r0.45_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      747.335 s
+== 20261212-213359_on_even_k21_r0.85_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      391.898 s
+== 20261212-213359_on_even_k21_r0.45_s109_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      713.558 s
+== 20261212-213359_on_even_k19_r0.85_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      423.730 s
+== 20261212-213359_on_even_k21_r0.65_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      508.317 s
+== 20261212-213359_on_even_k20_r0.85_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      413.379 s
+== 20261212-213359_on_even_k20_r0.45_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      715.722 s
+== 20261212-213359_on_even_k0_r0.65_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      767.443 s
+== 20261212-213359_on_even_k24_r0.85_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      330.432 s
+== 20261212-213359_on_even_k16_r0.65_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      602.870 s
+== 20261212-213359_on_even_k0_r0.45_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      1045.373 s
+== 20261212-213359_on_even_k16_r0.45_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      828.773 s
+== 20261212-213359_on_even_k21_r0.45_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      714.567 s
+== 20261212-213359_on_even_k22_r0.45_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      656.972 s
+== 20261212-213359_on_even_k21_r0.85_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      402.673 s
+== 20261212-213359_on_even_k22_r0.85_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      377.418 s
+== 20261212-213359_on_even_k19_r0.65_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      542.505 s
+== 20261212-213359_on_even_k16_r0.85_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      480.199 s
+== 20261212-213359_on_even_k19_r0.45_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      749.034 s
+== 20261212-213359_on_even_k20_r0.65_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      524.890 s
+== 20261212-213359_on_even_k24_r0.45_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      585.907 s
+== 20261212-213359_on_even_k24_r0.65_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      421.384 s
+== 20261212-213359_on_even_k22_r0.65_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      479.553 s
+== 20261212-213359_on_even_k0_r0.85_s113_po: 1 reps + 0 warm-up on uitgpu
+   rep   0: ok      597.293 s
+== verdict: ok

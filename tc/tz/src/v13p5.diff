@@ -1,0 +1,28 @@
+--- tierzk_groth16_v13p4.cu	2026-12-06 17:36:49.133879964 +0700
++++ tierzk_groth16_v13p5.cu	2026-12-06 19:57:32.368904821 +0700
+@@ -1,3 +1,8 @@
++// v13p5 (2026-12-06, tierzk_tc experiment E10): v13p4 + TZ_ARRCV2=c. With c > 1 the online arrivals are a renewal process whose gaps
++//   are balanced-means hyperexponential (H2) with squared coefficient of variation c: p1 = (1 + sqrt((c-1)/(c+1)))/2, rates
++//   mu1 = 2 p1 lambda and mu2 = 2 (1-p1) lambda; per gap one splitmix64 uniform picks the phase (u < p1: mu1), the next one draws
++//   the exponential. Same seed stream and TZ_NORM rescaling as the Poisson arrivals; prints "# arrivals: h2 ...". Without
++//   TZ_ARRCV2 (or with c <= 1) the program behaves exactly as v13p4.
+ // v13p4 (2026-12-06, tierzk_tc experiment E7): v13p3 + TZ_KEYVRAM_TILES=k. Only k of the G ring tiles of the largest tile size are held in
+ //   device memory, evenly spaced over the H-first ring order: ring position g is resident iff floor((g+1)k/G) > floor(gk/G). Their reads
+ //   become no-ops and their MSMs read the points in place, as TZ_KEYVRAM=1 does for every tile (TZ_KEYVRAM=1 is now k = G).
+@@ -402,6 +407,16 @@
+     int narr = getenv("TZ_NARR") ? atoi(getenv("TZ_NARR")) : 30;
+     uint64_t seed = getenv("TZ_SEED") ? strtoull(getenv("TZ_SEED"), nullptr, 10) : 1;
+     std::vector<double> arr(narr);
++    double cv2 = getenv("TZ_ARRCV2") ? atof(getenv("TZ_ARRCV2")) : 1.0;
++    if (cv2 > 1.0) {   // v13p5: H2 renewal arrivals (see the header)
++        const double p1 = 0.5 * (1.0 + std::sqrt((cv2 - 1.0) / (cv2 + 1.0))), mu1 = 2.0 * p1 * lam, mu2 = 2.0 * (1.0 - p1) * lam;
++        uint64_t st = seed; double t = 0;
++        for (int i = 0; i < narr; i++) {
++            double u1 = (splitmix(st) >> 11) * (1.0 / 9007199254740992.0), u2 = (splitmix(st) >> 11) * (1.0 / 9007199254740992.0);
++            t += -std::log(1.0 - u2) / (u1 < p1 ? mu1 : mu2) * 1000.0; arr[i] = t;
++        }
++        printf("# arrivals: h2 cv2=%.3f p1=%.6f lambda=%.4f narr=%d seed=%llu\n", cv2, p1, lam, narr, (unsigned long long)seed);
++    } else
+     { uint64_t st = seed; double t = 0; for (int i = 0; i < narr; i++) { double u = (splitmix(st) >> 11) * (1.0 / 9007199254740992.0); t += -std::log(1.0 - u) / lam * 1000.0; arr[i] = t; } }
+     bool norm = getenv("TZ_NORM") != nullptr;
+     if (norm) { double sc = (narr / lam * 1000.0) / arr[narr - 1]; for (auto& x : arr) x *= sc; }

@@ -1,0 +1,16 @@
+[
+{
+"cfg": "even_k24",
+"rho": "0.85",
+"seed": 139,
+"order": "po-st-tz",
+"lam": "0.52"
+},
+{
+"cfg": "even_k0",
+"rho": "0.45",
+"seed": 149,
+"order": "st-tz-po",
+"lam": "0.15"
+}
+]

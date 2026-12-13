@@ -1,0 +1,2 @@
+2026-12-12T05:15:21+07:00 idle_gate state=exclusive waited_s=5 other_jobs=none foreign_gpu_procs=none util=0
+2026-12-12T05:23:23+07:00 idle_gate state=exclusive waited_s=5 other_jobs=none foreign_gpu_procs=none util=0

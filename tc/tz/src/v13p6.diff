@@ -1,0 +1,87 @@
+--- tierzk_groth16_v13p5.cu	2026-12-11 09:46:24.503701821 +0700
++++ tierzk_groth16_v13p6.cu	2026-12-11 09:47:21.827080744 +0700
+@@ -1,3 +1,9 @@
++// v13p6 (2026-12-11, tierzk_tc experiment E12a): v13p5 + TZ_PREFETCH=streamed. The warm prefetch of static batching (cfg flag w)
++//   reads, during the idle time after a pass, the first D streamed (not resident) tiles of the next pass in ring order, instead of
++//   the first D ring positions, which may be resident and then cost nothing. In that pass the i-th streamed tile uses ring buffer
++//   i mod D (resident tiles use none), the reader skips the prefetched tiles and keeps the window of D ring positions of v13p5.
++//   Prints "# prefetch: streamed ..." once per static configuration. Without TZ_PREFETCH (or with any other value) the program
++//   behaves exactly as v13p5.
+ // v13p5 (2026-12-06, tierzk_tc experiment E10): v13p4 + TZ_ARRCV2=c. With c > 1 the online arrivals are a renewal process whose gaps
+ //   are balanced-means hyperexponential (H2) with squared coefficient of variation c: p1 = (1 + sqrt((c-1)/(c+1)))/2, rates
+ //   mu1 = 2 p1 lambda and mu2 = 2 (1-p1) lambda; per gap one splitmix64 uniform picks the phase (u < p1: mu1), the next one draws
+@@ -317,6 +323,7 @@
+     printf("# keyvram preload lgT=%d tiles=%zu of=%zu placement=%s ring_positions=%s bytes_MiB=%zu ms=%.1f vram_free_MiB=%zu\n", lgT, nres, G, block ? "block" : "even", pos.empty() ? "none" : pos.c_str(), (nres * tn * PT) >> 20, now_ms() - a, f >> 20);
+ }
+ static void read_tile(const tl_t& x, size_t tn, char* dst) { if (kv_res(x, tn)) return; read_tile_raw(x, tn, dst); }   // resident tile: nothing to read
++static bool PF_STREAMED = false;   // v13p6 TZ_PREFETCH=streamed (see the header)
+ static msm2_type* msm2_for(int lgT) { if (!MSM2_TILE.count(lgT)) MSM2_TILE[lgT] = new msm2_type(nullptr, N); return MSM2_TILE[lgT]; }
+ static msm_type* msm1_for(int lgT) { if (!MSM_TILE.count(lgT)) MSM_TILE[lgT] = new msm_type(nullptr, N); return MSM_TILE[lgT]; }
+ // one tile for one proof: adds the tile's MSM to the proof's accumulator of component x.j
+@@ -355,22 +362,25 @@
+ }
+ // tile pipeline over a sequence of tiles with D buffers; B proofs share every tile. Used per component (LightZK-style, kind 1)
+ // and over all components in ring order (kind 2, and every pass of the online static batch). pre: tiles already resident.
+-static void msm_seq(const std::vector<tl_t>& S, int lgT, int D, int B, run_t& R, std::vector<affine_t*>& buf, size_t pre = 0) {
++// pf (v13p6): ring positions already read by the streamed prefetch; then buffers follow the streamed ordinal (see the header)
++static void msm_seq(const std::vector<tl_t>& S, int lgT, int D, int B, run_t& R, std::vector<affine_t*>& buf, size_t pre = 0, const std::vector<char>* pf = nullptr) {
+     size_t tn = (size_t)1 << lgT, G = S.size(); size_t lastA = 0; for (size_t g = 0; g < G; g++) if (S[g].j == 0) lastA = g;
++    std::vector<size_t> bi(G); { size_t o = 0; for (size_t g = 0; g < G; g++) bi[g] = !pf ? g % D : kv_res(S[g], tn) ? 0 : (o++) % D; }
+     std::vector<double> trs(G), tre(G), tcs(G), tce(G); double t0 = now_ms();
+     std::mutex mu; std::condition_variable cv; size_t filled = pre, released = 0; double read_ms = 0;
+     std::thread rd([&]() {
+-        for (size_t g = pre; g < G; g++) {
++        for (size_t g = pf ? 0 : pre; g < G; g++) {
+             { std::unique_lock<std::mutex> lk(mu); cv.wait(lk, [&] { return g - released < (size_t)D; }); }
+-            double a = now_ms(); read_tile(S[g], tn, (char*)buf[g % D]); double b2 = now_ms(); trs[g] = a - t0; tre[g] = b2 - t0;
++            if (pf && (*pf)[g]) { { std::lock_guard<std::mutex> lk(mu); filled = g + 1; } cv.notify_all(); continue; }   // v13p6: read before the pass
++            double a = now_ms(); read_tile(S[g], tn, (char*)buf[bi[g]]); double b2 = now_ms(); trs[g] = a - t0; tre[g] = b2 - t0;
+             { std::lock_guard<std::mutex> lk(mu); read_ms += b2 - a; filled = g + 1; } cv.notify_all();
+         }
+     });
+     for (size_t g = 0; g < G; g++) {
+         double a = now_ms(); { std::unique_lock<std::mutex> lk(mu); cv.wait(lk, [&] { return filled > g; }); } R.wait += now_ms() - a; tcs[g] = now_ms() - t0;
+-        affine_t* dp = nullptr; if (CUR_DT && S[g].j < 4) { a = now_ms(); dp = stage_tile(buf[g % D], tn); R.msm_gpu += now_ms() - a; }
++        affine_t* dp = nullptr; if (CUR_DT && S[g].j < 4) { a = now_ms(); dp = stage_tile(buf[bi[g]], tn); R.msm_gpu += now_ms() - a; }
+         for (int b = 0; b < B; b++) {
+-            a = now_ms(); exec_tile(S[g], tn, lgT, buf[g % D], dp, b, &R.sums[b * NKEYS], R.sums2[b], b == 0 && g == lastA && S[g].j == 0); R.msm_gpu += now_ms() - a;
++            a = now_ms(); exec_tile(S[g], tn, lgT, buf[bi[g]], dp, b, &R.sums[b * NKEYS], R.sums2[b], b == 0 && g == lastA && S[g].j == 0); R.msm_gpu += now_ms() - a;
+         }
+         tce[g] = now_ms() - t0; { std::lock_guard<std::mutex> lk(mu); released = g + 1; } cv.notify_all();
+     }
+@@ -427,7 +437,16 @@
+     auto wait_until = [&](double tr) { double d = tr - now_rel(); if (d > 0) std::this_thread::sleep_for(std::chrono::microseconds((long long)(d * 1000))); };
+     if (c.kind == 3) {
+         const size_t PRE = std::min((size_t)c.depth, G); std::thread pf;
+-        auto prefetch = [&]() { for (size_t g = 0; g < PRE; g++) read_tile(S[g], tn, (char*)buf[g % c.depth]); };
++        std::vector<char> pfset(G, 0); std::vector<size_t> pfpos;   // v13p6: the first D streamed ring positions
++        if (PF_STREAMED && c.warm) {
++            for (size_t g = 0; g < G && pfpos.size() < (size_t)c.depth; g++) if (!kv_res(S[g], tn)) { pfpos.push_back(g); pfset[g] = 1; }
++            std::string ps; for (size_t g : pfpos) ps += (ps.empty() ? "" : ":") + std::to_string(g);
++            printf("# prefetch: streamed cfg=%s D=%d positions=%s\n", c.name.c_str(), c.depth, ps.empty() ? "none" : ps.c_str());
++        }
++        auto prefetch = [&]() {
++            if (PF_STREAMED) { for (size_t i = 0; i < pfpos.size(); i++) read_tile(S[pfpos[i]], tn, (char*)buf[i]); }   // ordinal i < D: buffer i
++            else for (size_t g = 0; g < PRE; g++) read_tile(S[g], tn, (char*)buf[g % c.depth]);
++        };
+         if (c.warm) pf = std::thread(prefetch);
+         while (next < narr) {
+             if (arr[next] > now_rel()) wait_until(arr[next]);
+@@ -435,7 +454,7 @@
+             double bstart = now_rel(); run_t R; R.sums.assign(k * NKEYS, zero_p()); R.sums2.assign(k, zero_p2());
+             for (int b = 0; b < k; b++) R.poly += poly_phase(b, false, fails);
+             if (c.warm) pf.join();
+-            msm_seq(S, c.lgT, c.depth, k, R, buf, c.warm ? PRE : 0);
++            if (PF_STREAMED && c.warm) msm_seq(S, c.lgT, c.depth, k, R, buf, 0, &pfset); else msm_seq(S, c.lgT, c.depth, k, R, buf, c.warm ? PRE : 0);
+             if (c.warm) pf = std::thread(prefetch);
+             double done = now_rel();
+             for (int b = 0; b < k; b++) {
+@@ -573,6 +592,8 @@
+     std::vector<blst_p1> REF = REFR.sums; std::vector<blst_p2> REF2 = REFR.sums2;
+     if (getenv("TZ_FREE_REF")) { if (MSM_FULL) { delete MSM_FULL; MSM_FULL = nullptr; } if (MSM2_FULL) { delete MSM2_FULL; MSM2_FULL = nullptr; } CK(cudaDeviceSynchronize()); printf("# TZ_FREE_REF: native reference MSM contexts freed\n"); }
+     KEYVRAM = getenv("TZ_KEYVRAM") != nullptr || getenv("TZ_KEYVRAM_TILES") != nullptr;
++    PF_STREAMED = getenv("TZ_PREFETCH") && strcmp(getenv("TZ_PREFETCH"), "streamed") == 0;   // v13p6
++    if (PF_STREAMED) printf("# v13p6 TZ_PREFETCH=streamed: static batching prefetches the first D streamed tiles of the next pass\n");
+     if (KEYVRAM) { if (!maxlgT) { fprintf(stderr, "TZ_KEYVRAM needs a tiled cfg\n"); return 1; }
+         const char* kt = getenv("TZ_KEYVRAM_TILES"); const bool blk = kt && strncmp(kt, "block:", 6) == 0;
+         const long kres = kt ? atol(blk ? kt + 6 : kt) : -1; kv_preload(maxlgT, (char*)tilebuf[0], kres, blk); }

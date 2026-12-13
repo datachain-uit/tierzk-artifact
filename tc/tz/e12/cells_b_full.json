@@ -1,0 +1,737 @@
+[
+{
+"cfg": "even_k20",
+"rho": "0.85",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.41"
+},
+{
+"cfg": "even_k21",
+"rho": "0.65",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.32"
+},
+{
+"cfg": "even_k16",
+"rho": "0.65",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.27"
+},
+{
+"cfg": "even_k19",
+"rho": "0.45",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.21"
+},
+{
+"cfg": "even_k21",
+"rho": "0.45",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.22"
+},
+{
+"cfg": "even_k22",
+"rho": "0.85",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.45"
+},
+{
+"cfg": "even_k19",
+"rho": "0.65",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.30"
+},
+{
+"cfg": "even_k22",
+"rho": "0.65",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.34"
+},
+{
+"cfg": "even_k0",
+"rho": "0.85",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.28"
+},
+{
+"cfg": "even_k0",
+"rho": "0.65",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.21"
+},
+{
+"cfg": "even_k0",
+"rho": "0.45",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.15"
+},
+{
+"cfg": "even_k21",
+"rho": "0.85",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.42"
+},
+{
+"cfg": "even_k24",
+"rho": "0.45",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.27"
+},
+{
+"cfg": "even_k24",
+"rho": "0.85",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.52"
+},
+{
+"cfg": "even_k20",
+"rho": "0.65",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.31"
+},
+{
+"cfg": "even_k22",
+"rho": "0.45",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.24"
+},
+{
+"cfg": "even_k16",
+"rho": "0.85",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.35"
+},
+{
+"cfg": "even_k16",
+"rho": "0.45",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.19"
+},
+{
+"cfg": "even_k24",
+"rho": "0.65",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.39"
+},
+{
+"cfg": "even_k20",
+"rho": "0.45",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.22"
+},
+{
+"cfg": "even_k19",
+"rho": "0.85",
+"seed": 101,
+"order": "st-tz-po",
+"lam": "0.40"
+},
+{
+"cfg": "even_k20",
+"rho": "0.85",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.41"
+},
+{
+"cfg": "even_k21",
+"rho": "0.45",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.22"
+},
+{
+"cfg": "even_k19",
+"rho": "0.45",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.21"
+},
+{
+"cfg": "even_k19",
+"rho": "0.85",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.40"
+},
+{
+"cfg": "even_k24",
+"rho": "0.65",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.39"
+},
+{
+"cfg": "even_k19",
+"rho": "0.65",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.30"
+},
+{
+"cfg": "even_k0",
+"rho": "0.45",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.15"
+},
+{
+"cfg": "even_k0",
+"rho": "0.85",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.28"
+},
+{
+"cfg": "even_k21",
+"rho": "0.85",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.42"
+},
+{
+"cfg": "even_k0",
+"rho": "0.65",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.21"
+},
+{
+"cfg": "even_k20",
+"rho": "0.45",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.22"
+},
+{
+"cfg": "even_k24",
+"rho": "0.85",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.52"
+},
+{
+"cfg": "even_k16",
+"rho": "0.85",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.35"
+},
+{
+"cfg": "even_k16",
+"rho": "0.65",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.27"
+},
+{
+"cfg": "even_k20",
+"rho": "0.65",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.31"
+},
+{
+"cfg": "even_k22",
+"rho": "0.85",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.45"
+},
+{
+"cfg": "even_k22",
+"rho": "0.45",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.24"
+},
+{
+"cfg": "even_k21",
+"rho": "0.65",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.32"
+},
+{
+"cfg": "even_k22",
+"rho": "0.65",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.34"
+},
+{
+"cfg": "even_k16",
+"rho": "0.45",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.19"
+},
+{
+"cfg": "even_k24",
+"rho": "0.45",
+"seed": 103,
+"order": "tz-po-st",
+"lam": "0.27"
+},
+{
+"cfg": "even_k19",
+"rho": "0.65",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.30"
+},
+{
+"cfg": "even_k20",
+"rho": "0.65",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.31"
+},
+{
+"cfg": "even_k22",
+"rho": "0.45",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.24"
+},
+{
+"cfg": "even_k16",
+"rho": "0.85",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.35"
+},
+{
+"cfg": "even_k21",
+"rho": "0.45",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.22"
+},
+{
+"cfg": "even_k0",
+"rho": "0.65",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.21"
+},
+{
+"cfg": "even_k21",
+"rho": "0.85",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.42"
+},
+{
+"cfg": "even_k24",
+"rho": "0.45",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.27"
+},
+{
+"cfg": "even_k20",
+"rho": "0.85",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.41"
+},
+{
+"cfg": "even_k22",
+"rho": "0.65",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.34"
+},
+{
+"cfg": "even_k16",
+"rho": "0.65",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.27"
+},
+{
+"cfg": "even_k20",
+"rho": "0.45",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.22"
+},
+{
+"cfg": "even_k21",
+"rho": "0.65",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.32"
+},
+{
+"cfg": "even_k19",
+"rho": "0.45",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.21"
+},
+{
+"cfg": "even_k0",
+"rho": "0.85",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.28"
+},
+{
+"cfg": "even_k22",
+"rho": "0.85",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.45"
+},
+{
+"cfg": "even_k19",
+"rho": "0.85",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.40"
+},
+{
+"cfg": "even_k24",
+"rho": "0.65",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.39"
+},
+{
+"cfg": "even_k24",
+"rho": "0.85",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.52"
+},
+{
+"cfg": "even_k16",
+"rho": "0.45",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.19"
+},
+{
+"cfg": "even_k0",
+"rho": "0.45",
+"seed": 107,
+"order": "po-st-tz",
+"lam": "0.15"
+},
+{
+"cfg": "even_k22",
+"rho": "0.85",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.45"
+},
+{
+"cfg": "even_k19",
+"rho": "0.85",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.40"
+},
+{
+"cfg": "even_k0",
+"rho": "0.45",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.15"
+},
+{
+"cfg": "even_k21",
+"rho": "0.65",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.32"
+},
+{
+"cfg": "even_k16",
+"rho": "0.45",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.19"
+},
+{
+"cfg": "even_k24",
+"rho": "0.65",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.39"
+},
+{
+"cfg": "even_k22",
+"rho": "0.45",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.24"
+},
+{
+"cfg": "even_k20",
+"rho": "0.45",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.22"
+},
+{
+"cfg": "even_k20",
+"rho": "0.65",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.31"
+},
+{
+"cfg": "even_k19",
+"rho": "0.65",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.30"
+},
+{
+"cfg": "even_k22",
+"rho": "0.65",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.34"
+},
+{
+"cfg": "even_k24",
+"rho": "0.85",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.52"
+},
+{
+"cfg": "even_k16",
+"rho": "0.65",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.27"
+},
+{
+"cfg": "even_k16",
+"rho": "0.85",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.35"
+},
+{
+"cfg": "even_k0",
+"rho": "0.65",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.21"
+},
+{
+"cfg": "even_k0",
+"rho": "0.85",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.28"
+},
+{
+"cfg": "even_k20",
+"rho": "0.85",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.41"
+},
+{
+"cfg": "even_k24",
+"rho": "0.45",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.27"
+},
+{
+"cfg": "even_k19",
+"rho": "0.45",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.21"
+},
+{
+"cfg": "even_k21",
+"rho": "0.85",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.42"
+},
+{
+"cfg": "even_k21",
+"rho": "0.45",
+"seed": 109,
+"order": "st-tz-po",
+"lam": "0.22"
+},
+{
+"cfg": "even_k19",
+"rho": "0.85",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.40"
+},
+{
+"cfg": "even_k21",
+"rho": "0.65",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.32"
+},
+{
+"cfg": "even_k20",
+"rho": "0.85",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.41"
+},
+{
+"cfg": "even_k20",
+"rho": "0.45",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.22"
+},
+{
+"cfg": "even_k0",
+"rho": "0.65",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.21"
+},
+{
+"cfg": "even_k24",
+"rho": "0.85",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.52"
+},
+{
+"cfg": "even_k16",
+"rho": "0.65",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.27"
+},
+{
+"cfg": "even_k0",
+"rho": "0.45",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.15"
+},
+{
+"cfg": "even_k16",
+"rho": "0.45",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.19"
+},
+{
+"cfg": "even_k21",
+"rho": "0.45",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.22"
+},
+{
+"cfg": "even_k22",
+"rho": "0.45",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.24"
+},
+{
+"cfg": "even_k21",
+"rho": "0.85",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.42"
+},
+{
+"cfg": "even_k22",
+"rho": "0.85",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.45"
+},
+{
+"cfg": "even_k19",
+"rho": "0.65",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.30"
+},
+{
+"cfg": "even_k16",
+"rho": "0.85",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.35"
+},
+{
+"cfg": "even_k19",
+"rho": "0.45",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.21"
+},
+{
+"cfg": "even_k20",
+"rho": "0.65",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.31"
+},
+{
+"cfg": "even_k24",
+"rho": "0.45",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.27"
+},
+{
+"cfg": "even_k24",
+"rho": "0.65",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.39"
+},
+{
+"cfg": "even_k22",
+"rho": "0.65",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.34"
+},
+{
+"cfg": "even_k0",
+"rho": "0.85",
+"seed": 113,
+"order": "tz-po-st",
+"lam": "0.28"
+}
+]

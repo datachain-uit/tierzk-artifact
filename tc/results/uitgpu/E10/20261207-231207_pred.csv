@@ -1,0 +1,2 @@
+run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,param_state,metric_same,notes
+20261207-231207_pred,E10,uitgpu,pred,0,ok,0.103395,0.0979,16.38,full,1,

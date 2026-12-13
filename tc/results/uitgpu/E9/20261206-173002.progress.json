@@ -1,0 +1,53 @@
+{
+ "stamp": "20261206-173002",
+ "spec": "specs/e9_pred.toml",
+ "spec_sha": "2d2b88f3fe0ebd2cb84f93f9fb4d264c5059dd8d92675fd8239c3e70734725b3",
+ "exp": "E9",
+ "machine": "uitgpu",
+ "mode": "full",
+ "commit": "576695c0ff677c1b166d7d1442fef4202a67c436",
+ "started": "2026-12-06T17:30:02+07:00",
+ "slurm_job": "647",
+ "lab_run_id": null,
+ "budget_h": 0.0,
+ "benches": [
+  "pred_rm"
+ ],
+ "status": "finished",
+ "updated": "2026-12-06T17:30:03+07:00",
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {
+   "tz/model/tierzk_model2.py": "fcb99cc3440d6dda522910c21c35f1d2dc696965746f981b1239b0179f02ebf6",
+   "tz/model/calib.json": "55153838d826324a4978a38daa12167f07adf226af31931191af3a2bafdfe3be",
+   "tz/model/tierzk_model_rv.py": "b6eaf24cae44d308b8c8eda9f2ae6e18280a39a00637fbe931b6e1bda0670b63",
+   "tz/model/test_model_rv.py": "ea0fc4ae7fede0831db8e0dabba94a2ab60d6f83e7f3c16ae2db12daa28f68fe",
+   "tz/model/pred_rm.py": "b4a7615becbd5dc52195c510b37ac0b3fd53abfc7098dccab40a96572d338849",
+   "tz/inputs/g16_p2_kv_off_x_161.out": "4520f060a4a3987aee1f5ed7af2177ef160a6da4d072dae871e5482a40de6000",
+   "tz/inputs/g16_p3_c26_off_x_171.out": "43831f86917f83c290e8757d9650b800203bb4b9afc75c1a914cfe9bd66ab0b8"
+  },
+  "free_gb": {
+   "results": 566.21,
+   "LAB_DATA": 3453.15
+  },
+  "slurm_left_s": 1800,
+  "checked": "2026-12-06T17:30:02+07:00"
+ },
+ "pilot_skipped": "",
+ "bench": "pred_rm",
+ "bench_index": 1,
+ "phase": "done",
+ "rep_done": 1,
+ "rep_total": 1,
+ "bad": 0,
+ "bad_ratio": 0.0,
+ "elapsed_s": 0,
+ "eta_s": 0,
+ "last_rep_s": 0.343685,
+ "last_status": "ok",
+ "last_reason": "",
+ "verdict": "ok",
+ "reason": ""
+}

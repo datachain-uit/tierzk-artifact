@@ -1,0 +1,2 @@
+run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,param_state,metric_done,notes
+20261206-183123_recal,E7,uitgpu,recal,0,ok,0.162796,0.1501,17.12,full,1,

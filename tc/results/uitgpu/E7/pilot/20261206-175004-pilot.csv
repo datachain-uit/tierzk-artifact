@@ -1,0 +1,12 @@
+bench,cpu_s,exp,machine,peak_rss_mb,rep,run_id,status,wall_s,metric_b1_ms,metric_b2_ms,metric_done,metric_nvme_read_mib,metric_reduction_pct,metric_shared,metric_static_mean_s,metric_static_p90_s,metric_tierzk_mean_s,metric_tierzk_p90_s,notes,param_cfg,param_order,param_rho,param_seed,param_state
+off_block_k20,102.6622,E7,uitgpu,7824.39,0,20261206-175004-pilot_off_block_k20,ok,87.362319,2271.22,1837.15,,202752,,0,,,,,pilot,block_k20,,,,pilot
+off_even_k0,144.771,E7,uitgpu,7824.29,0,20261206-175004-pilot_off_even_k0,ok,146.90064,5761.80,3033.51,,847872,,0,,,,,pilot,even_k0,,,,pilot
+off_even_k19,103.312,E7,uitgpu,7824.45,0,20261206-175004-pilot_off_even_k19,ok,98.015712,2700.24,2123.68,,235008,,0,,,,,pilot,even_k19,,,,pilot
+off_even_k24,93.0653,E7,uitgpu,7824.3,0,20261206-175004-pilot_off_even_k24,ok,77.116772,1644.82,1643.97,,73728,,0,,,,,pilot,even_k24,,,,pilot
+off_pc_k0,214.3665,E7,uitgpu,7824.17,0,20261206-175004-pilot_off_pc_k0,ok,114.406432,3821.07,2609.56,,0,,0,,,,,pilot,pc_k0,,,,pilot
+recal,0.0371,E7,uitgpu,17.07,0,20261206-175004-pilot_recal,ok,0.102961,,,1,,,,,,,,pilot,,,,,pilot
+on_even_k19_r0.65_s101,297.5957,E7,uitgpu,7821.04,0,20261206-175004-pilot_on_even_k19_r0.65_s101,ok,354.150136,,,,603648,0.087,0,4.578,6.541,4.574,7.083,pilot,even_k19,static_first,0.65,101,pilot
+on_block_k20_r0.85_s103,288.5381,E7,uitgpu,7821.12,0,20261206-175004-pilot_on_block_k20_r0.85_s103,ok,246.609992,,,,460800,8.617,0,5.292,8.539,4.836,7.087,pilot,block_k20,tierzk_first,0.85,103,pilot
+on_pc_k0_r0.45_s107,677.5582,E7,uitgpu,7820.95,0,20261206-175004-pilot_on_pc_k0_r0.45_s107,ok,613.683575,,,,0,15.545,0,5.809,8.663,4.906,6.182,pilot,pc_k0,static_first,0.45,107,pilot
+on_even_k0_r0.65_s109,426.3654,E7,uitgpu,7821.01,0,20261206-175004-pilot_on_even_k0_r0.65_s109,ok,508.48709,,,,2560512,27.354,0,9.673,14.161,7.027,9.922,pilot,even_k0,tierzk_first,0.65,109,pilot
+on_even_k24_r0.85_s113,262.1542,E7,uitgpu,7820.93,0,20261206-175004-pilot_on_even_k24_r0.85_s113,ok,228.068787,,,,73728,-7.486,0,3.847,6.544,4.135,6.299,pilot,even_k24,static_first,0.85,113,pilot

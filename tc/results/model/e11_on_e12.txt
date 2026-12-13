@@ -1,0 +1,2 @@
+E12a uitgpu: cells 30, ties 2; throughput rule (always static) wrong 11; calibrated selector wrong 0
+E12c H200 MIG: cells 9, ties 0; throughput rule (always static) wrong 3; calibrated selector wrong 0

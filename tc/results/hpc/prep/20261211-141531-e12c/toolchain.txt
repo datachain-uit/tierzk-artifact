@@ -1,0 +1,11 @@
+nvcc: Build cuda_12.9.r12.9/compiler.36037853_0
+sppark: 69440fd55006489431fef54f0ee45f2b67db7c75
+blst: v0.3.17-47-g4135abf
+g++: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+python3: Python 3.12.3
+GPU 0: NVIDIA H200 (UUID: GPU-793f0faa-6d3a-fbce-a704-fdb3a110d9d5)
+  MIG 2g.35gb     Device  0: (UUID: MIG-f9dfd530-ca4b-5a5e-953f-0f51877c971c)
+NVIDIA H200, 580.126.20
+cpus: 8
+/dev/md1            ext4  1.8T  467G  1.2T  28% /
+10.206.3.12:/nfs-ai nfs4  170T   93T   78T  55% /datastore

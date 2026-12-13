@@ -1,0 +1,16 @@
+== job 648 on khkttt-01-414snm4 (uitgpu) at 2026-12-06T17:50:03+07:00
+== commit 46c23396b34f63ba837f7f0e1597a59998fd800a clean (frozen copy /local/home/khoavt/data/lab-data/wt/648)
+== cpus allowed: 24  load: 0.05 0.04 0.00
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 595.91.07, 2 MiB, 26
+   pilot off_block_k20: ok, setup 0.0 s, one repetition 87.4 s
+   pilot off_even_k0: ok, setup 0.0 s, one repetition 146.9 s
+   pilot off_even_k19: ok, setup 0.0 s, one repetition 98.0 s
+   pilot off_even_k24: ok, setup 0.0 s, one repetition 77.1 s
+   pilot off_pc_k0: ok, setup 0.0 s, one repetition 114.4 s
+   pilot recal: ok, setup 0.0 s, one repetition 0.1 s
+   pilot on_even_k19_r0.65_s101: ok, setup 0.0 s, one repetition 354.2 s
+   pilot on_block_k20_r0.85_s103: ok, setup 0.0 s, one repetition 246.6 s
+   pilot on_pc_k0_r0.45_s107: ok, setup 0.0 s, one repetition 613.7 s
+   pilot on_even_k0_r0.65_s109: ok, setup 0.0 s, one repetition 508.5 s
+   pilot on_even_k24_r0.85_s113: ok, setup 0.0 s, one repetition 228.1 s
+== pilot verdict: ok, full run about 41.2 min

@@ -1,0 +1,107 @@
+{
+ "spec": "specs/e12c.toml",
+ "spec_sha256": "9b0776ace3052d126ab9748a8c591fb653a229176324f33d10b9b27633ba4f93",
+ "exp": "E12c",
+ "description": "E12c of tierzk_tc (PLAN.md 2e): kmax probe, offline stage of loc_k0, nfs_k0 and loc_kmax, recalibration and predictions, then 45 online processes, st2 against TierZK, on one H200 MIG 2g.35gb slice.",
+ "started": "2026-12-12T16:21:29+07:00",
+ "machine_label": "hpc",
+ "machine": {
+  "label": "hpc",
+  "hostname": "h200node01",
+  "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8480C",
+  "cpu_count": 224,
+  "memory": "2015.5 GB",
+  "gpus": [
+   "NVIDIA H200, 143771 MiB, 580.126.20"
+  ],
+  "governor": "performance",
+  "loadavg": "70.85 70.79 71.71 53/16171 3730342",
+  "slurm_job": "365856",
+  "lab_run_id": null
+ },
+ "git": {
+  "commit": "ca3b4c3a5354ff37f2e5f80bce88e77bffb90cbc",
+  "dirty": false,
+  "dirty_files": [],
+  "branch": "HEAD",
+  "frozen_copy": "/datastore/khoavt/lab-data/wt/365856"
+ },
+ "bench": {
+  "reps": 1,
+  "warmup": 0,
+  "name": "on_loc_kmax_r0.65_s113",
+  "run": "bash tz/run/cell_e12c.sh $LAB_DATA/tz/e12c/full loc_kmax 0.65 113 static_first",
+  "timeout_s": 14400,
+  "metrics": {
+   "static_mean_s": "static_mean_s=([0-9.]+)",
+   "tierzk_mean_s": "tierzk_mean_s=([0-9.]+)",
+   "reduction_pct": "reduction_pct=(-?[0-9.]+)",
+   "k": " k=([0-9]+)",
+   "lam": "lambda=([0-9.]+)",
+   "foreign": "foreign=([01])"
+  },
+  "check": "e12c_ok=1"
+ },
+ "guard": {
+  "pilot": true,
+  "max_hours": 68,
+  "approve_over_hours": 8,
+  "approved": "Vo Tan Khoa 2026-12-11: E12c on HPC-UIT H200 MIG 2g.35gb approved in the paper chat",
+  "min_free_gb": 5,
+  "fail_fast": 2,
+  "max_fail_ratio": 0.25,
+  "inputs": [
+   "$LAB_DATA/tz/bin/tierzk_groth16_v13p6_sm90",
+   "$LAB_DATA/tz/keys/bases_g1_lg26.bin",
+   "$LAB_DATA/tz/keys/bases_g2_lg24.bin",
+   "tz/model/tierzk_model2.py",
+   "tz/model/calib.json",
+   "tz/model/tierzk_model_rv.py",
+   "tz/analysis/e9p2_static_prefetch.py",
+   "tz/model/recal_e12c.py",
+   "tz/run/env_hpc.sh",
+   "tz/run/gate_hpc.sh",
+   "tz/run/kmax_hpc.sh",
+   "tz/run/offline_hpc.sh",
+   "tz/run/cell_e12c.sh",
+   "tz/run/pfcheck.py",
+   "tz/run/summarize.py"
+  ],
+  "inputs_sha256": {}
+ },
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {
+   "$LAB_DATA/tz/bin/tierzk_groth16_v13p6_sm90": "0525f4d66339891c90e7bc166960764053e36c1578e19707a3b1b74dfe915bbc",
+   "$LAB_DATA/tz/keys/bases_g1_lg26.bin": "a169204350326c67dfbc699562144b5e9e6594e5f0fd52df11c16abf4d7e787e",
+   "$LAB_DATA/tz/keys/bases_g2_lg24.bin": "462c4493e0646324980c37747d77587a8265199c93859cc1083a8d807e4ba6ac",
+   "tz/model/tierzk_model2.py": "fcb99cc3440d6dda522910c21c35f1d2dc696965746f981b1239b0179f02ebf6",
+   "tz/model/calib.json": "55153838d826324a4978a38daa12167f07adf226af31931191af3a2bafdfe3be",
+   "tz/model/tierzk_model_rv.py": "b6eaf24cae44d308b8c8eda9f2ae6e18280a39a00637fbe931b6e1bda0670b63",
+   "tz/analysis/e9p2_static_prefetch.py": "362741078fb6da0c24369ec6217b01fa5e815177ca0679a31aa735311f1a02d0",
+   "tz/model/recal_e12c.py": "eda5d8ba437a3da4e18713e06a339c0a1a68495c41342a128a476802799a78e2",
+   "tz/run/env_hpc.sh": "4d88128659bab47413a76abc523881c231759d08640d6820eb30b544234919f9",
+   "tz/run/gate_hpc.sh": "97a3d2c61f9b676304761611670ea5fb85918909abcc52f37556b466f3b8eda1",
+   "tz/run/kmax_hpc.sh": "706e59a2a02a758db0fce8fe39ef32d45f7100971a00b47a3fb2db8529484858",
+   "tz/run/offline_hpc.sh": "bbbb69e487d0150ba0c4e000682a4cfcf87cddac23e101c8f37028eddabfd9f0",
+   "tz/run/cell_e12c.sh": "d409980b2981f997f1c5490e4b138b32807dd3cd255b21ae01f6139b4a88fa86",
+   "tz/run/pfcheck.py": "1391818ec8eb456b3e9a2fec0d9fbeb67b95e41c27bdf85745161909786d71c7",
+   "tz/run/summarize.py": "7b543732fbd43c64c36debc24c4d2c1c3074088c6339ac28cc4086e3b8d0cd73"
+  },
+  "free_gb": {
+   "results": 2515.34,
+   "LAB_DATA": 84878.69
+  },
+  "slurm_left_s": 257531,
+  "checked": "2026-12-11T14:43:08+07:00"
+ },
+ "pilot": null,
+ "pilot_skipped": "pilot spec specs/e12c_pilot.toml passed earlier in this job (365856) with the same commit",
+ "finished": "2026-12-12T16:42:52+07:00",
+ "stopped": "",
+ "aborted": ""
+}

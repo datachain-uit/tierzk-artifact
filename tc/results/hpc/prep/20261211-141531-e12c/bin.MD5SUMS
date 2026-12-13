@@ -1,0 +1,4 @@
+f33964fc5acaf76bd7c75e55a37861d8  tierzk_groth16_v13p6_sm90
+a9be7aa666614aec4281a773723a8222  gen_bases
+cf5a050cc7918624097f1d24c8977117  gen_g2bases
+f457fbacffdb48f45e5142ecf2080e6d  tz/src/tierzk_groth16_v13p6.cu

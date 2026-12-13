@@ -1,0 +1,5 @@
+PASS: build v13p5
+PASS: v13p5 without TZ_ARRCV2: same 12 Poisson arrivals as v13p4, both policies match the reference
+PASS: v13p5 TZ_ARRCV2=4 k=0: both policies match the reference, arrivals equal burst.py (arrivals policies=2 h2_lines=2 max_abs_diff_ms=0.046 cv2_realized=3.09 arr_ok=1)
+PASS: v13p5 TZ_ARRCV2=4 k=24: both policies match the reference, arrivals equal burst.py (arrivals policies=2 h2_lines=2 max_abs_diff_ms=0.046 cv2_realized=3.09 arr_ok=1)
+== RESULT: PASS

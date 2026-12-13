@@ -1,0 +1,20 @@
+== prep e10 20261207-225813 on khkttt-01-414snm4 job 650 commit 772423ba964c05afb44e1511f4cd7119d5382c32
+== 2. toolchain
+sourcing ~/env.sh
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+sppark: /local/home/khoavt/data/work/sppark at 69440fd
+blst: cargo registry (/local/home/khoavt/data/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blst-0.3.17/blst), lib /local/home/khoavt/data/target/release/build/blst-4c4217c2d98dce22/out/libblst.a
+== 3. build v13p5
+PASS: build v13p5
+85a0a05ae2e4f675c64c48248c1b974d  tierzk_groth16_v13p4
+ecaf175b6b36f61c05dfd6e1afc8d4ab  tierzk_groth16_v13p5
+== 4. smoke tests at n = 2^20
+-- p4_on_k12
+-- p5_on_k12
+PASS: v13p5 without TZ_ARRCV2: same 12 Poisson arrivals as v13p4, both policies match the reference
+-- p5_on_cv4_k0
+PASS: v13p5 TZ_ARRCV2=4 k=0: both policies match the reference, arrivals equal burst.py (arrivals policies=2 h2_lines=2 max_abs_diff_ms=0.046 cv2_realized=3.09 arr_ok=1)
+-- p5_on_cv4_k24
+PASS: v13p5 TZ_ARRCV2=4 k=24: both policies match the reference, arrivals equal burst.py (arrivals policies=2 h2_lines=2 max_abs_diff_ms=0.046 cv2_realized=3.09 arr_ok=1)
+== RESULT: PASS

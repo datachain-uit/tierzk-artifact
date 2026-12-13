@@ -1,0 +1,28 @@
+== prep e12a 20261212-051418 on khkttt-01-414snm4 job 731 commit 0dfa325b984b8d6e0b0ce81d3852f5f8be7638c6
+== 2. toolchain
+sourcing ~/env.sh
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+sppark: /local/home/khoavt/data/work/sppark at 69440fd
+blst: cargo registry (/local/home/khoavt/data/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blst-0.3.17/blst), lib /local/home/khoavt/data/target/release/build/blst-4c4217c2d98dce22/out/libblst.a
+== 3. build v13p6
+PASS: build v13p6
+ecaf175b6b36f61c05dfd6e1afc8d4ab  tierzk_groth16_v13p5
+73a150ae4ded46adf193e152e4fa3b0a  tierzk_groth16_v13p6
+== 4. smoke tests at n = 2^20
+-- p5_on_k12
+-- p6_on_k12
+PASS: v13p6 without TZ_PREFETCH: same 12 Poisson arrivals as v13p5, both policies match the reference, no streamed prefetch
+-- p6_st2_even_k0
+PASS: v13p6 TZ_PREFETCH=streamed even_k0: both policies match the reference, same arrivals, prefetch_want=0:1 prefetch_got=0:1 pf_ok=1
+-- p6_st2_even_k16
+PASS: v13p6 TZ_PREFETCH=streamed even_k16: both policies match the reference, same arrivals, prefetch_want=0:3 prefetch_got=0:3 pf_ok=1
+-- p6_st2_even_k20
+PASS: v13p6 TZ_PREFETCH=streamed even_k20: both policies match the reference, same arrivals, prefetch_want=0:6 prefetch_got=0:6 pf_ok=1
+-- p6_st2_even_k24
+PASS: v13p6 TZ_PREFETCH=streamed even_k24: both policies match the reference, same arrivals, prefetch_want=none prefetch_got=none pf_ok=1
+-- p6_st2_block_k16
+PASS: v13p6 TZ_PREFETCH=streamed block_k16: both policies match the reference, same arrivals, prefetch_want=16:17 prefetch_got=16:17 pf_ok=1
+-- p6_st2_block_k22
+PASS: v13p6 TZ_PREFETCH=streamed block_k22: both policies match the reference, same arrivals, prefetch_want=22:23 prefetch_got=22:23 pf_ok=1
+== RESULT: PASS

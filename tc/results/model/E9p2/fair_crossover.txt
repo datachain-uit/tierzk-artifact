@@ -1,0 +1,13 @@
+# MODEL: R/M* per load; static as built | static with streamed-tile prefetch; POLY as measured and POLY = 0
+POLY measured even  rho=0.45: as built 0.73 | streamed prefetch 0.81; gain at R/M max +23.2 / +23.2
+POLY measured even  rho=0.65: as built 0.66 | streamed prefetch 0.69; gain at R/M max +22.9 / +22.9
+POLY measured even  rho=0.85: as built 0.50 | streamed prefetch 0.67; gain at R/M max +22.1 / +22.1
+POLY measured block rho=0.45: as built 0.35 | streamed prefetch 0.64; gain at R/M max +23.2 / +23.2
+POLY measured block rho=0.65: as built 0.33 | streamed prefetch 0.56; gain at R/M max +22.9 / +22.9
+POLY measured block rho=0.85: as built 0.24 | streamed prefetch 0.47; gain at R/M max +22.1 / +22.1
+POLY zero     even  rho=0.45: as built 0.43 | streamed prefetch 0.56; gain at R/M max +25.3 / +25.3
+POLY zero     even  rho=0.65: as built 0.23 | streamed prefetch 0.33; gain at R/M max +30.3 / +30.3
+POLY zero     even  rho=0.85: as built 0.05 | streamed prefetch 0.05; gain at R/M max +28.8 / +28.8
+POLY zero     block rho=0.45: as built 0.34 | streamed prefetch 0.32; gain at R/M max +25.3 / +25.3
+POLY zero     block rho=0.65: as built 0.27 | streamed prefetch 0.17; gain at R/M max +30.3 / +30.3
+POLY zero     block rho=0.85: as built 0.14 | streamed prefetch 0.05; gain at R/M max +28.8 / +28.8

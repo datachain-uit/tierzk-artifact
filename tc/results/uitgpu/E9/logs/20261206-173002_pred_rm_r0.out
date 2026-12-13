@@ -1,0 +1,87 @@
+test_model_rv: OK (36 comparisons, largest relative difference 2.7e-16); resident() gives k positions for k = 0..24
+# E7/E8 REGISTERED PREDICTIONS (tierzk_tc). Frozen model 84e73be3, calib 422ae296; tierzk_model2.py 84e73be3, calib.json 422ae296, tierzk_model_rv.py 3cfaa274, pred_rm.py 66a440af, g16_p2_kv_off_x_161.out b8f48937, g16_p3_c26_off_x_171.out 9aeb440b
+## 1. Every residency level k, evenly spaced (even) and as one block from the ring start (block): R/M = reads per pass / MSM per proof
+  even  k= 0  R/M 2.480  reads  5556.0 ms  MSM  2240.5 ms  B=1  5857.3  B=2  3080.2 ms/proof  capacity 0.325/s
+  even  k= 1  R/M 2.415  reads  5324.5 ms  MSM  2205.2 ms  B=1  5702.0  B=2  3040.7 ms/proof  capacity 0.329/s
+  even  k= 2  R/M 2.345  reads  5093.0 ms  MSM  2172.2 ms  B=1  5544.1  B=2  2998.5 ms/proof  capacity 0.334/s
+  even  k= 3  R/M 2.273  reads  4861.5 ms  MSM  2139.3 ms  B=1  5386.6  B=2  2956.7 ms/proof  capacity 0.338/s
+  even  k= 4  R/M 2.201  reads  4630.0 ms  MSM  2103.8 ms  B=1  5266.5  B=2  2952.4 ms/proof  capacity 0.339/s
+  even  k= 5  R/M 2.124  reads  4398.5 ms  MSM  2071.0 ms  B=1  5150.7  B=2  2952.1 ms/proof  capacity 0.339/s
+  even  k= 6  R/M 2.039  reads  4167.0 ms  MSM  2043.1 ms  B=1  4993.1  B=2  2910.1 ms/proof  capacity 0.344/s
+  even  k= 7  R/M 1.960  reads  3935.5 ms  MSM  2007.8 ms  B=1  4873.2  B=2  2905.8 ms/proof  capacity 0.344/s
+  even  k= 8  R/M 1.876  reads  3704.0 ms  MSM  1974.8 ms  B=1  4715.6  B=2  2864.0 ms/proof  capacity 0.349/s
+  even  k= 9  R/M 1.788  reads  3472.5 ms  MSM  1941.9 ms  B=1  4557.7  B=2  2821.9 ms/proof  capacity 0.354/s
+  even  k=10  R/M 1.700  reads  3241.0 ms  MSM  1906.4 ms  B=1  4441.8  B=2  2821.5 ms/proof  capacity 0.354/s
+  even  k=11  R/M 1.606  reads  3009.5 ms  MSM  1873.6 ms  B=1  4322.2  B=2  2817.7 ms/proof  capacity 0.355/s
+  even  k=12  R/M 1.505  reads  2778.0 ms  MSM  1845.8 ms  B=1  4164.3  B=2  2775.3 ms/proof  capacity 0.360/s
+  even  k=13  R/M 1.407  reads  2546.5 ms  MSM  1810.4 ms  B=1  3938.0  B=2  2664.8 ms/proof  capacity 0.375/s
+  even  k=14  R/M 1.302  reads  2315.0 ms  MSM  1777.5 ms  B=1  3750.0  B=2  2592.5 ms/proof  capacity 0.386/s
+  even  k=15  R/M 1.194  reads  2083.5 ms  MSM  1744.5 ms  B=1  3573.4  B=2  2531.7 ms/proof  capacity 0.395/s
+  even  k=16  R/M 1.084  reads  1852.0 ms  MSM  1709.1 ms  B=1  3347.5  B=2  2421.5 ms/proof  capacity 0.413/s
+  even  k=17  R/M 0.967  reads  1620.5 ms  MSM  1676.2 ms  B=1  3123.8  B=2  2313.5 ms/proof  capacity 0.432/s
+  even  k=18  R/M 0.843  reads  1389.0 ms  MSM  1648.4 ms  B=1  2940.6  B=2  2246.1 ms/proof  capacity 0.445/s
+  even  k=19  R/M 0.718  reads  1157.5 ms  MSM  1613.1 ms  B=1  2714.6  B=2  2135.9 ms/proof  capacity 0.468/s
+  even  k=20  R/M 0.586  reads   926.0 ms  MSM  1580.1 ms  B=1  2538.2  B=2  2075.2 ms/proof  capacity 0.482/s
+  even  k=21  R/M 0.449  reads   694.5 ms  MSM  1547.1 ms  B=1  2349.8  B=2  2002.6 ms/proof  capacity 0.499/s
+  even  k=22  R/M 0.306  reads   463.0 ms  MSM  1511.7 ms  B=1  2123.9  B=2  1892.4 ms/proof  capacity 0.528/s
+  even  k=23  R/M 0.157  reads   231.5 ms  MSM  1478.8 ms  B=1  1900.1  B=2  1784.4 ms/proof  capacity 0.560/s
+  even  k=24  R/M 0.000  reads     0.0 ms  MSM  1451.0 ms  B=1  1640.8  B=2  1640.8 ms/proof  capacity 0.609/s
+  block k=16  R/M 1.068  reads  1852.0 ms  MSM  1733.7 ms  B=1  2954.0  B=2  2028.0 ms/proof  capacity 0.493/s
+  block k=20  R/M 0.582  reads   926.0 ms  MSM  1592.3 ms  B=1  2297.3  B=2  1834.3 ms/proof  capacity 0.545/s
+  block k=22  R/M 0.304  reads   463.0 ms  MSM  1521.7 ms  B=1  1986.7  B=2  1755.2 ms/proof  capacity 0.570/s
+## Levels: even [0, 10, 14, 16, 19, 20, 21, 22, 24], block [16, 20, 22], page cache k=0
+## 2. Cells: mean-latency reduction static -> TierZK, median (range) over seeds; wait W and service T in ms; beta/M
+  even  k= 0 R/M 2.480 rho=0.45 lambda=0.15:   25.0% (21.8..26.0) TierZK faster 5/5; W 2499/627  T 5783/5627 (static/TierZK); beta/M 0.099
+  even  k= 0 R/M 2.480 rho=0.65 lambda=0.21:   24.5% (22.2..27.5) TierZK faster 5/5; W 3386/1296  T 5864/5669 (static/TierZK); beta/M 0.112
+  even  k= 0 R/M 2.480 rho=0.85 lambda=0.28:   22.2% (20.0..29.9) TierZK faster 5/5; W 5222/2798  T 5937/5695 (static/TierZK); beta/M 0.120
+  even  k=10 R/M 1.700 rho=0.45 lambda=0.16:   14.2% (12.6..18.1) TierZK faster 5/5; W 1588/528  T 4616/4759 (static/TierZK); beta/M 0.567
+  even  k=10 R/M 1.700 rho=0.65 lambda=0.23:   15.8% (15.4..19.5) TierZK faster 5/5; W 2479/1140  T 4866/4951 (static/TierZK); beta/M 0.574
+  even  k=10 R/M 1.700 rho=0.85 lambda=0.30:   16.7% (13.4..20.5) TierZK faster 5/5; W 3926/2470  T 5153/5092 (static/TierZK); beta/M 0.609
+  even  k=14 R/M 1.302 rho=0.45 lambda=0.17:    9.2% (6.8..14.8) TierZK faster 5/5; W 1303/456  T 3877/4207 (static/TierZK); beta/M 0.715
+  even  k=14 R/M 1.302 rho=0.65 lambda=0.25:   10.5% (7.5..14.7) TierZK faster 5/5; W 2049/1073  T 4184/4480 (static/TierZK); beta/M 0.763
+  even  k=14 R/M 1.302 rho=0.85 lambda=0.33:   12.5% (7.4..15.5) TierZK faster 5/5; W 3337/2318  T 4512/4595 (static/TierZK); beta/M 0.790
+  even  k=16 R/M 1.084 rho=0.45 lambda=0.19:    4.8% (0.9..7.6) TierZK faster 10/10; W 1109/513  T 3511/3892 (static/TierZK); beta/M 0.821
+  even  k=16 R/M 1.084 rho=0.65 lambda=0.27:    6.8% (3.5..9.9) TierZK faster 10/10; W 1891/1161  T 3797/4147 (static/TierZK); beta/M 0.843
+  even  k=16 R/M 1.084 rho=0.85 lambda=0.35:    9.0% (1.8..10.3) TierZK faster 10/10; W 2965/2239  T 4122/4309 (static/TierZK); beta/M 0.852
+  even  k=19 R/M 0.718 rho=0.45 lambda=0.21:   -1.1% (-3.0..1.3) TierZK faster 2/10; W 801/414  T 2832/3255 (static/TierZK); beta/M 0.907
+  even  k=19 R/M 0.718 rho=0.65 lambda=0.30:    1.5% (-0.6..4.6) TierZK faster 8/10; W 1422/942  T 3099/3513 (static/TierZK); beta/M 0.931
+  even  k=19 R/M 0.718 rho=0.85 lambda=0.40:    4.4% (-1.3..12.5) TierZK faster 9/10; W 2517/1976  T 3463/3731 (static/TierZK); beta/M 0.949
+  even  k=20 R/M 0.586 rho=0.45 lambda=0.22:   -2.9% (-6.8..-1.1) TierZK faster 0/10; W 733/410  T 2661/3103 (static/TierZK); beta/M 0.951
+  even  k=20 R/M 0.586 rho=0.65 lambda=0.31:   -0.2% (-4.4..4.8) TierZK faster 5/10; W 1308/860  T 2906/3349 (static/TierZK); beta/M 0.964
+  even  k=20 R/M 0.586 rho=0.85 lambda=0.41:    0.1% (-3.3..7.0) TierZK faster 5/10; W 2272/1908  T 3295/3603 (static/TierZK); beta/M 1.009
+  even  k=21 R/M 0.449 rho=0.45 lambda=0.22:   -7.7% (-11.3..-2.4) TierZK faster 0/10; W 610/356  T 2441/2917 (static/TierZK); beta/M 0.995
+  even  k=21 R/M 0.449 rho=0.65 lambda=0.32:   -5.9% (-7.5..-0.8) TierZK faster 0/10; W 1137/846  T 2719/3202 (static/TierZK); beta/M 1.021
+  even  k=21 R/M 0.449 rho=0.85 lambda=0.42:   -3.5% (-5.1..0.9) TierZK faster 1/10; W 2002/1791  T 3074/3443 (static/TierZK); beta/M 1.064
+  even  k=22 R/M 0.306 rho=0.45 lambda=0.24:  -10.4% (-12.3..-9.4) TierZK faster 0/5; W 570/327  T 2170/2702 (static/TierZK); beta/M 1.024
+  even  k=22 R/M 0.306 rho=0.65 lambda=0.34:   -9.2% (-11.6..-8.3) TierZK faster 0/5; W 945/731  T 2476/3019 (static/TierZK); beta/M 1.056
+  even  k=22 R/M 0.306 rho=0.85 lambda=0.45:   -7.7% (-8.6..-4.6) TierZK faster 0/5; W 1723/1651  T 2831/3234 (static/TierZK); beta/M 1.106
+  even  k=24 R/M 0.000 rho=0.45 lambda=0.27:  -11.5% (-13.9..-9.3) TierZK faster 0/5; W 494/299  T 1890/2356 (static/TierZK); beta/M 1.078
+  even  k=24 R/M 0.000 rho=0.65 lambda=0.40:   -9.2% (-10.3..-8.3) TierZK faster 0/5; W 933/752  T 2218/2694 (static/TierZK); beta/M 1.138
+  even  k=24 R/M 0.000 rho=0.85 lambda=0.52:   -5.1% (-7.1..-4.1) TierZK faster 0/5; W 1766/1687  T 2612/2914 (static/TierZK); beta/M 1.191
+  block k=16 R/M 1.068 rho=0.45 lambda=0.22:   13.9% (12.8..17.7) TierZK faster 5/5; W 1146/411  T 3271/3369 (static/TierZK); beta/M 0.685
+  block k=16 R/M 1.068 rho=0.65 lambda=0.32:   12.7% (10.4..16.4) TierZK faster 5/5; W 1797/964  T 3509/3638 (static/TierZK); beta/M 0.687
+  block k=16 R/M 1.068 rho=0.85 lambda=0.42:   12.1% (9.0..15.8) TierZK faster 5/5; W 2963/2104  T 3756/3766 (static/TierZK); beta/M 0.731
+  block k=20 R/M 0.582 rho=0.45 lambda=0.25:    6.8% (3.3..9.7) TierZK faster 5/5; W 831/377  T 2637/2862 (static/TierZK); beta/M 0.875
+  block k=20 R/M 0.582 rho=0.65 lambda=0.35:    7.4% (4.0..9.3) TierZK faster 5/5; W 1378/807  T 2879/3152 (static/TierZK); beta/M 0.897
+  block k=20 R/M 0.582 rho=0.85 lambda=0.46:    6.6% (5.5..8.2) TierZK faster 5/5; W 2403/1868  T 3175/3341 (static/TierZK); beta/M 0.947
+  block k=22 R/M 0.304 rho=0.45 lambda=0.26:   -1.4% (-2.1..2.2) TierZK faster 1/5; W 678/343  T 2291/2646 (static/TierZK); beta/M 0.967
+  block k=22 R/M 0.304 rho=0.65 lambda=0.37:   -0.6% (-2.3..4.3) TierZK faster 2/5; W 1183/780  T 2560/2952 (static/TierZK); beta/M 1.019
+  block k=22 R/M 0.304 rho=0.85 lambda=0.48:    1.4% (1.0..5.2) TierZK faster 5/5; W 2050/1717  T 2938/3150 (static/TierZK); beta/M 1.065
+## 3. Crossover R/M* per load, even arm (piecewise-linear interpolation of the median reduction against R/M)
+  rho=0.45: R/M* = 0.788
+  rho=0.65: R/M* = 0.600
+  rho=0.85: R/M* = 0.581
+## 4. Mechanism, even arm: service-time difference TierZK - static and TierZK beta/M against R/M (Spearman over levels)
+  rho=0.45: TierZK wait below static at every level: True; Spearman(R/M, dT) -0.95; Spearman(R/M, beta/M) -1.00
+  rho=0.65: TierZK wait below static at every level: True; Spearman(R/M, dT) -0.95; Spearman(R/M, beta/M) -1.00
+  rho=0.85: TierZK wait below static at every level: True; Spearman(R/M, dT) -0.90; Spearman(R/M, beta/M) -1.00
+## 5. Placement: block minus even, same k, pooled over the three loads and the common seeds (points of reduction)
+  k=16: median +6.0 (+1.0..+10.1), block larger in 15/15 pairs
+  k=20: median +8.1 (+2.7..+12.0), block larger in 15/15 pairs
+  k=22: median +9.5 (+6.9..+13.8), block larger in 15/15 pairs
+## 6. E8 page cache (k = 0), recalibrated from the P3 c26_off traces, against the even curve at the same R/M
+  rho=0.45 R/M 1.668 lambda=0.17: 14.0% (12.8..17.6); even curve at that R/M 13.8%; offset +0.2 points
+  rho=0.65 R/M 1.668 lambda=0.25: 14.8% (13.4..18.1); even curve at that R/M 15.4%; offset -0.5 points
+  rho=0.85 R/M 1.668 lambda=0.32: 13.9% (12.0..17.4); even curve at that R/M 16.4%; offset -2.5 points
+## 7. Policy choice per cell (TierZK if predicted faster); threshold rules for comparison
+  cells 36; the R/M >= 1 rule disagrees with the model in 7

@@ -1,0 +1,65 @@
+{
+ "verdict": "ok",
+ "reasons": [],
+ "projected_h": 0.2218,
+ "benches": [
+  {
+   "bench": "pred",
+   "setup_s": 0.0,
+   "rep_s": 0.103602,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "on_even_k0_r0.85_s139_cv4",
+   "setup_s": 0.0,
+   "rep_s": 393.152168,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "on_even_k24_r0.45_s149_cv4",
+   "setup_s": 0.0,
+   "rep_s": 405.134746,
+   "status": "ok",
+   "reason": ""
+  }
+ ],
+ "spec": "specs/e10_pilot.toml",
+ "spec_sha": "cc607bb4b74748dbe94f332732fb52f1c8d0d478bfc6646f774777e87a0e5262",
+ "commit": "772423ba964c05afb44e1511f4cd7119d5382c32",
+ "dirty": false,
+ "machine": "uitgpu",
+ "stamp": "20261207-225846-pilot",
+ "finished": "2026-12-07T23:12:07+07:00",
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {
+   "$LAB_DATA/tz/bin/tierzk_groth16_v13p5": "a06b29a658180de4234af67acac0f8fb99498e070d3e6d84f111cabc78c14776",
+   "$LAB_DATA/tz/e7/full/lambdas.tsv": "1c4c0c8d747413859bd7817460b1eb50ebbe8138a6bdbf78841a580eaa32c794",
+   "~/tierzk_nvme/bases_g1_lg26.bin": "a169204350326c67dfbc699562144b5e9e6594e5f0fd52df11c16abf4d7e787e",
+   "~/tierzk_nvme/bases_g2_lg24.bin": "462c4493e0646324980c37747d77587a8265199c93859cc1083a8d807e4ba6ac",
+   "tz/model/tierzk_model2.py": "fcb99cc3440d6dda522910c21c35f1d2dc696965746f981b1239b0179f02ebf6",
+   "tz/model/calib.json": "55153838d826324a4978a38daa12167f07adf226af31931191af3a2bafdfe3be",
+   "tz/model/tierzk_model_rv.py": "b6eaf24cae44d308b8c8eda9f2ae6e18280a39a00637fbe931b6e1bda0670b63",
+   "tz/model/burst.py": "a4b519e696b01eba5841e9f9ba1b14776dc322876d650b20376e2c1be2212e73",
+   "tz/model/pred_burst.py": "93f9a4732e9b94f4bade5ce87867238cbc5837650b971e621a65b1ec4f6f12b4",
+   "tz/run/cell_burst.sh": "d55898ab029ddea65a1c1c82e138bc767d7f7ba640cc209f108b6955f565052d",
+   "tz/run/arrcheck.py": "5c40438e5e97f54b80f17c15253ee88b217f3780032cd46cb739f490858ef086",
+   "tz/run/gate.sh": "c4a8a3816185af1f228d2e9347ea3420b775257ec026a92dc11c6700bc36c370",
+   "tz/run/env.sh": "ca76944ffe272c52c02bd53a8a747240bbf8e43d4b2e6fa35e0d43ae2ba2add2",
+   "tz/run/summarize.py": "7b543732fbd43c64c36debc24c4d2c1c3074088c6339ac28cc4086e3b8d0cd73",
+   "results/uitgpu/E7/pred_rm_recal_full.json": "d45a37f3f101e90922f0e0db6c38fe57a6ada55d951e1d07e60a9431f58b88bb",
+   "tz/e10/pred_burst_registered.txt": "ce719a8a1d6ffd1220a8edd051c5bab2d66adef49891840f9b35b4064ff8f2c9",
+   "tz/e10/pred_burst_registered.json": "7d405f71e5ab4fafa1e233f5abb50d2f975b02e70c38f6e8e66f0bbb21fc7a81"
+  },
+  "free_gb": {
+   "results": 566.17,
+   "LAB_DATA": 3452.99
+  },
+  "slurm_left_s": 43163,
+  "checked": "2026-12-07T22:58:49+07:00"
+ }
+}

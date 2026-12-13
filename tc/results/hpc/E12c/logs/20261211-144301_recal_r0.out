@@ -1,0 +1,15 @@
+# E12c PREDICTIONS (H200 MIG 2g.35gb), written 2026-12-11T15:16:00+0700 before the first online process; kmax 6; recal_e12c.py fdca640e, tierzk_model_rv.py 3cfaa274, e9p2_static_prefetch.py 6a517071, cells 427841ef
+loc_k0: k 0, measured B=2 7987.0 ms/proof, capacity 0.1252/s; model B=2 7850.1 ms; R/M 0.835 (reads 5743 ms, MSM 6879 ms), POLY 852 ms
+loc_kmax: k 6, measured B=2 7825.6 ms/proof, capacity 0.1278/s; model B=2 7706.4 ms; R/M 0.641 (reads 4315 ms, MSM 6735 ms), POLY 852 ms
+nfs_k0: k 0, measured B=2 24212.9 ms/proof, capacity 0.0413/s; model B=2 23789.2 ms; R/M 6.583 (reads 45275 ms, MSM 6877 ms), POLY 852 ms
+# cell: predicted reduction of TierZK against st2, median (range) over seeds; pick = policy the model chooses
+  loc_k0 rho=0.45 lambda=0.056: -6.8% (-7.6..-4.7), 5 seeds, pick st2
+  loc_k0 rho=0.65 lambda=0.081: -4.9% (-5.4..-3.6), 5 seeds, pick st2
+  loc_k0 rho=0.85 lambda=0.106: -0.9% (-1.6..+0.0), 5 seeds, pick st2
+  loc_kmax rho=0.45 lambda=0.058: -7.1% (-7.4..-4.8), 5 seeds, pick st2
+  loc_kmax rho=0.65 lambda=0.083: -5.4% (-5.8..-4.2), 5 seeds, pick st2
+  loc_kmax rho=0.85 lambda=0.109: -1.4% (-2.0..-0.7), 5 seeds, pick st2
+  nfs_k0 rho=0.45 lambda=0.019: +24.5% (+21.6..+25.4), 5 seeds, pick TierZK
+  nfs_k0 rho=0.65 lambda=0.027: +24.5% (+24.0..+28.3), 5 seeds, pick TierZK
+  nfs_k0 rho=0.85 lambda=0.035: +24.9% (+18.7..+25.5), 5 seeds, pick TierZK
+recal_ok=1 txt_md5=2cb9dbd7ef369460457ed16e78c87753 json_md5=5ede2bf8b77568e4979fda0e1c662710

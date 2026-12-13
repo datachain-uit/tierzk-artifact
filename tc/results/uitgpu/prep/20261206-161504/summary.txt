@@ -1,0 +1,18 @@
+PASS: build v13p3
+PASS: build v13p4
+PASS: build gen_bases
+PASS: build gen_g2bases
+PASS: /local/home/khoavt/tierzk_nvme is on the /local NVMe
+PASS: lg20 equals the 2026-11-27 regeneration (b426ebea)
+PASS: g2_lg24 equals the campaign file (462c4493)
+PASS: v13p3 offline correct
+PASS: v13p4 without switch offline correct
+PASS: v13p4 k=0 correct, 0 resident tile visits in 6 passes, preload tiles=0 of=24 placement=even
+PASS: v13p4 k=12 correct, 72 resident tile visits in 6 passes, preload tiles=12 of=24 placement=even
+PASS: v13p4 k=24 correct, 144 resident tile visits in 6 passes, preload tiles=24 of=24 placement=even
+PASS: v13p4 k=block:16 correct, 96 resident tile visits in 6 passes, preload tiles=16 of=24 placement=block
+PASS: v13p4 TZ_KEYVRAM=1 holds all 24 tiles, correct
+PASS: v13p4 online k=12: both policies match the reference, 24 event lines with take_ms
+PASS: v13p4 online k=block:16: both policies match the reference, 24 event lines with take_ms
+PASS: negative test: a corrupted MSM is detected
+== RESULT: PASS

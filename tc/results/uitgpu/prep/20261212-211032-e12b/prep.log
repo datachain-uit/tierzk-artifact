@@ -1,0 +1,26 @@
+== prep e12b 20261212-211032 on khkttt-01-414snm4 job 732 commit 6ff0ca90d3b368bb4d45af9d2976211136a8405a
+== 2. toolchain
+sourcing ~/env.sh
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+sppark: /local/home/khoavt/data/work/sppark at 69440fd
+blst: cargo registry (/local/home/khoavt/data/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blst-0.3.17/blst), lib /local/home/khoavt/data/target/release/build/blst-4c4217c2d98dce22/out/libblst.a
+== 3. build v13p6 and v13p7
+PASS: build v13p6
+PASS: build v13p7
+5b037cb60769ccb91d4d2182745fe39f  tierzk_groth16_v13p6
+7fdfa23dbe7a82aecf39429ccd54befb  tierzk_groth16_v13p7
+== 4. smoke tests at n = 2^20
+-- p6_st2_k20
+-- p7_st2_k20
+PASS: v13p7 without po: same 12 arrivals as v13p6, st2 and TierZK match the reference, streamed prefetch as v13p6
+-- p7_po_even_k0
+PASS: v13p7 po even_k0: st2, TierZK and TierZK-PO match the reference, po_events=12 po_order=1 po_overlap=11 po_ok=1
+-- p7_po_even_k12
+PASS: v13p7 po even_k12: st2, TierZK and TierZK-PO match the reference, po_events=12 po_order=1 po_overlap=11 po_ok=1
+-- p7_po_even_k24
+PASS: v13p7 po even_k24: st2, TierZK and TierZK-PO match the reference, po_events=12 po_order=1 po_overlap=11 po_ok=1
+PASS: TierZK-PO: 33 POLY phases ran beside the scan of another proof
+-- p7_po_early
+PASS: negative test: with TZ_PO_EARLY the TierZK-PO proofs fail the reference check
+== RESULT: PASS

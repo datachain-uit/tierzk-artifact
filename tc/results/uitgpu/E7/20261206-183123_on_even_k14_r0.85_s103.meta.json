@@ -1,0 +1,109 @@
+{
+ "spec": "specs/e7.toml",
+ "spec_sha256": "ef2a9e58d82620740df0e82eb636ebc9f5082e4a528dcdd32439a7866edb3c86",
+ "exp": "E7",
+ "description": "E7 and E8 of tierzk_tc (PLAN.md 2a): offline stage of 13 configurations, recalibration, then 255 online processes in blocks by seed.",
+ "started": "2026-12-06T23:42:35+07:00",
+ "machine_label": "uitgpu",
+ "machine": {
+  "label": "uitgpu",
+  "hostname": "khkttt-01-414snm4",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cpu_model": "Intel(R) Core(TM) Ultra 9 285K",
+  "cpu_count": 24,
+  "memory": "62.2 GB",
+  "gpus": [
+   "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB, 595.91.07"
+  ],
+  "governor": "powersave",
+  "loadavg": "2.15 1.44 1.29 1/594 3518408",
+  "slurm_job": "649",
+  "lab_run_id": null
+ },
+ "git": {
+  "commit": "46c23396b34f63ba837f7f0e1597a59998fd800a",
+  "dirty": false,
+  "dirty_files": [],
+  "branch": "HEAD",
+  "frozen_copy": "/local/home/khoavt/data/lab-data/wt/649"
+ },
+ "bench": {
+  "reps": 1,
+  "warmup": 0,
+  "name": "on_even_k14_r0.85_s103",
+  "params": {
+   "state": "full",
+   "cfg": "even_k14",
+   "rho": "0.85",
+   "seed": "103",
+   "order": "tierzk_first"
+  },
+  "run": "bash tz/run/cell.sh $LAB_DATA/tz/e7/{state} {cfg} {rho} {seed} {order}",
+  "timeout_s": 2700,
+  "metrics": {
+   "static_mean_s": "static_mean_s=([0-9.]+)",
+   "tierzk_mean_s": "tierzk_mean_s=([0-9.]+)",
+   "reduction_pct": "reduction_pct=(-?[0-9.]+)",
+   "static_p90_s": "static_p90_s=([0-9.]+)",
+   "tierzk_p90_s": "tierzk_p90_s=([0-9.]+)",
+   "nvme_read_mib": "nvme_read_mib=(-?[0-9]+)",
+   "shared": "shared=([01])"
+  },
+  "check": "cell_ok=1"
+ },
+ "guard": {
+  "pilot": true,
+  "max_hours": 64,
+  "approve_over_hours": 8,
+  "approved": "Vo Tan Khoa 2026-12-06: E7 and E8 design and the long whole-node job approved in the paper chat",
+  "min_free_gb": 5,
+  "fail_fast": 2,
+  "max_fail_ratio": 0.25,
+  "inputs": [
+   "$LAB_DATA/tz/bin/tierzk_groth16_v13p4",
+   "~/tierzk_nvme/bases_g1_lg26.bin",
+   "~/tierzk_nvme/bases_g2_lg24.bin",
+   "tz/model/tierzk_model2.py",
+   "tz/model/calib.json",
+   "tz/model/tierzk_model_rv.py",
+   "tz/model/recal_rm.py",
+   "tz/run/cell.sh",
+   "tz/run/offline.sh",
+   "tz/run/gate.sh",
+   "tz/run/env.sh",
+   "tz/run/summarize.py"
+  ],
+  "inputs_sha256": {}
+ },
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {
+   "$LAB_DATA/tz/bin/tierzk_groth16_v13p4": "9260c429de76a722361d01e49338000fff2bcf41c6bc439ddfeba60c4ca0a03f",
+   "~/tierzk_nvme/bases_g1_lg26.bin": "a169204350326c67dfbc699562144b5e9e6594e5f0fd52df11c16abf4d7e787e",
+   "~/tierzk_nvme/bases_g2_lg24.bin": "462c4493e0646324980c37747d77587a8265199c93859cc1083a8d807e4ba6ac",
+   "tz/model/tierzk_model2.py": "fcb99cc3440d6dda522910c21c35f1d2dc696965746f981b1239b0179f02ebf6",
+   "tz/model/calib.json": "55153838d826324a4978a38daa12167f07adf226af31931191af3a2bafdfe3be",
+   "tz/model/tierzk_model_rv.py": "b6eaf24cae44d308b8c8eda9f2ae6e18280a39a00637fbe931b6e1bda0670b63",
+   "tz/model/recal_rm.py": "fb5b50ebac703034dd5bd7c1e62ec635e18093dbd47ff266949ea641b871912a",
+   "tz/run/cell.sh": "d25c2d5ea188e51059e04956b6bca544e3258e89d35953d280b10b6450a819b1",
+   "tz/run/offline.sh": "3770858cf5677181c3d24258330e98dc04e26fa75c0ec87ae604848e0edd53b6",
+   "tz/run/gate.sh": "c4a8a3816185af1f228d2e9347ea3420b775257ec026a92dc11c6700bc36c370",
+   "tz/run/env.sh": "ca76944ffe272c52c02bd53a8a747240bbf8e43d4b2e6fa35e0d43ae2ba2add2",
+   "tz/run/summarize.py": "7b543732fbd43c64c36debc24c4d2c1c3074088c6339ac28cc4086e3b8d0cd73"
+  },
+  "free_gb": {
+   "results": 566.21,
+   "LAB_DATA": 3453.15
+  },
+  "slurm_left_s": 259197,
+  "checked": "2026-12-06T18:31:25+07:00"
+ },
+ "pilot": null,
+ "pilot_skipped": "pilot spec specs/e7_pilot.toml passed on uitgpu with this code (results/uitgpu/E7/pilot)",
+ "finished": "2026-12-06T23:48:09+07:00",
+ "stopped": "",
+ "aborted": ""
+}

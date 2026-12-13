@@ -1,0 +1,4 @@
+# E12c PREDICTIONS (H200 MIG 2g.35gb), written 2026-12-11T14:26:34+0700 before the first online process; kmax 6; recal_e12c.py fdca640e, tierzk_model_rv.py 3cfaa274, e9p2_static_prefetch.py 6a517071, cells 7dea2dad
+loc_k0: k 0, measured B=2 8000.9 ms/proof, capacity 0.1250/s; model B=2 7849.8 ms; R/M 0.835 (reads 5743 ms, MSM 6879 ms), POLY 852 ms
+# cell: predicted reduction of TierZK against st2, median (range) over seeds; pick = policy the model chooses
+  loc_k0 rho=0.85 lambda=0.106: -0.7% (-0.7..-0.7), 1 seeds, pick st2

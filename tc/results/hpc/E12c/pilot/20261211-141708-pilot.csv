@@ -1,0 +1,5 @@
+bench,cpu_s,exp,machine,peak_rss_mb,rep,run_id,status,wall_s,metric_b1_ms,metric_b2_ms,metric_done,metric_foreign,metric_k,metric_kmax,metric_lam,metric_reduction_pct,metric_static_mean_s,metric_tierzk_mean_s,notes
+kmax,244.5856,E12c,hpc,7806.96,0,20261211-141708-pilot_kmax,ok,258.451371,,,,,,6,,,,,pilot
+off_loc_k0,345.5952,E12c,hpc,7806.77,0,20261211-141708-pilot_off_loc_k0,ok,301.083572,8912.14,8000.88,,,1,,,,,,pilot
+recal,0.0375,E12c,hpc,15.75,0,20261211-141708-pilot_recal,ok,0.102771,,,1,,,,,,,,pilot
+on_loc_k0_r0.85_s139,996.3952,E12c,hpc,7805.0,0,20261211-141708-pilot_on_loc_k0_r0.85_s139,ok,986.613294,,,,0,0,,0.106,-1.350,25.699,26.046,pilot

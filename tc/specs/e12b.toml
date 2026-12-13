@@ -1,0 +1,866 @@
+[meta]
+exp = "E12b"
+description = "E12b of tierzk_tc (PLAN.md 2e): registered predictions recomputed and compared, then 105 online processes, st2, TierZK and TierZK-PO, at even k = 0, 16, 19, 20, 21, 22, 24, three E7 loads, five seeds, in blocks by seed."
+
+[guard]
+pilot = true
+max_hours = 30
+approve_over_hours = 8
+approved = "Vo Tan Khoa 2026-12-11: E12b (TierZK-PO, after E12a, about 18 hours on the whole node) approved in the paper chat"
+min_free_gb = 5
+fail_fast = 2
+max_fail_ratio = 0.25
+inputs = ["$LAB_DATA/tz/bin/tierzk_groth16_v13p7", "$LAB_DATA/tz/e7/full/lambdas.tsv", "~/tierzk_nvme/bases_g1_lg26.bin", "~/tierzk_nvme/bases_g2_lg24.bin", "tz/model/tierzk_model2.py", "tz/model/calib.json", "tz/model/tierzk_model_rv.py", "tz/analysis/e9p2_static_prefetch.py", "tz/model/po_model.py", "tz/model/pred_e12b.py", "tz/run/cell_e12b.sh", "tz/run/pfcheck.py", "tz/run/pocheck.py", "tz/run/summarize3.py", "tz/run/gate.sh", "tz/run/env.sh", "tz/run/summarize.py", "results/uitgpu/E7/pred_rm_recal_full.json", "results/uitgpu/E7/lambdas.tsv", "tz/e12/pred_e12b_registered.txt", "tz/e12/pred_e12b_registered.json"]
+inputs_sha256 = { "results/uitgpu/E7/pred_rm_recal_full.json" = "d45a37f3f101e90922f0e0db6c38fe57a6ada55d951e1d07e60a9431f58b88bb", "results/uitgpu/E7/lambdas.tsv" = "1c4c0c8d747413859bd7817460b1eb50ebbe8138a6bdbf78841a580eaa32c794", "tz/e12/pred_e12b_registered.txt" = "24191233fca5d20327457ad7dec406e6a54458341bf790d997f8274e2945a851", "tz/e12/pred_e12b_registered.json" = "5822f8ba99942cb295af185d48cb7899a2969cbc1ccfb423e9c86c926e495a6a" }
+
+[defaults]
+reps = 1
+warmup = 0
+
+[[bench]]
+name = "pred"
+params = { state = "full" }
+run = "mkdir -p results/$LAB_MACHINE/E12b && python3 -I tz/model/pred_e12b.py results/$LAB_MACHINE/E12b/pred_e12b_job_{state} && cmp <(tail -n +2 tz/e12/pred_e12b_registered.txt) <(tail -n +2 results/$LAB_MACHINE/E12b/pred_e12b_job_{state}.txt) && echo pred_same=1"
+timeout_s = 900
+metrics = { same = 'pred_same=(1)' }
+check = 'pred_same=1'
+
+[[bench]]
+name = "on_even_k20_r0.85_s101_po"
+params = { state = "full", cfg = "even_k20", rho = "0.85", seed = "101", order = "st-tz-po", lam = "0.41" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k21_r0.65_s101_po"
+params = { state = "full", cfg = "even_k21", rho = "0.65", seed = "101", order = "st-tz-po", lam = "0.32" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k16_r0.65_s101_po"
+params = { state = "full", cfg = "even_k16", rho = "0.65", seed = "101", order = "st-tz-po", lam = "0.27" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k19_r0.45_s101_po"
+params = { state = "full", cfg = "even_k19", rho = "0.45", seed = "101", order = "st-tz-po", lam = "0.21" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k21_r0.45_s101_po"
+params = { state = "full", cfg = "even_k21", rho = "0.45", seed = "101", order = "st-tz-po", lam = "0.22" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k22_r0.85_s101_po"
+params = { state = "full", cfg = "even_k22", rho = "0.85", seed = "101", order = "st-tz-po", lam = "0.45" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k19_r0.65_s101_po"
+params = { state = "full", cfg = "even_k19", rho = "0.65", seed = "101", order = "st-tz-po", lam = "0.30" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k22_r0.65_s101_po"
+params = { state = "full", cfg = "even_k22", rho = "0.65", seed = "101", order = "st-tz-po", lam = "0.34" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.85_s101_po"
+params = { state = "full", cfg = "even_k0", rho = "0.85", seed = "101", order = "st-tz-po", lam = "0.28" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.65_s101_po"
+params = { state = "full", cfg = "even_k0", rho = "0.65", seed = "101", order = "st-tz-po", lam = "0.21" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.45_s101_po"
+params = { state = "full", cfg = "even_k0", rho = "0.45", seed = "101", order = "st-tz-po", lam = "0.15" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k21_r0.85_s101_po"
+params = { state = "full", cfg = "even_k21", rho = "0.85", seed = "101", order = "st-tz-po", lam = "0.42" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.45_s101_po"
+params = { state = "full", cfg = "even_k24", rho = "0.45", seed = "101", order = "st-tz-po", lam = "0.27" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.85_s101_po"
+params = { state = "full", cfg = "even_k24", rho = "0.85", seed = "101", order = "st-tz-po", lam = "0.52" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k20_r0.65_s101_po"
+params = { state = "full", cfg = "even_k20", rho = "0.65", seed = "101", order = "st-tz-po", lam = "0.31" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k22_r0.45_s101_po"
+params = { state = "full", cfg = "even_k22", rho = "0.45", seed = "101", order = "st-tz-po", lam = "0.24" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k16_r0.85_s101_po"
+params = { state = "full", cfg = "even_k16", rho = "0.85", seed = "101", order = "st-tz-po", lam = "0.35" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k16_r0.45_s101_po"
+params = { state = "full", cfg = "even_k16", rho = "0.45", seed = "101", order = "st-tz-po", lam = "0.19" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.65_s101_po"
+params = { state = "full", cfg = "even_k24", rho = "0.65", seed = "101", order = "st-tz-po", lam = "0.39" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k20_r0.45_s101_po"
+params = { state = "full", cfg = "even_k20", rho = "0.45", seed = "101", order = "st-tz-po", lam = "0.22" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k19_r0.85_s101_po"
+params = { state = "full", cfg = "even_k19", rho = "0.85", seed = "101", order = "st-tz-po", lam = "0.40" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k20_r0.85_s103_po"
+params = { state = "full", cfg = "even_k20", rho = "0.85", seed = "103", order = "tz-po-st", lam = "0.41" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k21_r0.45_s103_po"
+params = { state = "full", cfg = "even_k21", rho = "0.45", seed = "103", order = "tz-po-st", lam = "0.22" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k19_r0.45_s103_po"
+params = { state = "full", cfg = "even_k19", rho = "0.45", seed = "103", order = "tz-po-st", lam = "0.21" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k19_r0.85_s103_po"
+params = { state = "full", cfg = "even_k19", rho = "0.85", seed = "103", order = "tz-po-st", lam = "0.40" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.65_s103_po"
+params = { state = "full", cfg = "even_k24", rho = "0.65", seed = "103", order = "tz-po-st", lam = "0.39" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k19_r0.65_s103_po"
+params = { state = "full", cfg = "even_k19", rho = "0.65", seed = "103", order = "tz-po-st", lam = "0.30" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.45_s103_po"
+params = { state = "full", cfg = "even_k0", rho = "0.45", seed = "103", order = "tz-po-st", lam = "0.15" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.85_s103_po"
+params = { state = "full", cfg = "even_k0", rho = "0.85", seed = "103", order = "tz-po-st", lam = "0.28" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k21_r0.85_s103_po"
+params = { state = "full", cfg = "even_k21", rho = "0.85", seed = "103", order = "tz-po-st", lam = "0.42" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.65_s103_po"
+params = { state = "full", cfg = "even_k0", rho = "0.65", seed = "103", order = "tz-po-st", lam = "0.21" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k20_r0.45_s103_po"
+params = { state = "full", cfg = "even_k20", rho = "0.45", seed = "103", order = "tz-po-st", lam = "0.22" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.85_s103_po"
+params = { state = "full", cfg = "even_k24", rho = "0.85", seed = "103", order = "tz-po-st", lam = "0.52" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k16_r0.85_s103_po"
+params = { state = "full", cfg = "even_k16", rho = "0.85", seed = "103", order = "tz-po-st", lam = "0.35" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k16_r0.65_s103_po"
+params = { state = "full", cfg = "even_k16", rho = "0.65", seed = "103", order = "tz-po-st", lam = "0.27" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k20_r0.65_s103_po"
+params = { state = "full", cfg = "even_k20", rho = "0.65", seed = "103", order = "tz-po-st", lam = "0.31" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k22_r0.85_s103_po"
+params = { state = "full", cfg = "even_k22", rho = "0.85", seed = "103", order = "tz-po-st", lam = "0.45" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k22_r0.45_s103_po"
+params = { state = "full", cfg = "even_k22", rho = "0.45", seed = "103", order = "tz-po-st", lam = "0.24" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k21_r0.65_s103_po"
+params = { state = "full", cfg = "even_k21", rho = "0.65", seed = "103", order = "tz-po-st", lam = "0.32" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k22_r0.65_s103_po"
+params = { state = "full", cfg = "even_k22", rho = "0.65", seed = "103", order = "tz-po-st", lam = "0.34" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k16_r0.45_s103_po"
+params = { state = "full", cfg = "even_k16", rho = "0.45", seed = "103", order = "tz-po-st", lam = "0.19" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.45_s103_po"
+params = { state = "full", cfg = "even_k24", rho = "0.45", seed = "103", order = "tz-po-st", lam = "0.27" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k19_r0.65_s107_po"
+params = { state = "full", cfg = "even_k19", rho = "0.65", seed = "107", order = "po-st-tz", lam = "0.30" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k20_r0.65_s107_po"
+params = { state = "full", cfg = "even_k20", rho = "0.65", seed = "107", order = "po-st-tz", lam = "0.31" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k22_r0.45_s107_po"
+params = { state = "full", cfg = "even_k22", rho = "0.45", seed = "107", order = "po-st-tz", lam = "0.24" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k16_r0.85_s107_po"
+params = { state = "full", cfg = "even_k16", rho = "0.85", seed = "107", order = "po-st-tz", lam = "0.35" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k21_r0.45_s107_po"
+params = { state = "full", cfg = "even_k21", rho = "0.45", seed = "107", order = "po-st-tz", lam = "0.22" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.65_s107_po"
+params = { state = "full", cfg = "even_k0", rho = "0.65", seed = "107", order = "po-st-tz", lam = "0.21" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k21_r0.85_s107_po"
+params = { state = "full", cfg = "even_k21", rho = "0.85", seed = "107", order = "po-st-tz", lam = "0.42" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.45_s107_po"
+params = { state = "full", cfg = "even_k24", rho = "0.45", seed = "107", order = "po-st-tz", lam = "0.27" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k20_r0.85_s107_po"
+params = { state = "full", cfg = "even_k20", rho = "0.85", seed = "107", order = "po-st-tz", lam = "0.41" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k22_r0.65_s107_po"
+params = { state = "full", cfg = "even_k22", rho = "0.65", seed = "107", order = "po-st-tz", lam = "0.34" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k16_r0.65_s107_po"
+params = { state = "full", cfg = "even_k16", rho = "0.65", seed = "107", order = "po-st-tz", lam = "0.27" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k20_r0.45_s107_po"
+params = { state = "full", cfg = "even_k20", rho = "0.45", seed = "107", order = "po-st-tz", lam = "0.22" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k21_r0.65_s107_po"
+params = { state = "full", cfg = "even_k21", rho = "0.65", seed = "107", order = "po-st-tz", lam = "0.32" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k19_r0.45_s107_po"
+params = { state = "full", cfg = "even_k19", rho = "0.45", seed = "107", order = "po-st-tz", lam = "0.21" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.85_s107_po"
+params = { state = "full", cfg = "even_k0", rho = "0.85", seed = "107", order = "po-st-tz", lam = "0.28" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k22_r0.85_s107_po"
+params = { state = "full", cfg = "even_k22", rho = "0.85", seed = "107", order = "po-st-tz", lam = "0.45" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k19_r0.85_s107_po"
+params = { state = "full", cfg = "even_k19", rho = "0.85", seed = "107", order = "po-st-tz", lam = "0.40" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.65_s107_po"
+params = { state = "full", cfg = "even_k24", rho = "0.65", seed = "107", order = "po-st-tz", lam = "0.39" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.85_s107_po"
+params = { state = "full", cfg = "even_k24", rho = "0.85", seed = "107", order = "po-st-tz", lam = "0.52" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k16_r0.45_s107_po"
+params = { state = "full", cfg = "even_k16", rho = "0.45", seed = "107", order = "po-st-tz", lam = "0.19" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.45_s107_po"
+params = { state = "full", cfg = "even_k0", rho = "0.45", seed = "107", order = "po-st-tz", lam = "0.15" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k22_r0.85_s109_po"
+params = { state = "full", cfg = "even_k22", rho = "0.85", seed = "109", order = "st-tz-po", lam = "0.45" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k19_r0.85_s109_po"
+params = { state = "full", cfg = "even_k19", rho = "0.85", seed = "109", order = "st-tz-po", lam = "0.40" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.45_s109_po"
+params = { state = "full", cfg = "even_k0", rho = "0.45", seed = "109", order = "st-tz-po", lam = "0.15" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k21_r0.65_s109_po"
+params = { state = "full", cfg = "even_k21", rho = "0.65", seed = "109", order = "st-tz-po", lam = "0.32" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k16_r0.45_s109_po"
+params = { state = "full", cfg = "even_k16", rho = "0.45", seed = "109", order = "st-tz-po", lam = "0.19" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.65_s109_po"
+params = { state = "full", cfg = "even_k24", rho = "0.65", seed = "109", order = "st-tz-po", lam = "0.39" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k22_r0.45_s109_po"
+params = { state = "full", cfg = "even_k22", rho = "0.45", seed = "109", order = "st-tz-po", lam = "0.24" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k20_r0.45_s109_po"
+params = { state = "full", cfg = "even_k20", rho = "0.45", seed = "109", order = "st-tz-po", lam = "0.22" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k20_r0.65_s109_po"
+params = { state = "full", cfg = "even_k20", rho = "0.65", seed = "109", order = "st-tz-po", lam = "0.31" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k19_r0.65_s109_po"
+params = { state = "full", cfg = "even_k19", rho = "0.65", seed = "109", order = "st-tz-po", lam = "0.30" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k22_r0.65_s109_po"
+params = { state = "full", cfg = "even_k22", rho = "0.65", seed = "109", order = "st-tz-po", lam = "0.34" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.85_s109_po"
+params = { state = "full", cfg = "even_k24", rho = "0.85", seed = "109", order = "st-tz-po", lam = "0.52" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k16_r0.65_s109_po"
+params = { state = "full", cfg = "even_k16", rho = "0.65", seed = "109", order = "st-tz-po", lam = "0.27" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k16_r0.85_s109_po"
+params = { state = "full", cfg = "even_k16", rho = "0.85", seed = "109", order = "st-tz-po", lam = "0.35" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.65_s109_po"
+params = { state = "full", cfg = "even_k0", rho = "0.65", seed = "109", order = "st-tz-po", lam = "0.21" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.85_s109_po"
+params = { state = "full", cfg = "even_k0", rho = "0.85", seed = "109", order = "st-tz-po", lam = "0.28" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k20_r0.85_s109_po"
+params = { state = "full", cfg = "even_k20", rho = "0.85", seed = "109", order = "st-tz-po", lam = "0.41" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.45_s109_po"
+params = { state = "full", cfg = "even_k24", rho = "0.45", seed = "109", order = "st-tz-po", lam = "0.27" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k19_r0.45_s109_po"
+params = { state = "full", cfg = "even_k19", rho = "0.45", seed = "109", order = "st-tz-po", lam = "0.21" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k21_r0.85_s109_po"
+params = { state = "full", cfg = "even_k21", rho = "0.85", seed = "109", order = "st-tz-po", lam = "0.42" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k21_r0.45_s109_po"
+params = { state = "full", cfg = "even_k21", rho = "0.45", seed = "109", order = "st-tz-po", lam = "0.22" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k19_r0.85_s113_po"
+params = { state = "full", cfg = "even_k19", rho = "0.85", seed = "113", order = "tz-po-st", lam = "0.40" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k21_r0.65_s113_po"
+params = { state = "full", cfg = "even_k21", rho = "0.65", seed = "113", order = "tz-po-st", lam = "0.32" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k20_r0.85_s113_po"
+params = { state = "full", cfg = "even_k20", rho = "0.85", seed = "113", order = "tz-po-st", lam = "0.41" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k20_r0.45_s113_po"
+params = { state = "full", cfg = "even_k20", rho = "0.45", seed = "113", order = "tz-po-st", lam = "0.22" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.65_s113_po"
+params = { state = "full", cfg = "even_k0", rho = "0.65", seed = "113", order = "tz-po-st", lam = "0.21" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.85_s113_po"
+params = { state = "full", cfg = "even_k24", rho = "0.85", seed = "113", order = "tz-po-st", lam = "0.52" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k16_r0.65_s113_po"
+params = { state = "full", cfg = "even_k16", rho = "0.65", seed = "113", order = "tz-po-st", lam = "0.27" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.45_s113_po"
+params = { state = "full", cfg = "even_k0", rho = "0.45", seed = "113", order = "tz-po-st", lam = "0.15" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k16_r0.45_s113_po"
+params = { state = "full", cfg = "even_k16", rho = "0.45", seed = "113", order = "tz-po-st", lam = "0.19" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k21_r0.45_s113_po"
+params = { state = "full", cfg = "even_k21", rho = "0.45", seed = "113", order = "tz-po-st", lam = "0.22" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k22_r0.45_s113_po"
+params = { state = "full", cfg = "even_k22", rho = "0.45", seed = "113", order = "tz-po-st", lam = "0.24" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k21_r0.85_s113_po"
+params = { state = "full", cfg = "even_k21", rho = "0.85", seed = "113", order = "tz-po-st", lam = "0.42" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k22_r0.85_s113_po"
+params = { state = "full", cfg = "even_k22", rho = "0.85", seed = "113", order = "tz-po-st", lam = "0.45" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k19_r0.65_s113_po"
+params = { state = "full", cfg = "even_k19", rho = "0.65", seed = "113", order = "tz-po-st", lam = "0.30" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k16_r0.85_s113_po"
+params = { state = "full", cfg = "even_k16", rho = "0.85", seed = "113", order = "tz-po-st", lam = "0.35" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k19_r0.45_s113_po"
+params = { state = "full", cfg = "even_k19", rho = "0.45", seed = "113", order = "tz-po-st", lam = "0.21" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k20_r0.65_s113_po"
+params = { state = "full", cfg = "even_k20", rho = "0.65", seed = "113", order = "tz-po-st", lam = "0.31" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.45_s113_po"
+params = { state = "full", cfg = "even_k24", rho = "0.45", seed = "113", order = "tz-po-st", lam = "0.27" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k24_r0.65_s113_po"
+params = { state = "full", cfg = "even_k24", rho = "0.65", seed = "113", order = "tz-po-st", lam = "0.39" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k22_r0.65_s113_po"
+params = { state = "full", cfg = "even_k22", rho = "0.65", seed = "113", order = "tz-po-st", lam = "0.34" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'
+
+[[bench]]
+name = "on_even_k0_r0.85_s113_po"
+params = { state = "full", cfg = "even_k0", rho = "0.85", seed = "113", order = "tz-po-st", lam = "0.28" }
+run = "bash tz/run/cell_e12b.sh $LAB_DATA/tz/e12b/{state} {cfg} {rho} {seed} {order} {lam}"
+timeout_s = 3600
+metrics = { static_mean_s = 'static_mean_s=([0-9.]+)', tierzk_mean_s = 'tierzk_mean_s=([0-9.]+)', po_mean_s = 'po_mean_s=([0-9.]+)', red_po_tz_pct = 'red_po_tz_pct=(-?[0-9.]+)', red_po_st2_pct = 'red_po_st2_pct=(-?[0-9.]+)', red_tz_st2_pct = 'red_tz_st2_pct=(-?[0-9.]+)', po_overlap = 'po_overlap=([0-9]+)', nvme_read_mib = 'nvme_read_mib=(-?[0-9]+)', shared = 'shared=([01])' }
+check = 'e12b_ok=1'

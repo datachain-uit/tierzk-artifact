@@ -1,0 +1,2 @@
+run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,metric_static_mean_s,metric_tierzk_mean_s,metric_reduction_pct,metric_k,metric_lam,metric_foreign,notes
+20261211-144301_on_nfs_k0_r0.65_s113,E12c,hpc,on_nfs_k0_r0.65_s113,0,ok,3894.068278,1174.5646,7806.66,60.657,43.846,27.715,0,0.027,0,
