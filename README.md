@@ -1,6 +1,6 @@
 # TierZK artifact
 
-Code and result data for *TierZK: Latency-Aware Sharing of Proving-Key Reads Among Concurrent Zero-Knowledge Proofs on Memory-Constrained GPUs* (Khoa Tan Vo, Tu-Anh Nguyen-Hoang; submitted to IEEE Transactions on Computers).
+Code and result data for *TierZK: Latency-Aware Sharing of Proving-Key Reads Among Zero-Knowledge Proofs on Memory-Constrained GPUs* (Khoa Tan Vo, Tu-Anh Nguyen-Hoang; submitted to IEEE Transactions on Computers).
 
 TierZK streams a Groth16 proving key (BLS12-381) from storage as a cyclic tile scan. Proofs join the scan at a tile boundary and leave after one rotation with exact MSM results. Admission is bounded by host- and device-memory budgets.
 
