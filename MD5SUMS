@@ -1,6 +1,6 @@
 72c2b12d85638fcb7cb89ae6469b83f6  ./.gitignore
 3b83ef96387f14655fc854ddc3c6bd57  ./LICENSE
-5742c18c57bc2f977dff567525680ced  ./README.md
+22f84c6c5329282c3457047623f7b3d8  ./README.md
 7aed531a3e8aea062c7ff91490a9522a  ./analysis/posthoc_model.py
 a1f22379008a81d52821e97d69ddeca2  ./analysis/recal_c26.py
 8395606d3b0059b89daaee617541a412  ./analysis/recal_c26_out.txt
@@ -65,7 +65,7 @@ b463dd09f4293de272f82922ad6ac6dd  ./circuits/sha1k.circom
 1af6d14d44e758f39efbc028a01ee47b  ./circuits/sha1k_in0.json
 99cc72471c25d89cb573248f714de78e  ./circuits/sha1k_in1.json
 4db1e632df665ff76fff0b46fc586728  ./circuits/sha1k_in2.json
-bf871e805a2e6ad5d434f9ca1ed8d119  ./docs/REPRODUCE.md
+3558c43fb9b6765e9d1fc1b123a4ec89  ./docs/REPRODUCE.md
 0078ded78c40ca44db43f4c8b20bebaa  ./results/c4pre_results.tar.gz
 2a32aa60b6fb2ed1d9e8667085ff2d7d  ./results/cfinal_results_A.tar.gz
 d0fb9de032d4f7ad4044d41591d57861  ./results/cfinal_results_B.tar.gz
@@ -78,7 +78,7 @@ a155c9464bbeecf1bf0e359dfe19d3fa  ./results/p2_rj_assemble.log
 2758f321eb6f503214d84509108d1e52  ./results/posthoc_model_out.txt
 552fd24ae98ea400d207b4f7b07073c4  ./results/zkreal_assemble_cfinalA.log
 db098aa1235a951899de640d1cc543e2  ./src/tierzk_groth16.cu
-4eae067e30199ac7cb7b8e23c3f3a16c  ./tc/README.md
+f23ddcd7e768eb4b914a80dba5ab0f55  ./tc/README.md
 93002b458210be7de5eab580ffd3bafe  ./tc/harness/bench.py
 0b934a38922643970d8d58fbea98d949  ./tc/jobs/common.sh
 c519e5bca022fefecf939c6c56ea4b4a  ./tc/jobs/local/smoke.sh
@@ -2833,7 +2833,7 @@ f457fbacffdb48f45e5142ecf2080e6d  ./tc/tz/src/tierzk_groth16_v13p6.cu
 7174ec94d99c244038440476c9091f52  ./tc/tz/src/v13p7.diff
 e1f72745596a6522ad66602d59ee828b  ./tc/tz/tools/gen_bases.cpp
 3284137dbd123fbe2d061280d9d5f2ed  ./tc/tz/tools/gen_g2bases.cpp
-5cfd528f525d27f6a1efe4a9c07751fb  ./tools/gen_bases/README.md
+3f16cebbf52c6701bdb87653d313ba1f  ./tools/gen_bases/README.md
 e1f72745596a6522ad66602d59ee828b  ./tools/gen_bases/gen_bases.cpp
 34356141c0c46ab03cc9ed7020f5b254  ./tools/gen_bases/gen_g1distinct.cpp
 3284137dbd123fbe2d061280d9d5f2ed  ./tools/gen_bases/gen_g2bases.cpp
@@ -2841,5 +2841,5 @@ e1f72745596a6522ad66602d59ee828b  ./tools/gen_bases/gen_bases.cpp
 a5d2c7d601c824099deae4470949009b  ./tools/zkreal/Cargo.toml
 9b027747ff623ed9ffa626a7002566f7  ./tools/zkreal/EXPORTED_MERKLE_MD5SUMS
 af0bd466897b48bf7bd492517b09e847  ./tools/zkreal/EXPORTED_SHA_MD5SUMS
-083b930899fa5e03ce7ee33e8be21a05  ./tools/zkreal/README.md
+3aff8dc043e00cadea902a6dd8c92836  ./tools/zkreal/README.md
 9e06e3350c2ae152ddc9393ed2405395  ./tools/zkreal/src/main.rs

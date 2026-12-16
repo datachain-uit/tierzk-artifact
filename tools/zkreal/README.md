@@ -1,6 +1,6 @@
 # zkreal — real-circuit export and proof verification (Rust, arkworks 0.5 + blst)
 
-Used for the real-circuit validation in Section 7.2 of the paper.
+Used for the real-circuit validation in Section V-B of the paper.
 
 - `zkreal export <r1cs> <outdir> <wtns0> [wtns1 ...]`
   - runs an arkworks Groth16 setup for the circuit, with the fixed seed 20261031;

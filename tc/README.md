@@ -15,13 +15,13 @@ Transactions on Computers version of the paper. The campaigns of the earlier ver
 
 | ID | What | Prover | Specification and job | Raw results | Scoring | Paper |
 |---|---|---|---|---|---|---|
-| E7, E8 | Gain against R/M: k of the 24 key tiles kept in device memory, evenly spaced or as one block, and reads through the page cache | v13p4 | `specs/e7.toml`, `jobs/tz_e7.sbatch` | `results/uitgpu/E7/` | `tz/analysis/score_e7.py` | Section 7.6, supplemental |
-| E9 | Registered predictions of E7 and E8 and factor analysis with the per-tile model | model only | `specs/e9_pred.toml`, `jobs/local/tz_pred.sh` | `results/uitgpu/E9/`, `results/model/E9p2/` | `tz/analysis/e9_part2.py`, `tz/analysis/e9p2_*.py` | Section 7.6 |
-| E10 | Bursty arrivals (H2, squared coefficient of variation 4) at k = 0 and k = 24 | v13p5 | `specs/e10.toml`, `jobs/tz_e10.sbatch` | `results/uitgpu/E10/` | `tz/analysis/score_e10.py` | Section 7.4 |
-| E11 | Policy choice of the calibrated model against a throughput rule | model only | `tz/e11/` | `tz/e11/score_e11.txt`, `results/model/e11_on_e12.txt` | `tz/model/e11_isolation.py`, `tz/analysis/e11_on_e12.py` | Section 7.7 |
-| E12a | Main server, k kept tiles, static batching that prefetches the first streamed tiles | v13p6 | `specs/e12a.toml`, `jobs/tz_e12a.sbatch` | `results/uitgpu/E12a/` | `tz/analysis/score_e12a.py` | Sections 7.4 to 7.7 |
-| E12b | Polynomial phase on a second CUDA stream (TierZK-PO), split of latency into waiting and service | v13p7 | `specs/e12b.toml`, `jobs/tz_e12b.sbatch` | `results/uitgpu/E12b/`, `results/model/wt_e12b.txt` | `tz/analysis/score_e12b.py`, `tz/analysis/wt_e12b.py` | Sections 7.6 and 7.7 |
-| E12c | Second GPU: key on local NVMe with and without kept tiles, key on network storage | v13p6 (sm_90) | `specs/e12c.toml`, `jobs/tz_e12c.sbatch` | `results/hpc/E12c/` | `tz/analysis/score_e12c.py` | Sections 7.4 to 7.7 |
+| E7, E8 | Gain against R/M: k of the 24 key tiles kept in device memory, evenly spaced or as one block, and reads through the page cache | v13p4 | `specs/e7.toml`, `jobs/tz_e7.sbatch` | `results/uitgpu/E7/` | `tz/analysis/score_e7.py` | Section V-E (page cache), Supplemental Table S7 |
+| E9 | Registered predictions of E7 and E8 and factor analysis with the per-tile model | model only | `specs/e9_pred.toml`, `jobs/local/tz_pred.sh` | `results/uitgpu/E9/`, `results/model/E9p2/` | `tz/analysis/e9_part2.py`, `tz/analysis/e9p2_*.py` | Section V-E |
+| E10 | Bursty arrivals (H2, squared coefficient of variation 4) at k = 0 and k = 24 | v13p5 | `specs/e10.toml`, `jobs/tz_e10.sbatch` | `results/uitgpu/E10/` | `tz/analysis/score_e10.py` | Section V-C |
+| E11 | Policy choice of the calibrated model against a throughput rule | model only | `tz/e11/` | `tz/e11/score_e11.txt`, `results/model/e11_on_e12.txt` | `tz/model/e11_isolation.py`, `tz/analysis/e11_on_e12.py` | Section V-F |
+| E12a | Main server, k kept tiles, static batching that prefetches the first streamed tiles | v13p6 | `specs/e12a.toml`, `jobs/tz_e12a.sbatch` | `results/uitgpu/E12a/` | `tz/analysis/score_e12a.py` | Sections V-C, V-E and V-F, Tables IV and V, Supplemental Table S8 |
+| E12b | Polynomial phase on a second CUDA stream (TierZK-PO), split of latency into waiting and service | v13p7 | `specs/e12b.toml`, `jobs/tz_e12b.sbatch` | `results/uitgpu/E12b/`, `results/model/wt_e12b.txt` | `tz/analysis/score_e12b.py`, `tz/analysis/wt_e12b.py` | Section V-E, Table IV, Supplemental Tables S9 and S10 |
+| E12c | Second GPU: key on local NVMe with and without kept tiles, key on network storage | v13p6 (sm_90) | `specs/e12c.toml`, `jobs/tz_e12c.sbatch` | `results/hpc/E12c/` | `tz/analysis/score_e12c.py` | Sections V-C and V-F, Table V, Supplemental Table S11 |
 
 `*_pilot.toml` are the pilot runs that preceded each full run. `results/slurm-*.out` are the Slurm outputs of the jobs.
 

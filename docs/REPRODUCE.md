@@ -4,15 +4,15 @@
 
 | Paper result | Code | Raw data |
 |---|---|---|
-| Model calibration (Section 5) | `campaigns/c4cal/`; model: `campaigns/cfinal/tierzk_model2.py` | `results/c4pre_results.tar.gz` (job 157) |
-| Section 3, Table 2, Fig. 5, Tables S3–S4 (offline); S rule (Section 7.1); real-circuit proofs (Section 7.2) | `campaigns/cfinal/` (job A) | `results/cfinal_results_A.tar.gz` |
-| Figs. 3–4, Section 7.3, Table S2 (online, five seeds) | `campaigns/cfinal/` (job B) | `results/cfinal_results_B.tar.gz`, which also contains all of job A |
-| Predictions and outcomes (Table S1), model accuracy (Section 7.5, Fig. S1) | `campaigns/cfinal/predictions_*`, `analysis/score_cfinal.py` | `results/cfinal_scoreAB.md` (final score). `results/cfinal_scoreA.md` is the interim score after job A only; P1 and P6 read FALSIFIED there because the online runs did not exist yet. |
-| Proof verification (Section 7.2) | `circuits/`, `tools/zkreal/` | `results/zkreal_assemble_cfinalA.log`, `results/p2_rj_assemble.log` |
-| Table 3 (S = 4/8, key resident, 2^24 direct and page cache), 300 arrivals, 50 real-circuit runs, Table S5 | `campaigns/p2/` | `results/p2_results.tar.gz` |
-| 20 seeds and component-boundary admission (Section 7.3), Table 3 (2^26 page cache), Table S6 | `campaigns/p3/` | `results/p3_results.tar.gz` |
-| Repeated vs all-distinct base points (Section 6, Supplemental App. C) | `campaigns/p4/` (`analyze_p4.py`) | `results/p4_results.tar.gz` |
-| Out-of-sample error at 2^25 (Section 7.5; "Table 3" in the output is Table 2 of the paper), recalibrated predictions (Section 7.6), model below R/M 1.7 (Section 9) | `analysis/recal_*.py`, `analysis/posthoc_model.py` | `analysis/recal_*_out.txt`, `results/posthoc_model_out.txt` |
+| Model calibration (Section IV-F) | `campaigns/c4cal/`; model: `campaigns/cfinal/tierzk_model2.py` | `results/c4pre_results.tar.gz` (job 157) |
+| Sections II-C and V-D, Table III, Fig. S3, Tables S3–S4 (offline); rule for the number of proof slots S (Section IV-F); real-circuit proofs (Section V-B) | `campaigns/cfinal/` (job A) | `results/cfinal_results_A.tar.gz` |
+| Figs. 3–4, Section V-C, Table S2 (online, five seeds) | `campaigns/cfinal/` (job B) | `results/cfinal_results_B.tar.gz`, which also contains all of job A |
+| Predictions and outcomes (Table S1), model accuracy (Supplemental App. B, Fig. S1) | `campaigns/cfinal/predictions_*`, `analysis/score_cfinal.py` | `results/cfinal_scoreAB.md` (final score). `results/cfinal_scoreA.md` is the interim score after job A only; P1 and P6 read FALSIFIED there because the online runs did not exist yet. |
+| Proof verification (Section V-B) | `circuits/`, `tools/zkreal/` | `results/zkreal_assemble_cfinalA.log`, `results/p2_rj_assemble.log` |
+| Table S5 (S = 4/8, key resident, 2^24 direct and page cache, 300 arrivals); 50 real-circuit runs (Section V-B) | `campaigns/p2/` | `results/p2_results.tar.gz` |
+| 20 seeds and component-boundary admission (Section V-C), 2^26 page cache, Table S6 | `campaigns/p3/` | `results/p3_results.tar.gz` |
+| Repeated vs all-distinct base points (Section IV-G, Supplemental App. C) | `campaigns/p4/` (`analyze_p4.py`) | `results/p4_results.tar.gz` |
+| Supporting analyses that the paper does not report: out-of-sample error at 2^25 ("Table 3" in the output is Table III of the paper), recalibrated predictions, model below R/M 1.7 | `analysis/recal_*.py`, `analysis/posthoc_model.py` | `analysis/recal_*_out.txt`, `results/posthoc_model_out.txt` |
 
 Each run writes, next to its output:
 - a `.meta` file with the arguments, the sppark commit, the GPU state at start and end, the Slurm queue and the exit status;

@@ -1,6 +1,6 @@
 # Synthetic base files
 
-The timing runs read the key from these files (paper, Section 6). There is one G1 file per instance size and one G2 file of 2^24 points. The harness reads them cyclically, tile by tile, with direct I/O.
+The timing runs read the key from these files (paper, Section IV-G). There is one G1 file per instance size and one G2 file of 2^24 points. The harness reads them cyclically, tile by tile, with direct I/O.
 
 | Program | Usage | Writes |
 |---|---|---|

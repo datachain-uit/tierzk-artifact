@@ -22,13 +22,13 @@ Campaign names, which the scripts and logs use:
 
 | Folder | Campaign | Prover | Paper |
 |---|---|---|---|
-| `campaigns/c4cal` | Calibration of the cost model (the logs call it C4-pre, jobs 156 and 157) | v13 | Section 5 |
-| `campaigns/cfinal` | Main campaign (C-final): job A offline, job B online. It also holds the frozen cost model `tierzk_model2.py` and its calibration `calib.json`. | v13 (`tierzk_groth16.cu` in that folder) | Sections 3 and 7.1–7.5 |
-| `campaigns/p2` | Post hoc campaign P2 (the logs call it "post") | v13p2 (key resident, S = 4/8, page cache); v13 (real circuits, 300 arrivals, 2^24 direct I/O) | Sections 7.2, 7.3 and 7.6 |
-| `campaigns/p3` | Post hoc campaign P3 | v13p3 | Sections 7.3 and 7.6 |
-| `campaigns/p4` | Post hoc campaign P4: repeated vs all-distinct base points | v13p3 (P3 binary) | Section 6, Supplemental App. C |
+| `campaigns/c4cal` | Calibration of the cost model (the logs call it C4-pre, jobs 156 and 157) | v13 | Section IV-F |
+| `campaigns/cfinal` | Main campaign (C-final): job A offline, job B online. It also holds the frozen cost model `tierzk_model2.py` and its calibration `calib.json`. | v13 (`tierzk_groth16.cu` in that folder) | Sections II-C and V-B to V-D, Supplemental App. B and C |
+| `campaigns/p2` | Post hoc campaign P2 (the logs call it "post") | v13p2 (key resident, S = 4/8, page cache); v13 (real circuits, 300 arrivals, 2^24 direct I/O) | Section V-B (joins inside every key component), Supplemental Table S5 |
+| `campaigns/p3` | Post hoc campaign P3 | v13p3 | Section V-C (20 seeds, admission at component boundaries), Supplemental Table S6 |
+| `campaigns/p4` | Post hoc campaign P4: repeated vs all-distinct base points | v13p3 (P3 binary) | Section IV-G, Supplemental App. C |
 
-The names C1–C3 in the frozen predictions refer to earlier pilot runs, which are not part of the paper. Section numbers in this table and in `docs/REPRODUCE.md` refer to the earlier version of the paper; `tc/README.md` maps the experiments added for the IEEE TC version to its sections.
+The names C1–C3 in the frozen predictions refer to earlier pilot runs, which are not part of the paper. Section, table and figure numbers in this repository refer to the manuscript submitted to IEEE Transactions on Computers. Frozen files, such as the analysis plans and stored script outputs, are kept as they were written and may name sections of an earlier draft. `tc/README.md` covers the experiments E7 to E12.
 
 ## Requirements
 
@@ -100,7 +100,7 @@ Environment variables:
 
 Each run first computes reference results with `native`, then compares every MSM result against them. The program exits with a non-zero status (6) if any check fails.
 
-The G1 base files hold 2^lg_n points drawn at random, with replacement, from 2^k_lg distinct points (2^14 in the paper's timing runs). The harness reads them cyclically, tile by tile, from storage, as it would read a full key (paper, Section 6).
+The G1 base files hold 2^lg_n points drawn at random, with replacement, from 2^k_lg distinct points (2^14 in the paper's timing runs). The harness reads them cyclically, tile by tile, from storage, as it would read a full key (paper, Section IV-G).
 
 ## License
 
